@@ -1,16 +1,17 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import '../styles/Header.css'
 
-interface HeaderProps {
-  activeSection: number
-}
+gsap.registerPlugin(ScrollTrigger)
 
-const Header = ({ activeSection }: HeaderProps) => {
+const Header = () => {
   const headerRef = useRef<HTMLElement>(null)
   const logoRef = useRef<SVGSVGElement>(null)
   const gridIconRef = useRef<HTMLDivElement>(null)
+  const [activeSection, setActiveSection] = useState(0)
 
+  // Initial animation
   useEffect(() => {
     if (!headerRef.current || !logoRef.current || !gridIconRef.current) return
 
@@ -64,6 +65,48 @@ const Header = ({ activeSection }: HeaderProps) => {
     return () => tl.kill()
   }, [])
 
+  // Track active section based on scroll position
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Home/Hero section (default)
+      ScrollTrigger.create({
+        trigger: '#home',
+        start: 'top center',
+        end: 'bottom center',
+        onEnter: () => setActiveSection(0),
+        onEnterBack: () => setActiveSection(0),
+      })
+
+      // About section
+      ScrollTrigger.create({
+        trigger: '#about',
+        start: 'top center',
+        end: 'bottom center',
+        onEnter: () => setActiveSection(1),
+        onEnterBack: () => setActiveSection(1),
+      })
+
+      // Work section
+      ScrollTrigger.create({
+        trigger: '#work',
+        start: 'top center',
+        end: 'bottom center',
+        onEnter: () => setActiveSection(2),
+        onEnterBack: () => setActiveSection(2),
+      })
+
+      // Contact section
+      ScrollTrigger.create({
+        trigger: '#contact',
+        start: 'top center',
+        onEnter: () => setActiveSection(3),
+        onEnterBack: () => setActiveSection(3),
+      })
+    })
+
+    return () => ctx.revert()
+  }, [])
+
   return (
     <>
       <header ref={headerRef} className="header">
@@ -112,8 +155,8 @@ const Header = ({ activeSection }: HeaderProps) => {
             <ul className="nav-links">
               <li><a href="#home" className={`nav-link ${activeSection === 0 ? 'active' : ''}`}>Home</a></li>
               <li><a href="#about" className={`nav-link ${activeSection === 1 ? 'active' : ''}`}>About</a></li>
-              <li><a href="#work" className="nav-link">Work</a></li>
-              <li><a href="#contact" className="nav-link">Contact</a></li>
+              <li><a href="#work" className={`nav-link ${activeSection === 2 ? 'active' : ''}`}>Work</a></li>
+              <li><a href="#contact" className={`nav-link ${activeSection === 3 ? 'active' : ''}`}>Contact</a></li>
             </ul>
 
             {/* Grid Icon */}

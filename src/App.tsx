@@ -97,7 +97,7 @@ function App() {
       {!isLoading && <Cursor />}
 
       {/* Header */}
-      {!isLoading && <Header activeSection={activeSection} />}
+      {!isLoading && <Header />}
 
       {/* Section Indicator */}
       {!isLoading && (
