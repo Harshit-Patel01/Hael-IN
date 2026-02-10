@@ -5,7 +5,7 @@
   position: sticky;
   top: 0;
   z-index: 20; /* Above Skills */
-  background: var(--bg-dark); /* Ensure it has a background */
+  background: var(--bg-experience); /* Distinct background color */
   box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5); /* Shadow for depth */
 }
 

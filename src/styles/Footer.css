@@ -4,7 +4,7 @@
   top: 0; /* Or relative if it should just follow Contact */
   z-index: 60;
   padding: 4rem 5%;
-  background: var(--bg-dark); /* Ensure it covers previous content if sticky */
+  background: var(--bg-footer); /* Ensure it covers previous content if sticky */
   overflow: hidden;
   /* Since it's the last element, sticky might act weird if there's no scroll space after.
      Often footers are just relative after the last sticky section.

@@ -106,6 +106,22 @@
   width: 100%;
 }
 
+.header-theme-toggle {
+    margin-left: 2rem;
+}
+
+/* Theme Toggle Button Override within Header */
+.header-theme-toggle .theme-toggle {
+    position: static; /* Reset fixed positioning */
+    transform: none;
+    width: 40px;
+    height: 40px;
+}
+
+.header-theme-toggle .theme-toggle:hover {
+    transform: rotate(20deg);
+}
+
 /* Grid Icon */
 .grid-icon {
   width: 24px;

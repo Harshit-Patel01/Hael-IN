@@ -266,7 +266,7 @@ const Hero = () => {
             gsap.to(pinnedSectionRef.current, {
               scale: 0.9,
               opacity: 0,
-              filter: 'brightness(0.5)',
+              // filter: 'brightness(0.5)', // Removed per user request
               ease: 'none',
               scrollTrigger: {
                 trigger: skillsSection,

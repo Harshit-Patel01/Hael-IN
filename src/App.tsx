@@ -84,9 +84,6 @@ function App() {
       {/* Header */}
       {!isLoading && <Header />}
 
-      {/* Theme Toggle */}
-      {!isLoading && <ThemeToggle />}
-
       {/* Grid Background */}
       <div className="grid-bg" />
 

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import ThemeToggle from './ThemeToggle'
 import '../styles/Header.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -8,59 +9,56 @@ gsap.registerPlugin(ScrollTrigger)
 const Header = () => {
   const headerRef = useRef<HTMLElement>(null)
   const logoRef = useRef<SVGSVGElement>(null)
-  const gridIconRef = useRef<HTMLDivElement>(null)
+  const navRef = useRef<HTMLElement>(null)
+  const themeToggleRef = useRef<HTMLDivElement>(null)
   const [activeSection, setActiveSection] = useState(0)
 
   // Initial animation
   useEffect(() => {
-    if (!headerRef.current || !logoRef.current || !gridIconRef.current) return
+    if (!headerRef.current || !logoRef.current || !navRef.current) return
 
     const navLinks = headerRef.current.querySelectorAll('.nav-link')
 
-    const tl = gsap.timeline()
+    // Initial state set in CSS or via set() to ensure no flash
+    gsap.set(headerRef.current, { y: 0, opacity: 1 })
 
-    // Header slides down
-    tl.fromTo(headerRef.current,
-      { y: -100, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.8,
-        ease: 'power3.out'
-      }
+    // New animation: Content starts center then spreads out
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+
+    // 1. Start with everything centered (simulated by positioning)
+    // We'll use a container approach or just animate from center
+
+    // Actually, let's just make the whole header slide down for now as base,
+    // but the user wants "initially in center and then shift to side"
+
+    // Let's animate the Logo from center-ish to left
+    // and Nav from center-ish to right
+
+    const screenWidth = window.innerWidth
+    const centerOffset = screenWidth / 2 - 50 // Approx center
+
+    // Reset positions first (in case of remount)
+    // gsap.set([logoRef.current, navRef.current], { clearProps: 'all' })
+
+    tl.fromTo(logoRef.current,
+      { x: '42vw', y: '40vh', scale: 2, rotation: -180 }, // Start big in center
+      { x: 0, y: 0, scale: 1, rotation: 0, duration: 1.5, ease: 'expo.inOut' }
     )
 
-    // Logo spins in
-    tl.fromTo(logoRef.current,
-      { scale: 0, rotation: -180 },
-      {
-        scale: 1,
-        rotation: 0,
-        duration: 0.6,
-        ease: 'back.out(1.7)'
-      }, '-=0.4')
+    tl.fromTo(navRef.current,
+      { opacity: 0, x: -20 },
+      { opacity: 1, x: 0, duration: 0.8 },
+      '-=0.5'
+    )
 
-    // Nav links stagger in
-    if (navLinks.length) {
-      tl.fromTo(navLinks,
-        { y: -20, opacity: 0 },
-        {
-          y: 0,
-          opacity: 0.6,
-          stagger: 0.08,
-          duration: 0.4,
-          ease: 'power2.out'
-        }, '-=0.3')
+    // Animate ThemeToggle in
+    if (themeToggleRef.current) {
+        tl.fromTo(themeToggleRef.current,
+            { opacity: 0, scale: 0 },
+            { opacity: 1, scale: 1, duration: 0.5 },
+            '-=0.3'
+        )
     }
-
-    // Grid icon pops in
-    tl.fromTo(gridIconRef.current,
-      { scale: 0 },
-      {
-        scale: 1,
-        duration: 0.4,
-        ease: 'back.out(1.7)'
-      }, '-=0.2')
 
     return () => tl.kill()
   }, [])
@@ -151,7 +149,7 @@ const Header = () => {
           </div>
 
           {/* Navigation */}
-          <nav className="nav">
+          <nav ref={navRef} className="nav">
             <ul className="nav-links">
               <li><a href="#home" className={`nav-link ${activeSection === 0 ? 'active' : ''}`}>Home</a></li>
               <li><a href="#about" className={`nav-link ${activeSection === 1 ? 'active' : ''}`}>About</a></li>
@@ -161,12 +159,9 @@ const Header = () => {
               <li><a href="#contact" className={`nav-link ${activeSection === 5 ? 'active' : ''}`}>Contact</a></li>
             </ul>
 
-            {/* Grid Icon */}
-            <div ref={gridIconRef} className="grid-icon">
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
+            {/* Theme Toggle in Header */}
+            <div ref={themeToggleRef} className="header-theme-toggle">
+                <ThemeToggle />
             </div>
           </nav>
         </div>

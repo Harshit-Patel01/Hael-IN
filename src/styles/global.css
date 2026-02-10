@@ -9,6 +9,15 @@
   --brown-dark: #3f3b39;
   --brown-deeper: #2a2725;
   --bg-dark: #201d1b;
+
+  /* Section Backgrounds for Stacking Effect */
+  --bg-hero: #201d1b;
+  --bg-skills: #252321;
+  --bg-experience: #2a2826;
+  --bg-work: #2f2d2b;
+  --bg-stats: #343230;
+  --bg-contact: #393735;
+  --bg-footer: #201d1b;
 }
 
 * {

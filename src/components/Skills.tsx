@@ -80,7 +80,7 @@ const Skills = () => {
       if (nextSection && sectionRef.current) {
         gsap.to(sectionRef.current, {
           scale: 0.9,
-          filter: 'brightness(0.5)',
+          // filter: 'brightness(0.5)', // Removed per user request
           ease: 'none',
           scrollTrigger: {
             trigger: nextSection,
