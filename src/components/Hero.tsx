@@ -5,21 +5,7 @@ import '../styles/Hero.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
-interface HeroProps {
-  workSectionRef: React.RefObject<HTMLElement | null>
-  setScrollHintVisible: (visible: boolean) => void
-  setActiveSection: (section: number) => void
-  setAboutVisualVisible: (visible: boolean) => void
-  isLoading: boolean
-}
-
-const Hero = ({
-  workSectionRef,
-  setScrollHintVisible,
-  setActiveSection,
-  setAboutVisualVisible,
-  isLoading
-}: HeroProps) => {
+const Hero = () => {
   const scrollContainerRef = useRef<HTMLDivElement>(null)
   const pinnedSectionRef = useRef<HTMLDivElement>(null)
   const word1Ref = useRef<HTMLDivElement>(null)
@@ -91,174 +77,204 @@ const Hero = ({
 
   // Block reveal + scroll setup + parallax — runs when loading completes
   useEffect(() => {
-    if (isLoading) return
+    const handleLoaderComplete = () => {
+      const { endPositions } = getPositions()
+      const words = [word1Ref.current, word2Ref.current, word3Ref.current]
+      const explains = [explain1Ref.current, explain2Ref.current, explain3Ref.current]
 
-    const { endPositions } = getPositions()
-    const words = [word1Ref.current, word2Ref.current, word3Ref.current]
-    const explains = [explain1Ref.current, explain2Ref.current, explain3Ref.current]
+      // Block reveal animation
+      const revealTl = gsap.timeline()
+      const revealConfigs = [
+        { xPercent: -100 },  // FORGE: left to right
+        { xPercent: 100 },   // PROBE: right to left
+        { yPercent: -100 }   // MESH: top to bottom
+      ]
 
-    // Block reveal animation
-    const revealTl = gsap.timeline()
-    const revealConfigs = [
-      { xPercent: -100 },  // FORGE: left to right
-      { xPercent: 100 },   // PROBE: right to left
-      { yPercent: -100 }   // MESH: top to bottom
-    ]
-
-    blockRefs.current.forEach((block, i) => {
-      if (block) {
-        revealTl.to(block, {
-          ...revealConfigs[i],
-          duration: 0.8,
-          ease: 'power3.inOut',
-        }, i * 0.2)
-      }
-    })
-
-    // Mouse parallax
-    const handleMouseMove = (e: MouseEvent) => {
-      const xPos = (e.clientX / window.innerWidth - 0.5) * 2
-      const yPos = (e.clientY / window.innerHeight - 0.5) * 2
-
-      gsap.to(orb1Ref.current, {
-        x: xPos * 40,
-        y: yPos * 40,
-        duration: 1.2,
-        ease: 'power2.out'
-      })
-      gsap.to(orb2Ref.current, {
-        x: -xPos * 30,
-        y: -yPos * 30,
-        duration: 1.2,
-        ease: 'power2.out'
-      })
-
-      shapeRefs.current.forEach((shape, i) => {
-        if (shape) {
-          const speed = (i + 1) * 0.5
-          gsap.to(shape, {
-            x: xPos * 20 * speed,
-            y: yPos * 15 * speed,
-            rotation: xPos * 5,
-            duration: 1,
-            ease: 'power2.out'
-          })
-        }
-      })
-    }
-
-    window.addEventListener('mousemove', handleMouseMove)
-
-    const ctx = gsap.context(() => {
-      // Main scroll animation
-      const scrollTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: scrollContainerRef.current,
-          start: 'top top',
-          end: '60% top',
-          scrub: 1.5,
-          onUpdate: (self) => {
-            if (self.progress > 0.05) {
-              setScrollHintVisible(false)
-            } else {
-              setScrollHintVisible(true)
-            }
-            setActiveSection(self.progress > 0.5 ? 1 : 0)
-            setAboutVisualVisible(self.progress > 0.4)
-          }
+      blockRefs.current.forEach((block, i) => {
+        if (block) {
+          revealTl.to(block, {
+            ...revealConfigs[i],
+            duration: 0.8,
+            ease: 'power3.inOut',
+          }, i * 0.2)
         }
       })
 
-      // Animate words to final positions
-      words.forEach((word, i) => {
-        if (word) {
-          scrollTl.to(word, {
-            x: endPositions[i].x,
-            y: endPositions[i].y,
-            xPercent: 0,
-            yPercent: 0,
-            ease: 'power2.inOut',
-          }, 0)
-        }
-      })
+      // Mouse parallax
+      const handleMouseMove = (e: MouseEvent) => {
+        const xPos = (e.clientX / window.innerWidth - 0.5) * 2
+        const yPos = (e.clientY / window.innerHeight - 0.5) * 2
 
-      // Floating shapes scroll animation
-      shapeRefs.current.forEach((shape, i) => {
-        if (shape) {
-          gsap.to(shape, {
-            y: -150 * (i + 1),
-            rotation: 360 * (i % 2 === 0 ? 1 : -1),
-            scrollTrigger: {
-              trigger: scrollContainerRef.current,
-              start: 'top top',
-              end: 'bottom bottom',
-              scrub: 1 + i * 0.3
-            }
-          })
-        }
-      })
+        gsap.to(orb1Ref.current, {
+          x: xPos * 40,
+          y: yPos * 40,
+          duration: 1.2,
+          ease: 'power2.out'
+        })
+        gsap.to(orb2Ref.current, {
+          x: -xPos * 30,
+          y: -yPos * 30,
+          duration: 1.2,
+          ease: 'power2.out'
+        })
 
-      // Fade in explanations
-      const explainTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: scrollContainerRef.current,
-          start: '50% top',
-          end: '80% top',
-          scrub: 1,
-        }
-      })
-
-      explains.forEach((explain, i) => {
-        if (explain) {
-          gsap.set(explain, { opacity: 0, y: 20 })
-          explainTl.to(explain, {
-            opacity: 0.6,
-            y: 0,
-            duration: 1,
-            ease: 'power2.out',
-          }, i * 0.1)
-        }
-      })
-
-      // About visual scroll animation
-      if (aboutVisualRef.current) {
-        gsap.to(aboutVisualRef.current, {
-          rotation: 30,
-          scale: 1.1,
-          scrollTrigger: {
-            trigger: scrollContainerRef.current,
-            start: '40% top',
-            end: 'bottom bottom',
-            scrub: 2
+        shapeRefs.current.forEach((shape, i) => {
+          if (shape) {
+            const speed = (i + 1) * 0.5
+            gsap.to(shape, {
+              x: xPos * 20 * speed,
+              y: yPos * 15 * speed,
+              rotation: xPos * 5,
+              duration: 1,
+              ease: 'power2.out'
+            })
           }
         })
       }
 
-      // Push pinned section up when work section comes into view
-      gsap.to(pinnedSectionRef.current, {
-        y: () => -window.innerHeight,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: workSectionRef.current,
-          start: 'top bottom',
-          end: 'top top',
-          scrub: 1,
+      window.addEventListener('mousemove', handleMouseMove)
+
+      const ctx = gsap.context(() => {
+        // Main scroll animation
+        const scrollTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: scrollContainerRef.current,
+            start: 'top top',
+            end: '60% top',
+            scrub: 1.5,
+            onUpdate: (self) => {
+              // Handle scroll hint visibility
+              const scrollHint = document.querySelector('.scroll-hint') as HTMLElement
+              if (scrollHint) {
+                if (self.progress > 0.05) {
+                  scrollHint.classList.add('hidden')
+                } else {
+                  scrollHint.classList.remove('hidden')
+                }
+              }
+
+              // Handle active section (handled in index.astro)
+              // Handle about visual visibility
+              const aboutVisual = aboutVisualRef.current
+              if (aboutVisual) {
+                if (self.progress > 0.4) {
+                  aboutVisual.classList.add('visible')
+                } else {
+                  aboutVisual.classList.remove('visible')
+                }
+              }
+            }
+          }
+        })
+
+        // Animate words to final positions
+        words.forEach((word, i) => {
+          if (word) {
+            scrollTl.to(word, {
+              x: endPositions[i].x,
+              y: endPositions[i].y,
+              xPercent: 0,
+              yPercent: 0,
+              ease: 'power2.inOut',
+            }, 0)
+          }
+        })
+
+        // Floating shapes scroll animation
+        shapeRefs.current.forEach((shape, i) => {
+          if (shape) {
+            gsap.to(shape, {
+              y: -150 * (i + 1),
+              rotation: 360 * (i % 2 === 0 ? 1 : -1),
+              scrollTrigger: {
+                trigger: scrollContainerRef.current,
+                start: 'top top',
+                end: 'bottom bottom',
+                scrub: 1 + i * 0.3
+              }
+            })
+          }
+        })
+
+        // Fade in explanations
+        const explainTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: scrollContainerRef.current,
+            start: '50% top',
+            end: '80% top',
+            scrub: 1,
+          }
+        })
+
+        explains.forEach((explain, i) => {
+          if (explain) {
+            gsap.set(explain, { opacity: 0, y: 20 })
+            explainTl.to(explain, {
+              opacity: 0.6,
+              y: 0,
+              duration: 1,
+              ease: 'power2.out',
+            }, i * 0.1)
+          }
+        })
+
+        // About visual scroll animation
+        if (aboutVisualRef.current) {
+          gsap.to(aboutVisualRef.current, {
+            rotation: 30,
+            scale: 1.1,
+            scrollTrigger: {
+              trigger: scrollContainerRef.current,
+              start: '40% top',
+              end: 'bottom bottom',
+              scrub: 2
+            }
+          })
         }
+
+        // Push pinned section up when work section comes into view
+        const workSection = document.getElementById('work')
+        if (workSection) {
+          gsap.to(pinnedSectionRef.current, {
+            y: () => -window.innerHeight,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: workSection,
+              start: 'top bottom',
+              end: 'top top',
+              scrub: 1,
+            }
+          })
+        }
+
+        // Handle resize
+        const handleResize = () => ScrollTrigger.refresh()
+        window.addEventListener('resize', handleResize)
+
+        return () => window.removeEventListener('resize', handleResize)
       })
 
-      // Handle resize
-      const handleResize = () => ScrollTrigger.refresh()
-      window.addEventListener('resize', handleResize)
+      // Store cleanup function
+      return () => {
+        revealTl.kill()
+        ctx.revert()
+        window.removeEventListener('mousemove', handleMouseMove)
+      }
+    }
 
-      return () => window.removeEventListener('resize', handleResize)
-    })
+    // Listen for loader complete event
+    let cleanup: (() => void) | undefined
+    const listener = () => {
+      cleanup = handleLoaderComplete()
+    }
+
+    window.addEventListener('loader-complete', listener)
 
     return () => {
-      revealTl.kill()
-      ctx.revert()
-      window.removeEventListener('mousemove', handleMouseMove)
+      window.removeEventListener('loader-complete', listener)
+      if (cleanup) cleanup()
     }
-  }, [isLoading, workSectionRef, setScrollHintVisible, setActiveSection, setAboutVisualVisible])
+  }, [])
 
   return (
     <>
