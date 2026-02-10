@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -7,10 +7,13 @@ import Loader from './components/Loader'
 import Cursor from './components/Cursor'
 import Header from './components/Header'
 import Hero from './components/Hero'
+import Skills from './components/Skills'
+import Experience from './components/Experience'
 import Work from './components/Work'
 import Stats from './components/Stats'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import ThemeToggle from './components/ThemeToggle'
 
 // Styles
 import './styles/global.css'
@@ -19,14 +22,6 @@ gsap.registerPlugin(ScrollTrigger)
 
 function App() {
   const [isLoading, setIsLoading] = useState(true)
-  const [scrollHintVisible, setScrollHintVisible] = useState(true)
-  const [activeSection, setActiveSection] = useState(0)
-  const [aboutVisualVisible, setAboutVisualVisible] = useState(false)
-
-  // Refs for section tracking
-  const workSectionRef = useRef<HTMLElement>(null)
-  const statsSectionRef = useRef<HTMLElement>(null)
-  const contactSectionRef = useRef<HTMLElement>(null)
 
   const handleLoaderComplete = useCallback(() => {
     setIsLoading(false)
@@ -41,55 +36,45 @@ function App() {
     }
   }, [isLoading])
 
-  // Update about visual visibility
-  useEffect(() => {
-    const aboutVisual = document.querySelector('.about-visual')
-    if (aboutVisual) {
-      if (aboutVisualVisible) {
-        aboutVisual.classList.add('visible')
-      } else {
-        aboutVisual.classList.remove('visible')
-      }
-    }
-  }, [aboutVisualVisible])
-
-  // Section scroll detection
+  // Scroll progress bar and back to top button
   useEffect(() => {
     if (isLoading) return
 
-    const ctx = gsap.context(() => {
-      // Work section scroll detection
-      ScrollTrigger.create({
-        trigger: workSectionRef.current,
-        start: 'top center',
-        end: 'bottom center',
-        onEnter: () => setActiveSection(2),
-        onEnterBack: () => setActiveSection(2),
-      })
+    const updateScrollProgress = () => {
+      const scrollTop = window.scrollY
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight
+      const scrollPercent = (scrollTop / docHeight) * 100
+      const progressBar = document.getElementById('scroll-progress')
+      if (progressBar) {
+        progressBar.style.width = `${scrollPercent}%`
+      }
 
-      // Stats section scroll detection
-      ScrollTrigger.create({
-        trigger: statsSectionRef.current,
-        start: 'top center',
-        end: 'bottom center',
-        onEnter: () => setActiveSection(3),
-        onEnterBack: () => setActiveSection(3),
-      })
+      const backToTop = document.getElementById('back-to-top')
+      if (backToTop) {
+        if (scrollTop > 500) {
+          backToTop.classList.add('visible')
+        } else {
+          backToTop.classList.remove('visible')
+        }
+      }
+    }
 
-      // Contact section scroll detection
-      ScrollTrigger.create({
-        trigger: contactSectionRef.current,
-        start: 'top center',
-        onEnter: () => setActiveSection(4),
-        onEnterBack: () => setActiveSection(4),
-      })
-    })
-
-    return () => ctx.revert()
+    window.addEventListener('scroll', updateScrollProgress)
+    return () => window.removeEventListener('scroll', updateScrollProgress)
   }, [isLoading])
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    })
+  }
 
   return (
     <>
+      {/* Scroll Progress Indicator */}
+      <div className="scroll-progress-bar" id="scroll-progress" />
+
       {/* Loader - dark background overlay that fades out */}
       {isLoading && <Loader onComplete={handleLoaderComplete} />}
 
@@ -99,48 +84,47 @@ function App() {
       {/* Header */}
       {!isLoading && <Header />}
 
-      {/* Section Indicator */}
-      {!isLoading && (
-        <div className="section-indicator">
-          <div className={`indicator-dot ${activeSection === 0 ? 'active' : ''}`}></div>
-          <div className={`indicator-dot ${activeSection === 1 ? 'active' : ''}`}></div>
-          <div className={`indicator-dot ${activeSection === 2 ? 'active' : ''}`}></div>
-          <div className={`indicator-dot ${activeSection === 3 ? 'active' : ''}`}></div>
-          <div className={`indicator-dot ${activeSection === 4 ? 'active' : ''}`}></div>
-        </div>
-      )}
+      {/* Theme Toggle */}
+      {!isLoading && <ThemeToggle />}
 
       {/* Grid Background */}
       <div className="grid-bg" />
 
-      {/* Hero - ALWAYS rendered, block reveals controlled by isLoading */}
-      <Hero
-        workSectionRef={workSectionRef}
-        setScrollHintVisible={setScrollHintVisible}
-        setActiveSection={setActiveSection}
-        setAboutVisualVisible={setAboutVisualVisible}
-        isLoading={isLoading}
-      />
+      {/* Hero - ALWAYS rendered, block reveals controlled by loader event */}
+      <Hero />
 
       {/* Content that mounts after loading */}
       {!isLoading && (
         <>
           {/* Scroll Hint */}
-          <div className={`scroll-hint ${!scrollHintVisible ? 'hidden' : ''}`}>
+          <div className="scroll-hint" id="scroll-hint">
             scroll
           </div>
 
+          {/* Skills Section */}
+          <Skills />
+
+          {/* Experience Section */}
+          <Experience />
+
           {/* Work Section */}
-          <Work sectionRef={workSectionRef} />
+          <Work />
 
           {/* Stats Section */}
-          <Stats sectionRef={statsSectionRef} />
+          <Stats />
 
           {/* Contact Section */}
-          <Contact sectionRef={contactSectionRef} />
+          <Contact />
 
           {/* Footer */}
           <Footer />
+
+          {/* Back to Top Button */}
+          <button className="back-to-top" id="back-to-top" aria-label="Back to top" onClick={scrollToTop}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M12 19V5M5 12L12 5L19 12" />
+            </svg>
+          </button>
         </>
       )}
     </>
