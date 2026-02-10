@@ -261,6 +261,7 @@ import '../styles/global.css';
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       z-index: 1000;
       box-shadow: 0 4px 20px rgba(175, 192, 239, 0.3);
+      pointer-events: auto; /* Ensure button is clickable */
     }
 
     .back-to-top:hover {
@@ -298,6 +299,7 @@ import '../styles/global.css';
     .section-indicator {
       opacity: 0;
       transition: opacity 0.5s ease;
+      pointer-events: auto; /* Ensure dots are clickable */
     }
 
     /* Scroll hint initial state */

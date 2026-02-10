@@ -199,7 +199,8 @@
 /* Main Scroll Container */
 .scroll-container {
   position: relative;
-  height: 300vh;
+  height: 100vh; /* Changed from 300vh to just viewport height */
+  width: 100%;
 }
 
 /* Pinned section */
@@ -213,7 +214,7 @@
   align-items: center;
   justify-content: center;
   z-index: 10;
-  pointer-events: none;
+  pointer-events: none; /* Keep this, but make interactive elements clickable below */
   will-change: transform;
 }
 
@@ -328,6 +329,7 @@
   flex-direction: column;
   gap: 1rem;
   z-index: 100;
+  pointer-events: auto; /* Ensure indicator is clickable */
 }
 
 .indicator-dot {
@@ -338,6 +340,7 @@
   opacity: 0.3;
   transition: all 0.3s ease;
   cursor: pointer;
+  pointer-events: auto; /* Ensure dots are clickable */
 }
 
 .indicator-dot.active {
@@ -389,7 +392,7 @@
   }
 
   .scroll-container {
-    height: 350vh;
+    height: 100vh; /* Match desktop - keep viewport height */
   }
 
   .floating-graphics {
