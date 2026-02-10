@@ -2,11 +2,7 @@ import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import '../styles/Loader.css'
 
-interface LoaderProps {
-  onComplete: () => void
-}
-
-const Loader = ({ onComplete }: LoaderProps) => {
+const Loader = () => {
   const loaderRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -17,11 +13,14 @@ const Loader = ({ onComplete }: LoaderProps) => {
       duration: 0.8,
       delay: 0.5,
       ease: 'power2.inOut',
-      onComplete
+      onComplete: () => {
+        // Dispatch custom event for Astro page to listen to
+        window.dispatchEvent(new CustomEvent('loader-complete'))
+      }
     })
 
     return () => tl.kill()
-  }, [onComplete])
+  }, [])
 
   return (
     <div ref={loaderRef} className="loader">

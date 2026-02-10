@@ -1,0 +1,193 @@
+---
+import Loader from '../components/Loader';
+import Cursor from '../components/Cursor';
+import Header from '../components/Header';
+import Hero from '../components/Hero';
+import Work from '../components/Work';
+import Stats from '../components/Stats';
+import Contact from '../components/Contact';
+import Footer from '../components/Footer';
+import '../styles/global.css';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harshit Patel - Portfolio</title>
+  <meta name="description" content="Portfolio of Harshit Patel - Full Stack Developer & Creative Technologist" />
+</head>
+<body>
+  <!-- Loader - renders immediately, fades out after load -->
+  <Loader client:only="react" />
+
+  <!-- Custom Cursor - needs immediate interaction -->
+  <Cursor client:load />
+
+  <!-- Header - navigation with animations -->
+  <Header client:load />
+
+  <!-- Section Indicators -->
+  <div class="section-indicator" id="section-indicator">
+    <div class="indicator-dot active"></div>
+    <div class="indicator-dot"></div>
+    <div class="indicator-dot"></div>
+    <div class="indicator-dot"></div>
+    <div class="indicator-dot"></div>
+  </div>
+
+  <!-- Grid Background -->
+  <div class="grid-bg"></div>
+
+  <!-- Hero Section - Main landing with GSAP animations -->
+  <Hero client:load />
+
+  <!-- Scroll Hint -->
+  <div class="scroll-hint" id="scroll-hint">
+    scroll
+  </div>
+
+  <!-- Work Section - Lazy load when visible -->
+  <Work client:visible />
+
+  <!-- Stats Section - Lazy load when visible -->
+  <Stats client:visible />
+
+  <!-- Contact Section - Lazy load when visible -->
+  <Contact client:visible />
+
+  <!-- Footer - Static content -->
+  <Footer client:visible />
+
+  <script>
+    import { gsap } from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Client-side state management
+    let isLoading = true;
+    let scrollHintVisible = true;
+    let activeSection = 0;
+
+    // Lock scroll during loading
+    document.body.style.overflow = 'hidden';
+
+    // Listen for loader completion (custom event from Loader component)
+    window.addEventListener('loader-complete', () => {
+      isLoading = false;
+      document.body.style.overflow = '';
+
+      // Show section indicators
+      const indicator = document.getElementById('section-indicator');
+      if (indicator) {
+        indicator.style.opacity = '1';
+      }
+
+      // Initialize scroll tracking after loading
+      initializeScrollTracking();
+    });
+
+    function initializeScrollTracking() {
+      const workSection = document.getElementById('work');
+      const statsSection = document.getElementById('stats');
+      const contactSection = document.getElementById('contact');
+      const scrollHint = document.getElementById('scroll-hint');
+      const indicators = document.querySelectorAll('.indicator-dot');
+
+      // Update active section indicator
+      function updateActiveSection(section: number) {
+        activeSection = section;
+        indicators.forEach((dot, i) => {
+          if (i === section) {
+            dot.classList.add('active');
+          } else {
+            dot.classList.remove('active');
+          }
+        });
+      }
+
+      // Hide scroll hint on scroll
+      let scrollTimeout: number;
+      window.addEventListener('scroll', () => {
+        if (scrollHintVisible && window.scrollY > 100) {
+          scrollHintVisible = false;
+          if (scrollHint) {
+            scrollHint.classList.add('hidden');
+          }
+        }
+
+        // Show scroll hint again if scrolled back to top
+        clearTimeout(scrollTimeout);
+        scrollTimeout = window.setTimeout(() => {
+          if (window.scrollY < 50 && !scrollHintVisible) {
+            scrollHintVisible = true;
+            if (scrollHint) {
+              scrollHint.classList.remove('hidden');
+            }
+          }
+        }, 150);
+      });
+
+      // Section scroll detection with ScrollTrigger
+      if (workSection) {
+        ScrollTrigger.create({
+          trigger: workSection,
+          start: 'top center',
+          end: 'bottom center',
+          onEnter: () => updateActiveSection(2),
+          onEnterBack: () => updateActiveSection(2),
+        });
+      }
+
+      if (statsSection) {
+        ScrollTrigger.create({
+          trigger: statsSection,
+          start: 'top center',
+          end: 'bottom center',
+          onEnter: () => updateActiveSection(3),
+          onEnterBack: () => updateActiveSection(3),
+        });
+      }
+
+      if (contactSection) {
+        ScrollTrigger.create({
+          trigger: contactSection,
+          start: 'top center',
+          onEnter: () => updateActiveSection(4),
+          onEnterBack: () => updateActiveSection(4),
+        });
+      }
+
+      // Hero section detection (when scrolling back up)
+      ScrollTrigger.create({
+        trigger: 'body',
+        start: 'top top',
+        end: '50% center',
+        onEnter: () => updateActiveSection(0),
+        onEnterBack: () => updateActiveSection(0),
+      });
+    }
+  </script>
+
+  <style>
+    /* Section indicators initial state */
+    .section-indicator {
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    /* Scroll hint initial state */
+    .scroll-hint {
+      opacity: 1;
+      transition: opacity 0.5s ease;
+    }
+
+    .scroll-hint.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</body>
+</html>
