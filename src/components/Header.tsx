@@ -74,7 +74,7 @@ const Header = ({ activeSection }: HeaderProps) => {
               {/* Outer hexagon */}
               <polygon
                 points="20,3 35,11 35,29 20,37 5,29 5,11"
-                stroke="#a67c52"
+                stroke="#afc0ef"
                 strokeWidth="1.5"
                 fill="none"
                 opacity="0.7"
@@ -82,7 +82,7 @@ const Header = ({ activeSection }: HeaderProps) => {
               {/* Inner triangle up */}
               <polygon
                 points="20,8 30,25 10,25"
-                stroke="#e2d8c3"
+                stroke="#eaeced"
                 strokeWidth="1"
                 fill="none"
                 opacity="0.6"
@@ -90,20 +90,20 @@ const Header = ({ activeSection }: HeaderProps) => {
               {/* Inner triangle down */}
               <polygon
                 points="20,30 27,15 13,15"
-                fill="#5c4d3f"
+                fill="#3f3b39"
                 opacity="0.5"
               />
               {/* Center core */}
-              <circle cx="20" cy="20" r="4" fill="#a67c52" opacity="0.8"/>
-              <circle cx="20" cy="20" r="2" fill="#e2d8c3"/>
+              <circle cx="20" cy="20" r="4" fill="#afc0ef" opacity="0.8"/>
+              <circle cx="20" cy="20" r="2" fill="#eaeced"/>
               {/* Node points */}
-              <circle cx="20" cy="8" r="2.5" fill="#a67c52"/>
-              <circle cx="30" cy="25" r="2.5" stroke="#e2d8c3" strokeWidth="1" fill="none"/>
-              <circle cx="10" cy="25" r="2.5" fill="#5c4d3f"/>
+              <circle cx="20" cy="8" r="2.5" fill="#afc0ef"/>
+              <circle cx="30" cy="25" r="2.5" stroke="#eaeced" strokeWidth="1" fill="none"/>
+              <circle cx="10" cy="25" r="2.5" fill="#3f3b39"/>
               {/* Connection lines */}
-              <line x1="20" y1="8" x2="20" y2="16" stroke="#a67c52" strokeWidth="0.75" opacity="0.4"/>
-              <line x1="30" y1="25" x2="24" y2="20" stroke="#e2d8c3" strokeWidth="0.75" opacity="0.4"/>
-              <line x1="10" y1="25" x2="16" y2="20" stroke="#5c4d3f" strokeWidth="0.75" opacity="0.4"/>
+              <line x1="20" y1="8" x2="20" y2="16" stroke="#afc0ef" strokeWidth="0.75" opacity="0.4"/>
+              <line x1="30" y1="25" x2="24" y2="20" stroke="#eaeced" strokeWidth="0.75" opacity="0.4"/>
+              <line x1="10" y1="25" x2="16" y2="20" stroke="#3f3b39" strokeWidth="0.75" opacity="0.4"/>
             </svg>
           </div>
 
