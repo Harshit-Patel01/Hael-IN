@@ -1,9 +1,13 @@
 /* ========== WORK SECTION ========== */
 .work-section {
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 30; /* Above Experience */
   min-height: 100vh;
   padding: 8rem 5%;
   overflow: hidden;
+  background: var(--bg-dark);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5); /* Shadow for depth */
 }
 
 /* Parallax Background */

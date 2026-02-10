@@ -247,6 +247,36 @@ const Hero = () => {
           })
         }
 
+        // Hide floating elements (code, orbs) when scrolling into Skills section
+        const skillsSection = document.getElementById('skills')
+        if (skillsSection) {
+          // Hide code snippets
+          gsap.to('.code-float', {
+            opacity: 0,
+            y: -50,
+            scrollTrigger: {
+              trigger: skillsSection,
+              start: 'top 80%', // Start fading out before skills section fully arrives
+              end: 'top 20%',
+              scrub: 1,
+              toggleActions: 'play reverse play reverse'
+            }
+          })
+
+          // Hide orbs
+          gsap.to('.orb', {
+            opacity: 0,
+            scale: 0.5,
+            scrollTrigger: {
+              trigger: skillsSection,
+              start: 'top 90%',
+              end: 'top 40%',
+              scrub: 1,
+              toggleActions: 'play reverse play reverse'
+            }
+          })
+        }
+
         // Handle resize
         const handleResize = () => ScrollTrigger.refresh()
         window.addEventListener('resize', handleResize)

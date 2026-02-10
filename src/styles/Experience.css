@@ -2,9 +2,11 @@
 .experience-section {
   min-height: 100vh;
   padding: 8rem 5% 4rem;
-  position: relative;
-  z-index: 10; /* Above Hero pinned section */
+  position: sticky;
+  top: 0;
+  z-index: 20; /* Above Skills */
   background: var(--bg-dark); /* Ensure it has a background */
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5); /* Shadow for depth */
 }
 
 /* Timeline Container */
