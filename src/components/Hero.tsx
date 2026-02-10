@@ -298,8 +298,8 @@ const Hero = () => {
 })`}
       </div>
 
-      {/* About Section Animated Visual */}
-      <div ref={aboutVisualRef} className="about-visual">
+      {/* About Section Animated Visual - TEMPORARILY HIDDEN */}
+      {/* <div ref={aboutVisualRef} className="about-visual">
         <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="150" cy="150" r="120" stroke="#afc0ef" strokeWidth="0.5" opacity="0.3" className="visual-orbit" />
           <circle cx="150" cy="150" r="90" stroke="#eaeced" strokeWidth="0.5" opacity="0.2" className="visual-orbit-reverse" />
@@ -328,10 +328,10 @@ const Hero = () => {
           <circle cx="150" cy="150" r="8" fill="#afc0ef" opacity="0.3" />
           <circle cx="150" cy="150" r="3" fill="#eaeced" opacity="0.8" />
         </svg>
-      </div>
+      </div> */}
 
-      {/* Floating Graphics - Right Side */}
-      <div ref={floatingGraphicsRef} className="floating-graphics">
+      {/* Floating Graphics - Right Side - TEMPORARILY HIDDEN */}
+      {/* <div ref={floatingGraphicsRef} className="floating-graphics">
         <div ref={el => { shapeRefs.current[0] = el }} className="float-shape shape-1">
           <svg viewBox="0 0 80 80" fill="none">
             <rect x="10" y="10" width="60" height="60" stroke="#afc0ef" strokeWidth="1"/>
@@ -365,11 +365,11 @@ const Hero = () => {
             <rect x="23" y="23" width="12" height="12" stroke="#eaeced" strokeWidth="1"/>
           </svg>
         </div>
-      </div>
+      </div> */}
 
       {/* Scroll Container */}
-      <div ref={scrollContainerRef} className="scroll-container">
-        <div ref={pinnedSectionRef} className="pinned-section">
+      <div ref={scrollContainerRef} className="scroll-container" id="home">
+        <div ref={pinnedSectionRef} className="pinned-section" id="about">
           <div className="words-container">
             {/* Word 1: FORGE */}
             <div ref={word1Ref} className="word-wrapper">
