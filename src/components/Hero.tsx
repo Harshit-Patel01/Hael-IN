@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import '../styles/Hero.css'
@@ -72,8 +72,8 @@ const Hero = ({
     return { startPositions, endPositions }
   }
 
-  // Position words immediately on mount (loader covers everything)
-  useEffect(() => {
+  // Position words immediately on mount using useLayoutEffect (before paint, prevents flash)
+  useLayoutEffect(() => {
     const { startPositions } = getPositions()
     const words = [word1Ref.current, word2Ref.current, word3Ref.current]
 
