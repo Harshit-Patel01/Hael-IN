@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import '../styles/Loader.css'
 
-const Loader = () => {
+const Loader = ({ onComplete }: { onComplete?: () => void }) => {
   const loaderRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -14,13 +14,15 @@ const Loader = () => {
       delay: 0.5,
       ease: 'power2.inOut',
       onComplete: () => {
-        // Dispatch custom event for Astro page to listen to
+        // Dispatch custom event for components listening (Hero)
         window.dispatchEvent(new CustomEvent('loader-complete'))
+        // Call parent onComplete to unlock scroll and show other components
+        if (onComplete) onComplete()
       }
     })
 
     return () => tl.kill()
-  }, [])
+  }, [onComplete])
 
   return (
     <div ref={loaderRef} className="loader">

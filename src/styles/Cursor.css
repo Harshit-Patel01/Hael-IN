@@ -2,7 +2,7 @@
 .cursor {
   position: fixed;
   pointer-events: none;
-  z-index: 99999;
+  z-index: 100000;
   mix-blend-mode: difference;
 }
 

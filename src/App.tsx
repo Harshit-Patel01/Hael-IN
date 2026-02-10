@@ -75,11 +75,11 @@ function App() {
       {/* Scroll Progress Indicator */}
       <div className="scroll-progress-bar" id="scroll-progress" />
 
+      {/* Custom Cursor - Always rendered to ensure visibility */}
+      <Cursor />
+
       {/* Loader - dark background overlay that fades out */}
       {isLoading && <Loader onComplete={handleLoaderComplete} />}
-
-      {/* Custom Cursor */}
-      {!isLoading && <Cursor />}
 
       {/* Header */}
       {!isLoading && <Header />}

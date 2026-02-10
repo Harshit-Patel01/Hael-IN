@@ -36,49 +36,37 @@ const Cursor = () => {
       }
     }
 
-    const handleMouseEnter = (e: Event) => {
+    const handleMouseOver = (e: Event) => {
       const target = e.target as HTMLElement
-      setIsHovering(true)
 
-      // Check if element has lens-reveal class
+      // Check for interactive elements
+      if (target.closest('a, button, .nav-link, .logo, .grid-icon, .indicator-dot, .project-card, .profile-card, .contact-card')) {
+        setIsHovering(true)
+      } else {
+        setIsHovering(false)
+      }
+
+      // Check for lens reveal elements
       if (target.closest('.lens-reveal')) {
         setIsLensActive(true)
-      }
-    }
-
-    const handleMouseLeave = (e: Event) => {
-      const target = e.target as HTMLElement
-      setIsHovering(false)
-
-      if (target.closest('.lens-reveal')) {
+      } else {
         setIsLensActive(false)
       }
     }
 
-    const interactiveElements = document.querySelectorAll('a, button, .nav-link, .logo, .grid-icon, .indicator-dot, .project-card, .profile-card, .contact-card')
-    interactiveElements.forEach(el => {
-      el.addEventListener('mouseenter', handleMouseEnter)
-      el.addEventListener('mouseleave', handleMouseLeave)
-    })
-
-    const lensElements = document.querySelectorAll('.lens-reveal')
-    lensElements.forEach(el => {
-      el.addEventListener('mouseenter', handleMouseEnter)
-      el.addEventListener('mouseleave', handleMouseLeave)
-    })
+    const handleMouseLeave = () => {
+      setIsHovering(false)
+      setIsLensActive(false)
+    }
 
     window.addEventListener('mousemove', handleMouseMove)
+    document.addEventListener('mouseover', handleMouseOver)
+    document.addEventListener('mouseleave', handleMouseLeave)
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove)
-      interactiveElements.forEach(el => {
-        el.removeEventListener('mouseenter', handleMouseEnter)
-        el.removeEventListener('mouseleave', handleMouseLeave)
-      })
-      lensElements.forEach(el => {
-        el.removeEventListener('mouseenter', handleMouseEnter)
-        el.removeEventListener('mouseleave', handleMouseLeave)
-      })
+      document.removeEventListener('mouseover', handleMouseOver)
+      document.removeEventListener('mouseleave', handleMouseLeave)
     }
   }, [])
 
