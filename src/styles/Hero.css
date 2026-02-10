@@ -213,7 +213,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 10;
+  z-index: 1; /* Lowered from 10 to allow sections to render above */
   pointer-events: none; /* Keep this, but make interactive elements clickable below */
   will-change: transform;
 }
