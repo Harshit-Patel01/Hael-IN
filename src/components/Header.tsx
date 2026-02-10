@@ -155,8 +155,10 @@ const Header = () => {
             <ul className="nav-links">
               <li><a href="#home" className={`nav-link ${activeSection === 0 ? 'active' : ''}`}>Home</a></li>
               <li><a href="#about" className={`nav-link ${activeSection === 1 ? 'active' : ''}`}>About</a></li>
-              <li><a href="#work" className={`nav-link ${activeSection === 2 ? 'active' : ''}`}>Work</a></li>
-              <li><a href="#contact" className={`nav-link ${activeSection === 3 ? 'active' : ''}`}>Contact</a></li>
+              <li><a href="#skills" className={`nav-link ${activeSection === 2 ? 'active' : ''}`}>Skills</a></li>
+              <li><a href="#experience" className={`nav-link ${activeSection === 3 ? 'active' : ''}`}>Experience</a></li>
+              <li><a href="#work" className={`nav-link ${activeSection === 4 ? 'active' : ''}`}>Work</a></li>
+              <li><a href="#contact" className={`nav-link ${activeSection === 5 ? 'active' : ''}`}>Contact</a></li>
             </ul>
 
             {/* Grid Icon */}

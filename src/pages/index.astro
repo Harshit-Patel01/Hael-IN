@@ -3,6 +3,8 @@ import Loader from '../components/Loader';
 import Cursor from '../components/Cursor';
 import Header from '../components/Header';
 import Hero from '../components/Hero';
+import Skills from '../components/Skills';
+import Experience from '../components/Experience';
 import Work from '../components/Work';
 import Stats from '../components/Stats';
 import Contact from '../components/Contact';
@@ -54,6 +56,12 @@ import '../styles/global.css';
   <div class="scroll-hint" id="scroll-hint">
     scroll
   </div>
+
+  <!-- Skills Section - Tech Stack -->
+  <Skills client:visible />
+
+  <!-- Experience Section - Timeline -->
+  <Experience client:visible />
 
   <!-- Work Section - Lazy load when visible -->
   <Work client:visible />
