@@ -1,0 +1,130 @@
+import { useEffect, useRef } from 'react'
+import { gsap } from 'gsap'
+import '../styles/Header.css'
+
+interface HeaderProps {
+  activeSection: number
+}
+
+const Header = ({ activeSection }: HeaderProps) => {
+  const headerRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline()
+
+      // Header slides down
+      tl.fromTo(headerRef.current,
+        { y: -100, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          ease: 'power3.out'
+        }
+      )
+
+      // Logo spins in
+      tl.fromTo('.logo-svg',
+        { scale: 0, rotation: -180 },
+        {
+          scale: 1,
+          rotation: 0,
+          duration: 0.6,
+          ease: 'back.out(1.7)'
+        }, '-=0.4')
+
+      // Nav links stagger in
+      tl.fromTo('.nav-link',
+        { y: -20, opacity: 0 },
+        {
+          y: 0,
+          opacity: 0.6,
+          stagger: 0.08,
+          duration: 0.4,
+          ease: 'power2.out'
+        }, '-=0.3')
+
+      // Grid icon pops in
+      tl.fromTo('.grid-icon',
+        { scale: 0 },
+        {
+          scale: 1,
+          duration: 0.4,
+          ease: 'back.out(1.7)'
+        }, '-=0.2')
+    }, headerRef)
+
+    return () => ctx.revert()
+  }, [])
+
+  return (
+    <>
+      <header ref={headerRef} className="header">
+        <div className="header-inner">
+          {/* Logo */}
+          <div className="logo">
+            <svg className="logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              {/* Outer hexagon */}
+              <polygon
+                points="20,3 35,11 35,29 20,37 5,29 5,11"
+                stroke="#a67c52"
+                strokeWidth="1.5"
+                fill="none"
+                opacity="0.7"
+              />
+              {/* Inner triangle up */}
+              <polygon
+                points="20,8 30,25 10,25"
+                stroke="#e2d8c3"
+                strokeWidth="1"
+                fill="none"
+                opacity="0.6"
+              />
+              {/* Inner triangle down */}
+              <polygon
+                points="20,30 27,15 13,15"
+                fill="#5c4d3f"
+                opacity="0.5"
+              />
+              {/* Center core */}
+              <circle cx="20" cy="20" r="4" fill="#a67c52" opacity="0.8"/>
+              <circle cx="20" cy="20" r="2" fill="#e2d8c3"/>
+              {/* Node points */}
+              <circle cx="20" cy="8" r="2.5" fill="#a67c52"/>
+              <circle cx="30" cy="25" r="2.5" stroke="#e2d8c3" strokeWidth="1" fill="none"/>
+              <circle cx="10" cy="25" r="2.5" fill="#5c4d3f"/>
+              {/* Connection lines */}
+              <line x1="20" y1="8" x2="20" y2="16" stroke="#a67c52" strokeWidth="0.75" opacity="0.4"/>
+              <line x1="30" y1="25" x2="24" y2="20" stroke="#e2d8c3" strokeWidth="0.75" opacity="0.4"/>
+              <line x1="10" y1="25" x2="16" y2="20" stroke="#5c4d3f" strokeWidth="0.75" opacity="0.4"/>
+            </svg>
+          </div>
+
+          {/* Navigation */}
+          <nav className="nav">
+            <ul className="nav-links">
+              <li><a href="#home" className={`nav-link ${activeSection === 0 ? 'active' : ''}`}>Home</a></li>
+              <li><a href="#about" className={`nav-link ${activeSection === 1 ? 'active' : ''}`}>About</a></li>
+              <li><a href="#work" className="nav-link">Work</a></li>
+              <li><a href="#contact" className="nav-link">Contact</a></li>
+            </ul>
+
+            {/* Grid Icon */}
+            <div className="grid-icon">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      {/* Header Blur Gradient */}
+      <div className="header-blur" />
+    </>
+  )
+}
+
+export default Header
