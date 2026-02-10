@@ -32,25 +32,25 @@ const Footer = () => {
           <svg className="footer-logo" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
             <polygon
               points="20,3 35,11 35,29 20,37 5,29 5,11"
-              stroke="#a67c52"
+              stroke="var(--primary)"
               strokeWidth="1.5"
               fill="none"
               opacity="0.7"
             />
             <polygon
               points="20,8 30,25 10,25"
-              stroke="#e2d8c3"
+              stroke="var(--cream)"
               strokeWidth="1"
               fill="none"
               opacity="0.6"
             />
             <polygon
               points="20,30 27,15 13,15"
-              fill="#5c4d3f"
+              fill="var(--brown-dark)"
               opacity="0.5"
             />
-            <circle cx="20" cy="20" r="4" fill="#a67c52" opacity="0.8"/>
-            <circle cx="20" cy="20" r="2" fill="#e2d8c3"/>
+            <circle cx="20" cy="20" r="4" fill="var(--primary)" opacity="0.8"/>
+            <circle cx="20" cy="20" r="2" fill="var(--cream)"/>
           </svg>
           <div className="footer-brand-text">
             <span className="footer-name">HAEL</span>
