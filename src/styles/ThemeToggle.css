@@ -1,0 +1,97 @@
+/* Theme Toggle Button */
+.theme-toggle {
+  position: fixed;
+  top: 1.5rem;
+  right: 6rem;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: rgba(175, 192, 239, 0.1);
+  border: 1px solid rgba(175, 192, 239, 0.2);
+  color: var(--primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+}
+
+.theme-toggle:hover {
+  background: rgba(175, 192, 239, 0.2);
+  border-color: var(--primary);
+  transform: scale(1.1) rotate(20deg);
+}
+
+.theme-toggle svg {
+  width: 22px;
+  height: 22px;
+  transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover svg {
+  transform: rotate(20deg);
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .theme-toggle {
+    top: 1rem;
+    right: 1rem;
+    width: 40px;
+    height: 40px;
+  }
+
+  .theme-toggle svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Light theme color adjustments */
+[data-theme="light"] {
+  --bg-dark: #f5f5f7;
+  --cream: #1d1d1f;
+  --brown-dark: #afc0ef;
+  --primary: #5b6fa8;
+  --primary-light: #7a8fc4;
+}
+
+[data-theme="light"] body {
+  background-color: var(--bg-dark);
+  color: var(--cream);
+}
+
+[data-theme="light"] .grid-bg {
+  background-image:
+    linear-gradient(rgba(91, 111, 168, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(91, 111, 168, 0.08) 1px, transparent 1px);
+}
+
+[data-theme="light"] .loader {
+  background: var(--bg-dark);
+}
+
+[data-theme="light"] .loader-bg-grid {
+  background-image:
+    linear-gradient(rgba(91, 111, 168, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(91, 111, 168, 0.06) 1px, transparent 1px);
+}
+
+[data-theme="light"] ::selection {
+  background: rgba(91, 111, 168, 0.3);
+  color: var(--cream);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: var(--primary);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-light);
+}
