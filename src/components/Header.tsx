@@ -8,34 +8,40 @@ interface HeaderProps {
 
 const Header = ({ activeSection }: HeaderProps) => {
   const headerRef = useRef<HTMLElement>(null)
+  const logoRef = useRef<SVGSVGElement>(null)
+  const gridIconRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline()
+    if (!headerRef.current || !logoRef.current || !gridIconRef.current) return
 
-      // Header slides down
-      tl.fromTo(headerRef.current,
-        { y: -100, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          ease: 'power3.out'
-        }
-      )
+    const navLinks = headerRef.current.querySelectorAll('.nav-link')
 
-      // Logo spins in
-      tl.fromTo('.logo-svg',
-        { scale: 0, rotation: -180 },
-        {
-          scale: 1,
-          rotation: 0,
-          duration: 0.6,
-          ease: 'back.out(1.7)'
-        }, '-=0.4')
+    const tl = gsap.timeline()
 
-      // Nav links stagger in
-      tl.fromTo('.nav-link',
+    // Header slides down
+    tl.fromTo(headerRef.current,
+      { y: -100, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.8,
+        ease: 'power3.out'
+      }
+    )
+
+    // Logo spins in
+    tl.fromTo(logoRef.current,
+      { scale: 0, rotation: -180 },
+      {
+        scale: 1,
+        rotation: 0,
+        duration: 0.6,
+        ease: 'back.out(1.7)'
+      }, '-=0.4')
+
+    // Nav links stagger in
+    if (navLinks.length) {
+      tl.fromTo(navLinks,
         { y: -20, opacity: 0 },
         {
           y: 0,
@@ -44,18 +50,18 @@ const Header = ({ activeSection }: HeaderProps) => {
           duration: 0.4,
           ease: 'power2.out'
         }, '-=0.3')
+    }
 
-      // Grid icon pops in
-      tl.fromTo('.grid-icon',
-        { scale: 0 },
-        {
-          scale: 1,
-          duration: 0.4,
-          ease: 'back.out(1.7)'
-        }, '-=0.2')
-    }, headerRef)
+    // Grid icon pops in
+    tl.fromTo(gridIconRef.current,
+      { scale: 0 },
+      {
+        scale: 1,
+        duration: 0.4,
+        ease: 'back.out(1.7)'
+      }, '-=0.2')
 
-    return () => ctx.revert()
+    return () => tl.kill()
   }, [])
 
   return (
@@ -64,7 +70,7 @@ const Header = ({ activeSection }: HeaderProps) => {
         <div className="header-inner">
           {/* Logo */}
           <div className="logo">
-            <svg className="logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg ref={logoRef} className="logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
               {/* Outer hexagon */}
               <polygon
                 points="20,3 35,11 35,29 20,37 5,29 5,11"
@@ -111,7 +117,7 @@ const Header = ({ activeSection }: HeaderProps) => {
             </ul>
 
             {/* Grid Icon */}
-            <div className="grid-icon">
+            <div ref={gridIconRef} className="grid-icon">
               <span></span>
               <span></span>
               <span></span>
