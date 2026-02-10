@@ -7,7 +7,7 @@
   padding: 8rem 5%;
   overflow: hidden;
   background-color: var(--bg-stats);
-  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5); /* Shadow for depth */
+  box-shadow: var(--section-shadow);
 }
 
 .stats-content {

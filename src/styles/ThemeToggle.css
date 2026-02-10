@@ -1,13 +1,11 @@
 /* Theme Toggle Button */
 .theme-toggle {
-  position: fixed;
-  top: 1.5rem;
-  right: 6rem;
+  /* Removed fixed positioning to allow flow in Header */
   width: 45px;
   height: 45px;
   border-radius: 50%;
-  background: rgba(175, 192, 239, 0.1);
-  border: 1px solid rgba(175, 192, 239, 0.2);
+  background: var(--tag-bg);
+  border: 1px solid var(--glass-border);
   color: var(--primary);
   cursor: pointer;
   display: flex;
@@ -20,7 +18,7 @@
 }
 
 .theme-toggle:hover {
-  background: rgba(175, 192, 239, 0.2);
+  background: var(--glass-border);
   border-color: var(--primary);
   transform: scale(1.1) rotate(20deg);
 }
@@ -38,8 +36,6 @@
 /* Mobile responsive */
 @media (max-width: 768px) {
   .theme-toggle {
-    top: 1rem;
-    right: 1rem;
     width: 40px;
     height: 40px;
   }

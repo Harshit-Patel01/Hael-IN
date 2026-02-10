@@ -13,7 +13,7 @@
   background-color: var(--bg-skills);
   padding: 0;
   overflow: hidden; /* Hide the extra height content */
-  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--section-shadow);
 }
 
 .skills-sticky-container {
@@ -75,7 +75,7 @@
 
 .skill-card-inner:hover {
   border-color: var(--primary);
-  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  box-shadow: var(--card-shadow);
   background: var(--glass-border);
 }
 

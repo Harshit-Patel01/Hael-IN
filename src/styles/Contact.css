@@ -8,7 +8,7 @@
   display: flex;
   align-items: center;
   background-color: var(--bg-contact);
-  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5); /* Shadow for depth */
+  box-shadow: var(--section-shadow);
 }
 
 .contact-wrapper {

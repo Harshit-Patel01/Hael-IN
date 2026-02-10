@@ -6,7 +6,7 @@
   padding: 4rem 5%;
   background: var(--bg-footer); /* Ensure it covers previous content if sticky */
   overflow: hidden;
-  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--section-shadow);
 }
 
 .footer-top {

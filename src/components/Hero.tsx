@@ -364,35 +364,35 @@ const Hero = () => {
       {/* <div ref={floatingGraphicsRef} className="floating-graphics">
         <div ref={el => { shapeRefs.current[0] = el }} className="float-shape shape-1">
           <svg viewBox="0 0 80 80" fill="none">
-            <rect x="10" y="10" width="60" height="60" stroke="#afc0ef" strokeWidth="1"/>
-            <rect x="25" y="25" width="30" height="30" fill="#afc0ef" opacity="0.3"/>
+            <rect x="10" y="10" width="60" height="60" stroke="var(--primary)" strokeWidth="1"/>
+            <rect x="25" y="25" width="30" height="30" fill="var(--primary)" opacity="0.3"/>
           </svg>
         </div>
         <div ref={el => { shapeRefs.current[1] = el }} className="float-shape shape-2">
           <svg viewBox="0 0 60 60" fill="none">
-            <circle cx="30" cy="30" r="25" stroke="#eaeced" strokeWidth="1"/>
-            <circle cx="30" cy="30" r="10" fill="#eaeced" opacity="0.2"/>
+            <circle cx="30" cy="30" r="25" stroke="var(--cream)" strokeWidth="1"/>
+            <circle cx="30" cy="30" r="10" fill="var(--cream)" opacity="0.2"/>
           </svg>
         </div>
         <div ref={el => { shapeRefs.current[2] = el }} className="float-shape shape-3">
           <svg viewBox="0 0 100 100" fill="none">
-            <polygon points="50,10 90,90 10,90" stroke="#3f3b39" strokeWidth="1" fill="none"/>
-            <polygon points="50,30 70,70 30,70" fill="#3f3b39" opacity="0.2"/>
+            <polygon points="50,10 90,90 10,90" stroke="var(--brown-dark)" strokeWidth="1" fill="none"/>
+            <polygon points="50,30 70,70 30,70" fill="var(--brown-dark)" opacity="0.2"/>
           </svg>
         </div>
         <div ref={el => { shapeRefs.current[3] = el }} className="float-shape shape-4">
           <svg viewBox="0 0 50 50" fill="none">
-            <line x1="0" y1="25" x2="50" y2="25" stroke="#afc0ef" strokeWidth="1"/>
-            <line x1="25" y1="0" x2="25" y2="50" stroke="#afc0ef" strokeWidth="1"/>
-            <circle cx="25" cy="25" r="8" stroke="#afc0ef" strokeWidth="1"/>
+            <line x1="0" y1="25" x2="50" y2="25" stroke="var(--primary)" strokeWidth="1"/>
+            <line x1="25" y1="0" x2="25" y2="50" stroke="var(--primary)" strokeWidth="1"/>
+            <circle cx="25" cy="25" r="8" stroke="var(--primary)" strokeWidth="1"/>
           </svg>
         </div>
         <div ref={el => { shapeRefs.current[4] = el }} className="float-shape shape-5">
           <svg viewBox="0 0 40 40" fill="none">
-            <rect x="5" y="5" width="12" height="12" fill="#eaeced" opacity="0.3"/>
-            <rect x="23" y="5" width="12" height="12" fill="#afc0ef" opacity="0.3"/>
-            <rect x="5" y="23" width="12" height="12" fill="#3f3b39" opacity="0.3"/>
-            <rect x="23" y="23" width="12" height="12" stroke="#eaeced" strokeWidth="1"/>
+            <rect x="5" y="5" width="12" height="12" fill="var(--cream)" opacity="0.3"/>
+            <rect x="23" y="5" width="12" height="12" fill="var(--primary)" opacity="0.3"/>
+            <rect x="5" y="23" width="12" height="12" fill="var(--brown-dark)" opacity="0.3"/>
+            <rect x="23" y="23" width="12" height="12" stroke="var(--cream)" strokeWidth="1"/>
           </svg>
         </div>
       </div> */}

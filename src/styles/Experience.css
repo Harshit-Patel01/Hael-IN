@@ -5,7 +5,7 @@
   top: 0;
   z-index: 20;
   background-color: var(--bg-experience);
-  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5); /* Shadow for stacking depth */
+  box-shadow: var(--section-shadow);
 }
 
 .experience-pinned-container {
@@ -18,6 +18,7 @@
   flex-direction: column;
   justify-content: center;
   padding: 8rem 5%; /* Increased top/bottom padding for more space */
+  margin: 0 auto;
 }
 
 .experience-header {
@@ -52,10 +53,10 @@
 /* Timeline Cards Container */
 .timeline-cards-container {
   position: relative;
-  width: 100%;
+  width: 70%;
   max-width: 1000px;
   height: 60vh;
-  margin-left: 15%; /* Space for the line */
+  margin-left: 25%; /* Space for the line */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -83,7 +84,7 @@
 }
 
 .timeline-card.active {
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--card-shadow-active);
   border-color: var(--primary);
 }
 
