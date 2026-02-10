@@ -5,9 +5,7 @@ import '../styles/Cursor.css'
 const Cursor = () => {
   const cursorDotRef = useRef<HTMLDivElement>(null)
   const cursorRingRef = useRef<HTMLDivElement>(null)
-  const cursorLensRef = useRef<HTMLDivElement>(null)
   const [isHovering, setIsHovering] = useState(false)
-  const [isLensActive, setIsLensActive] = useState(false)
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -25,38 +23,27 @@ const Cursor = () => {
           ease: 'power2.out'
         })
       }
-
-      if (cursorLensRef.current) {
-        gsap.to(cursorLensRef.current, {
-          x: e.clientX,
-          y: e.clientY,
-          duration: 0.15,
-          ease: 'power2.out'
-        })
-      }
     }
 
     const handleMouseOver = (e: Event) => {
       const target = e.target as HTMLElement
 
       // Check for interactive elements
-      if (target.closest('a, button, .nav-link, .logo, .indicator-dot, .project-card, .profile-card, .contact-card')) {
+      // Exclude Work and Stats cards from the "lens" hover effect per user request
+      if (target.closest('.project-card') || target.closest('.profile-card') || target.closest('.github-card-large')) {
+        setIsHovering(false)
+        return
+      }
+
+      if (target.closest('a, button, .nav-link, .logo, .indicator-dot, .contact-card')) {
         setIsHovering(true)
       } else {
         setIsHovering(false)
-      }
-
-      // Check for lens reveal elements
-      if (target.closest('.lens-reveal')) {
-        setIsLensActive(true)
-      } else {
-        setIsLensActive(false)
       }
     }
 
     const handleMouseLeave = () => {
       setIsHovering(false)
-      setIsLensActive(false)
     }
 
     window.addEventListener('mousemove', handleMouseMove)
@@ -74,9 +61,6 @@ const Cursor = () => {
     <>
       <div ref={cursorDotRef} className="cursor cursor-dot" />
       <div ref={cursorRingRef} className={`cursor cursor-ring ${isHovering ? 'hover' : ''}`} />
-      <div ref={cursorLensRef} className={`cursor-lens ${isLensActive ? 'active' : ''}`}>
-        <div className="lens-glass" />
-      </div>
     </>
   )
 }

@@ -262,17 +262,16 @@ const Hero = () => {
           })
 
           // Scale down Hero content for stacking effect
-          if (pinnedSectionRef.current) {
-            gsap.to(pinnedSectionRef.current, {
+          if (scrollContainerRef.current) {
+            gsap.to(scrollContainerRef.current, {
               scale: 0.9,
-              // opacity: 0, // Removed per user request to prevent "blackout"
-              // filter: 'brightness(0.5)', // Removed per user request
-              ease: 'none',
+              opacity: 0.5,
+              borderRadius: '20px',
               scrollTrigger: {
                 trigger: skillsSection,
                 start: 'top bottom',
                 end: 'top top',
-                scrub: 1
+                scrub: true
               }
             })
           }

@@ -1,28 +1,11 @@
 /* ========== FOOTER ========== */
 .footer {
   position: sticky;
-  top: 0; /* Or relative if it should just follow Contact */
+  top: 0;
   z-index: 60;
   padding: 4rem 5%;
   background: var(--bg-footer); /* Ensure it covers previous content if sticky */
   overflow: hidden;
-  /* Since it's the last element, sticky might act weird if there's no scroll space after.
-     Often footers are just relative after the last sticky section.
-     But if we want it to slide over Contact, it needs to be sticky too or Contact needs to stay put.
-     Actually, if Contact is sticky, the Footer naturally scrolls up over it if the body continues?
-     No, if Contact is sticky top:0, it STAYS there. The footer needs to come up and cover it.
-     So Footer needs a higher z-index and background.
-  */
-  position: relative; /* Change back to relative so it scrolls naturally INTO view, covering the sticky contact section?
-     Wait, if Contact is sticky top:0, it will stay fixed as we scroll down.
-     The Footer needs to scroll UP over it.
-     For that to happen, Footer needs to be in the flow.
-     If Contact is sticky, it takes up space in flow, but stays fixed visually.
-     The Footer follows it in flow. As we scroll, Footer moves up.
-     Since Contact is sticky, it stays at top:0.
-     Footer will slide UP over it IF z-index is higher.
-  */
-  background: var(--bg-dark);
   box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
 }
 
@@ -31,7 +14,7 @@
   justify-content: space-between;
   align-items: center;
   padding-bottom: 3rem;
-  border-bottom: 1px solid rgba(166, 124, 82, 0.1);
+  border-bottom: 1px solid var(--glass-border);
   position: relative;
   z-index: 2;
 }
@@ -123,7 +106,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(166, 124, 82, 0.2);
+  border: 1px solid var(--glass-border);
   color: var(--cream);
   opacity: 0.4;
   transition: all 0.3s ease;

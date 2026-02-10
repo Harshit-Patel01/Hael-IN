@@ -24,26 +24,24 @@ CSS Variables:
 --bg-dark: #201d1b
 ```
 
-## Current Project State (Astro Migration Complete)
-- **Framework**: Migrated from React + Vite to Astro with React integration
-- **Main entry**: src/pages/index.astro (file-based routing)
-- **Components**: All components refactored to work standalone without App.tsx props
-- **Hydration strategy**:
-  - client:load: Loader, Cursor, Header, Hero, ThemeToggle (need immediate interactivity)
-  - client:visible: Skills, Experience, Work, Stats, Contact, Footer (lazy-loaded)
-- **State management**: Client-side script in index.astro handles scroll tracking, section indicators
-- **Loader**: Dispatches 'loader-complete' custom event instead of callback
-- **Hero**: Listens for loader event, manipulates DOM directly for state changes
-- **Header**: Uses internal ScrollTrigger for active section detection
+## Current Project State (React + Vite)
+- **Framework**: React + Vite (Migrated back from Astro)
+- **Main entry**: src/main.tsx -> src/App.tsx
+- **Routing**: Single Page Application with scroll-based navigation
+- **Components**: Functional React components with internal GSAP animations
+- **Styling**: CSS Modules / Global CSS with CSS variables for themes
+- **Loader**: Custom Loader component with onComplete callback
 
-## Sections Order
-1. **Home/Hero** (#home) - Landing with block reveal animations
-2. **About** (#about) - Within Hero scroll section
-3. **Skills** (#skills) - Tech stack with categories and skill bars
-4. **Experience** (#experience) - Timeline with work/projects/education
-5. **Work** (#work) - Project showcase
-6. **Stats** (#stats) - GitHub activity and social links
-7. **Contact** (#contact) - Contact information
+## Sections Order & Stacking (Z-Index)
+All sections use `position: sticky; top: 0` for the stacking card effect.
+1. **Home/Hero** (#home) - z-index: 1 (Fixed content, relative scroll container)
+2. **Skills** (#skills) - z-index: 10 (Horizontal scroll track)
+3. **Experience** (#experience) - z-index: 20 (Vertical timeline)
+4. **Work** (#work) - z-index: 30 (Project grid)
+5. **Stats** (#stats) - z-index: 40 (GitHub stats)
+6. **Contact** (#contact) - z-index: 50 (Contact info)
+7. **Footer** - z-index: 60 (Copyright & links)
+8. **Header** - z-index: 10000 (Fixed on top)
 
 ## UI Enhancements
 - **Scroll Progress Bar**: Top indicator showing page scroll progress
@@ -63,11 +61,20 @@ CSS Variables:
 4. **New Sections** (commit bff418b): Experience timeline and Skills/Tech Stack sections
 5. **Clickability Fix** (commit 18992d7): Added pointer-events: auto to all interactive elements, fixed Hero height from 300vh to 100vh
 6. **Layering Fix** (commit 67663bd): Fixed cursor rendering and section z-index layering issues
-7. **Animation Polish** (Current):
-   - Removed "blackout" effect (brightness filter) from stacking animations.
-   - Smoothed Header logo entrance (2s duration, power4.inOut).
-   - Removed duplicate grid icons from Header.
-   - Fixed syntax error in Experience section.
+7. **Stacking Animation** (Current): Implemented sticky stacking card effect across all sections (Hero -> Skills -> Experience -> Work -> Stats -> Contact -> Footer) with scale/dim effects.
+8. **Skills Redesign** (Current): Converted Skills section from progress bars to a grid of category cards with tags.
+9. **Hero Cleanup** (Current): Fixed issue where Hero text ("FORGE/PROBE/MESH") remained visible over other sections.
+10. **Visual Polish** (Current):
+    - **Distinct Section Colors**: Assigned unique background shades to each section for better separation.
+    - **Removed Dimming**: Removed the `brightness(0.5)` filter from the stacking animation to prevent "blacking out".
+    - **Header Animation**: Added an initial entrance animation where the Logo starts center-screen and moves to position.
+    - **Theme Toggle**: Moved inside the Header to prevent overlapping content.
+11. **Responsive & Stacking Fixes** (Current):
+    - Replaced GSAP pinning with CSS `position: sticky` for robust stacking.
+    - Added z-index hierarchy (Header: 10000).
+    - Reduced scroll distance for Skills section.
+    - Implemented 3D scroll effect for Work section.
+    - Improved Header mobile responsiveness and active state detection.
 
 ## Performance Optimizations
 - Astro's partial hydration reduces JavaScript bundle size

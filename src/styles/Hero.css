@@ -10,8 +10,8 @@
   pointer-events: none;
   z-index: 0;
   background-image:
-    linear-gradient(rgba(175, 192, 239, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(175, 192, 239, 0.04) 1px, transparent 1px);
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
   background-size: 80px 80px;
   mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 100%);
@@ -29,7 +29,8 @@
 .orb-1 {
   width: 500px;
   height: 500px;
-  background: rgba(175, 192, 239, 0.12);
+  background: var(--primary);
+  opacity: 0.12;
   top: 5%;
   left: 5%;
 }
@@ -37,7 +38,8 @@
 .orb-2 {
   width: 400px;
   height: 400px;
-  background: rgba(63, 59, 57, 0.15);
+  background: var(--brown-dark);
+  opacity: 0.15;
   bottom: 10%;
   right: 10%;
 }
@@ -216,6 +218,7 @@
   z-index: 1; /* Lowered from 10 to allow sections to render above */
   pointer-events: none; /* Keep this, but make interactive elements clickable below */
   will-change: transform;
+  background-color: var(--bg-hero);
 }
 
 /* Words container */

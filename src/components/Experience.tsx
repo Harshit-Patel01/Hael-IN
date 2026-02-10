@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import '../styles/Experience.css'
@@ -17,78 +17,107 @@ interface ExperienceItem {
 
 const experiences: ExperienceItem[] = [
   {
-    year: '2024 - Present',
-    title: 'Full Stack Developer',
-    company: 'Tech Company',
-    location: 'Remote',
-    description: 'Building scalable web applications with modern frameworks and cloud infrastructure.',
-    technologies: ['React', 'Node.js', 'AWS', 'PostgreSQL'],
-    type: 'work'
-  },
-  {
-    year: '2023 - 2024',
-    title: 'Software Engineer',
-    company: 'Startup Inc.',
-    location: 'San Francisco, CA',
-    description: 'Developed microservices architecture and implemented CI/CD pipelines.',
-    technologies: ['TypeScript', 'Docker', 'Kubernetes', 'MongoDB'],
-    type: 'work'
+    year: '2024 - 2028',
+    title: 'B.Tech in CSE-AI',
+    company: 'KIET Group of Institutions',
+    location: 'Ghaziabad',
+    description: 'Specializing in Artificial Intelligence & Computer Science. Architecting scalable intelligent systems, researching neural network optimizations, and mastering advanced algorithmic problem-solving paradigms.',
+    technologies: ['Deep Learning', 'IoT', 'Algorithms'],
+    type: 'education'
   },
   {
     year: '2022 - 2023',
-    title: 'Cloud Infrastructure Platform',
-    company: 'Personal Project',
-    location: 'Open Source',
-    description: 'Created automated deployment system for multi-region cloud architecture.',
-    technologies: ['Terraform', 'AWS', 'Python'],
-    type: 'project'
-  },
-  {
-    year: '2020 - 2024',
-    title: 'Bachelor of Science in Computer Science',
-    company: 'University Name',
-    location: 'City, State',
-    description: 'Focused on software engineering, algorithms, and distributed systems.',
-    technologies: ['Data Structures', 'Algorithms', 'System Design'],
+    title: 'Intermediate (XII)',
+    company: 'Sacred Hearts School',
+    location: 'Bareilly',
+    description: 'Cultivated a rigorous analytical foundation in core sciences and advanced mathematics. Developed disciplined methodologies for complex problem decomposition and abstract thinking.',
+    technologies: ['Physics', 'Mathematics', 'Computer Science', 'Analytical Logic'],
     type: 'education'
   }
 ]
 
 const Experience = () => {
   const sectionRef = useRef<HTMLElement>(null)
-  const timelineRef = useRef<HTMLDivElement>(null)
-  const itemRefs = useRef<(HTMLDivElement | null)[]>([])
+  const containerRef = useRef<HTMLDivElement>(null)
+  const cardsRef = useRef<(HTMLDivElement | null)[]>([])
+  const progressRef = useRef<HTMLDivElement>(null)
+  const [isMobile, setIsMobile] = useState(false)
+
+  // Handle resize for mobile check
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth <= 768)
+    checkMobile()
+    window.addEventListener('resize', checkMobile)
+    return () => window.removeEventListener('resize', checkMobile)
+  }, [])
 
   useEffect(() => {
+    if (isMobile) return // Disable complex GSAP on mobile, rely on CSS
+
     const ctx = gsap.context(() => {
-      // Animate timeline line
-      if (timelineRef.current) {
-        gsap.from(timelineRef.current, {
-          scaleY: 0,
-          transformOrigin: 'top',
-          duration: 1.5,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 60%',
-            toggleActions: 'play none none reverse'
-          }
-        })
+      const cards = cardsRef.current.filter(Boolean)
+      const totalCards = cards.length
+
+      // Initialize first card
+      if (cards[0]) {
+        gsap.set(cards[0], { opacity: 1, visibility: 'visible', transform: 'translateY(0) scale(1)' })
+        cards[0].classList.add('active')
       }
 
-      // Animate timeline items
-      itemRefs.current.forEach((item, i) => {
-        if (item) {
-          gsap.from(item, {
-            x: i % 2 === 0 ? -100 : 100,
-            opacity: 0,
-            duration: 0.8,
-            delay: i * 0.15,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: item,
-              start: 'top 85%',
-              toggleActions: 'play none none reverse'
+      // Animate cards based on scroll - using CSS sticky, no GSAP pin
+      ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: 'top top',
+        end: 'bottom bottom', // Animate over the full height of the sticky section
+        scrub: 1,
+        onUpdate: (self) => {
+          // Update progress bar
+          if (progressRef.current) {
+            progressRef.current.style.height = `${self.progress * 100}%`
+          }
+
+          // Calculate current card index
+          const progress = self.progress
+          const index = Math.min(
+            Math.floor(progress * totalCards),
+            totalCards - 1
+          )
+
+          // Animate cards
+          cards.forEach((card, i) => {
+            if (!card) return
+
+            if (i === index) {
+              // Current Active Card
+              card.classList.add('active')
+              gsap.to(card, {
+                opacity: 1,
+                visibility: 'visible',
+                y: 0,
+                scale: 1,
+                duration: 0.5,
+                overwrite: true
+              })
+            } else if (i < index) {
+              // Previous Card (Slide up and fade)
+              card.classList.remove('active')
+              gsap.to(card, {
+                opacity: 0,
+                y: -100,
+                scale: 0.9,
+                duration: 0.5,
+                overwrite: true
+              })
+            } else {
+              // Next Card (Wait below)
+              card.classList.remove('active')
+              gsap.to(card, {
+                opacity: 0,
+                y: 100,
+                scale: 0.9,
+                duration: 0.5,
+                overwrite: true
+              })
             }
           })
         }
@@ -96,95 +125,49 @@ const Experience = () => {
     })
 
     return () => ctx.revert()
-  }, [])
-
-  // Stacking effect
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const nextSection = document.getElementById('work')
-      if (nextSection && sectionRef.current) {
-        gsap.to(sectionRef.current, {
-          scale: 0.9,
-          // opacity: 0, // Ensure opacity is not reduced
-          // filter: 'brightness(0.5)', // Removed per user request
-          ease: 'none',
-          scrollTrigger: {
-            trigger: nextSection,
-            start: 'top bottom',
-            end: 'top top',
-            scrub: true
-          }
-        })
-      }
-    })
-    return () => ctx.revert()
-  }, [])
-
-  const getTypeIcon = (type: 'work' | 'project' | 'education') => {
-    switch (type) {
-      case 'work':
-        return (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-          </svg>
-        )
-      case 'project':
-        return (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <polygon points="12 2 2 7 12 12 22 7 12 2" />
-            <polyline points="2 17 12 22 22 17" />
-            <polyline points="2 12 12 17 22 12" />
-          </svg>
-        )
-      case 'education':
-        return (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-            <path d="M6 12v5c3 3 9 3 12 0v-5" />
-          </svg>
-        )
-    }
-  }
+  }, [isMobile])
 
   return (
     <section ref={sectionRef} id="experience" className="experience-section">
-      <div className="section-header">
-        <div className="section-label">journey</div>
-        <h2 className="section-title">Experience & <span>Timeline</span></h2>
-      </div>
+      <div ref={containerRef} className="experience-pinned-container">
 
-      <div className="timeline-container">
-        <div ref={timelineRef} className="timeline-line" />
+        <div className="experience-header">
+          <div className="section-label">journey</div>
+          <h2 className="section-title">Timeline</h2>
+        </div>
 
-        {experiences.map((exp, index) => (
-          <div
-            key={index}
-            ref={el => { itemRefs.current[index] = el }}
-            className={`timeline-item ${index % 2 === 0 ? 'left' : 'right'} ${exp.type}`}
-          >
-            <div className="timeline-dot">
-              <div className="timeline-icon">
-                {getTypeIcon(exp.type)}
+        {/* Visual Line Progress */}
+        <div className="timeline-visual">
+          <div ref={progressRef} className="timeline-progress" />
+        </div>
+
+        <div className="timeline-cards-container">
+          {experiences.map((exp, index) => (
+            <div
+              key={index}
+              ref={el => { cardsRef.current[index] = el }}
+              className="timeline-card"
+            >
+              <div className="timeline-card-header">
+                <div>
+                  <h3 className="timeline-role">{exp.title}</h3>
+                  <div className="timeline-org">
+                    <span>{exp.company}</span>
+                  </div>
+                </div>
+                <div className="timeline-date">{exp.year}</div>
               </div>
-            </div>
 
-            <div className="timeline-content">
-              <div className="timeline-year">{exp.year}</div>
-              <h3 className="timeline-title">{exp.title}</h3>
-              <div className="timeline-company">
-                <span>{exp.company}</span>
-                <span className="timeline-location">{exp.location}</span>
-              </div>
-              <p className="timeline-description">{exp.description}</p>
-              <div className="timeline-tech">
+              <p className="timeline-body">{exp.description}</p>
+
+              <div className="timeline-tags">
                 {exp.technologies.map((tech, i) => (
                   <span key={i} className="tech-tag">{tech}</span>
                 ))}
               </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   )

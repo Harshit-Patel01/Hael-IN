@@ -10,14 +10,48 @@
   --brown-deeper: #2a2725;
   --bg-dark: #201d1b;
 
-  /* Section Backgrounds for Stacking Effect */
-  --bg-hero: #201d1b;
-  --bg-skills: #252321;
-  --bg-experience: #2a2826;
-  --bg-work: #2f2d2b;
-  --bg-stats: #343230;
-  --bg-contact: #393735;
-  --bg-footer: #201d1b;
+  /* Section Backgrounds - Dark Mode (Default) */
+  --bg-hero: #161616;      /* Near Black */
+  --bg-skills: #1c2329;    /* Deep Slate */
+  --bg-experience: #242022; /* Deep Espresso */
+  --bg-work: #1f2420;      /* Deep Forest */
+  --bg-stats: #241f24;     /* Deep Aubergine */
+  --bg-contact: #161616;   /* Near Black */
+  --bg-footer: #161616;
+
+  /* Grid Pattern */
+  --grid-color: rgba(175, 192, 239, 0.04);
+
+  /* UI Elements - Dark Mode */
+  --glass-bg: rgba(175, 192, 239, 0.05);
+  --glass-border: rgba(175, 192, 239, 0.1);
+  --tag-bg: rgba(175, 192, 239, 0.1);
+  --tag-color: var(--primary);
+}
+
+[data-theme='light'] {
+  --primary: #5c7cfa;      /* Blue-Indigo for better visibility */
+  --primary-light: #748ffc;
+  --cream: #201d1b;        /* Dark text for light mode */
+  --bg-dark: #ffffff;      /* White background base */
+  --brown-dark: #495057;   /* Slate gray */
+  --brown-deeper: #f1f3f5;
+
+  /* Section Backgrounds - Light Mode (Pastel/Sticky Notes) */
+  --bg-hero: #ffffff;      /* White */
+  --bg-skills: #f0f7ff;    /* Pale Blue */
+  --bg-experience: #fff5f5; /* Pale Rose */
+  --bg-work: #f2f9f2;      /* Pale Mint */
+  --bg-stats: #f8f5fa;     /* Pale Lavender */
+  --bg-contact: #fffbf0;   /* Pale Cream */
+  --bg-footer: #ffffff;
+
+  /* UI Elements - Light Mode */
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(92, 124, 250, 0.2);
+  --tag-bg: rgba(92, 124, 250, 0.1);
+  --tag-color: var(--primary);
+  --grid-color: rgba(92, 124, 250, 0.1);
 }
 
 * {
@@ -28,13 +62,23 @@
 }
 
 html, body {
-  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+  margin: 0;
+  padding: 0;
+  overflow-x: clip; /* Safer than hidden for sticky positioning */
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--bg-dark);
   color: var(--cream);
+  position: relative;
+  min-height: 100vh;
 }
 
 #root {

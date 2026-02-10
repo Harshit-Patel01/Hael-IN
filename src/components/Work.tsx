@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import '../styles/Work.css'
@@ -51,149 +51,145 @@ const projects: Project[] = [
 
 const Work = () => {
   const sectionRef = useRef<HTMLElement>(null)
-  const projectCardsRef = useRef<(HTMLDivElement | null)[]>([])
-  const parallaxBgRef = useRef<HTMLDivElement>(null)
+  const cardsRef = useRef<(HTMLDivElement | null)[]>([])
+  const [isMobile, setIsMobile] = useState(false)
+
+  // Handle resize for mobile check
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth <= 768)
+    checkMobile()
+    window.addEventListener('resize', checkMobile)
+    return () => window.removeEventListener('resize', checkMobile)
+  }, [])
 
   useEffect(() => {
+    if (isMobile) return
+
     const ctx = gsap.context(() => {
-      // Parallax background effect
-      if (parallaxBgRef.current) {
-        gsap.to(parallaxBgRef.current, {
-          y: -100,
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 1
-          }
-        })
+      const cards = cardsRef.current.filter(Boolean)
+      const totalCards = cards.length
+
+      // Initialize first card
+      if (cards[0]) {
+        gsap.set(cards[0], { opacity: 1, visibility: 'visible', transform: 'translateZ(0) scale(1) translateY(0)' })
+        cards[0].classList.add('active')
       }
 
-      // Project cards stagger animation with parallax
-      projectCardsRef.current.forEach((card, i) => {
-        if (card) {
-          // Entrance animation
-          gsap.to(card, {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            delay: i * 0.15,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: card,
-              start: 'top 85%',
-              toggleActions: 'play none none reverse'
+      // Animate cards based on scroll - using CSS sticky
+      ScrollTrigger.create({
+        trigger: sectionRef.current,
+        start: 'top top',
+        end: 'bottom bottom', // Animate over the full height of the sticky section
+        scrub: 1,
+        onUpdate: (self) => {
+          const progress = self.progress
+          const index = Math.min(
+            Math.floor(progress * totalCards),
+            totalCards - 1
+          )
+
+          cards.forEach((card, i) => {
+            if (!card) return
+
+            if (i === index) {
+              // Active Card - Front and center
+              card.classList.add('active')
+              gsap.to(card, {
+                opacity: 1,
+                visibility: 'visible',
+                y: 0,
+                z: 0,
+                rotateX: 0,
+                scale: 1,
+                duration: 0.8,
+                ease: 'power2.out',
+                overwrite: true
+              })
+            } else if (i < index) {
+              // Previous Card - Moves up and pushes back into 3D space (Stacking top)
+              card.classList.remove('active')
+              gsap.to(card, {
+                opacity: 0, // Fade out to avoid clutter
+                y: -150,
+                z: -200, // Push deeper
+                rotateX: 15, // Tilt slightly
+                scale: 0.85,
+                duration: 0.8,
+                ease: 'power2.out',
+                overwrite: true
+              })
+            } else {
+              // Next Card - Waits below, tilted forward
+              card.classList.remove('active')
+              gsap.to(card, {
+                opacity: 0,
+                y: 150,
+                z: 0,
+                rotateX: -15, // Tilt forward
+                scale: 0.9,
+                duration: 0.8,
+                ease: 'power2.out',
+                overwrite: true
+              })
             }
           })
-
-          // Parallax effect on scroll
-          gsap.to(card, {
-            y: -30 * (i % 2 === 0 ? 1 : -1),
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 1.5
-            }
-          })
-
-          // Mouse parallax effect
-          const handleMouseMove = (e: MouseEvent) => {
-            const rect = card.getBoundingClientRect()
-            const centerX = rect.left + rect.width / 2
-            const centerY = rect.top + rect.height / 2
-            const deltaX = (e.clientX - centerX) / rect.width
-            const deltaY = (e.clientY - centerY) / rect.height
-
-            gsap.to(card, {
-              rotateX: deltaY * -5,
-              rotateY: deltaX * 5,
-              transformPerspective: 1000,
-              duration: 0.5,
-              ease: 'power2.out'
-            })
-          }
-
-          const handleMouseLeave = () => {
-            gsap.to(card, {
-              rotateX: 0,
-              rotateY: 0,
-              duration: 0.5,
-              ease: 'power2.out'
-            })
-          }
-
-          card.addEventListener('mousemove', handleMouseMove)
-          card.addEventListener('mouseleave', handleMouseLeave)
         }
       })
     })
 
     return () => ctx.revert()
-  }, [])
-
-  // Stacking effect
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const nextSection = document.getElementById('stats')
-      if (nextSection && sectionRef.current) {
-        gsap.to(sectionRef.current, {
-          scale: 0.9,
-          // opacity: 0, // Ensure opacity is not reduced
-          // filter: 'brightness(0.5)', // Removed per user request
-          ease: 'none',
-          scrollTrigger: {
-            trigger: nextSection,
-            start: 'top bottom',
-            end: 'top top',
-            scrub: true
-          }
-        })
-      }
-    })
-    return () => ctx.revert()
-  }, [])
+  }, [isMobile])
 
   return (
     <section ref={sectionRef} id="work" className="work-section">
-      {/* Parallax Background Elements */}
-      <div ref={parallaxBgRef} className="work-parallax-bg">
+      <div className="work-parallax-bg">
         <div className="work-bg-shape work-bg-shape-1" />
         <div className="work-bg-shape work-bg-shape-2" />
-        <div className="work-bg-shape work-bg-shape-3" />
       </div>
 
-      <div className="section-header">
-        <div className="section-label">selected work</div>
-        <h2 className="section-title">Things I've <span>built</span></h2>
-      </div>
+      <div className="work-pinned-container">
+        <div className="section-header-work">
+          <div className="section-label">selected work</div>
+          <h2 className="section-title">Things I've <span>built</span></h2>
+        </div>
 
-      <div className="projects-grid">
-        {projects.map((project, index) => (
-          <div
-            key={project.number}
-            ref={el => { projectCardsRef.current[index] = el }}
-            className="project-card lens-reveal"
-          >
-            <span className="project-number">{project.number}</span>
-            <a href={project.link} className="project-link" aria-label="View project">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path d="M7 17L17 7M17 7H7M17 7V17" />
-              </svg>
-            </a>
-            <h3 className="project-title">{project.title}</h3>
-            <p className="project-desc">{project.description}</p>
-            <div className="project-tags">
-              {project.tags.map(tag => (
-                <span key={tag} className="project-tag">{tag}</span>
-              ))}
+        <div className="work-grid-container">
+          {projects.map((project, index) => (
+            <div
+              key={project.number}
+              ref={el => { cardsRef.current[index] = el }}
+              className="project-card-3d"
+            >
+              <div className="project-image-container">
+                <div className="project-image-placeholder">
+                  {project.title.substring(0, 2)}
+                </div>
+              </div>
+
+              <div className="project-content">
+                <span className="project-number-large">{project.number}</span>
+
+                <div className="project-info">
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+
+                  <div className="project-tags">
+                    {project.tags.map(tag => (
+                      <span key={tag} className="project-tag">{tag}</span>
+                    ))}
+                  </div>
+
+                  <a href={project.link} className="project-link-btn">
+                    View Project
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="16" height="16">
+                      <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
             </div>
-            {/* Hidden text revealed on lens hover */}
-            <div className="project-hidden">
-              <span>{project.hiddenText}</span>
-            </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   )

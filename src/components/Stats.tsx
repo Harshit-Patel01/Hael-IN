@@ -71,18 +71,8 @@ const Stats = () => {
     const ctx = gsap.context(() => {
       const nextSection = document.getElementById('contact')
       if (nextSection && sectionRef.current) {
-        gsap.to(sectionRef.current, {
-          scale: 0.9,
-          // opacity: 0, // Ensure opacity is not reduced
-          // filter: 'brightness(0.5)', // Removed per user request
-          ease: 'none',
-          scrollTrigger: {
-            trigger: nextSection,
-            start: 'top bottom',
-            end: 'top top',
-            scrub: true
-          }
-        })
+        // Simple stacking - no scale/move
+        // The CSS sticky positioning handles the 'stay in place' behavior
       }
     })
     return () => ctx.revert()
@@ -139,7 +129,7 @@ const Stats = () => {
 
       <div ref={statsContentRef} className="stats-content">
         {/* GitHub Card - Full Width */}
-        <div className="github-card-large lens-reveal">
+        <div className="github-card-large">
           <div className="github-header-large">
             <div className="github-identity">
               <svg className="github-icon-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">

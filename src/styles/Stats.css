@@ -6,7 +6,7 @@
   min-height: 100vh;
   padding: 8rem 5%;
   overflow: hidden;
-  background: var(--bg-stats);
+  background-color: var(--bg-stats);
   box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5); /* Shadow for depth */
 }
 
@@ -19,8 +19,8 @@
 
 /* Large GitHub Card */
 .github-card-large {
-  background: rgba(166, 124, 82, 0.02);
-  border: 1px solid rgba(166, 124, 82, 0.1);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
   padding: 2.5rem;
   position: relative;
   overflow: hidden;
@@ -81,8 +81,8 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem 1.25rem;
-  background: rgba(166, 124, 82, 0.1);
-  border: 1px solid rgba(166, 124, 82, 0.2);
+  background: var(--tag-bg);
+  border: 1px solid var(--glass-border);
   color: var(--primary);
   text-decoration: none;
   font-size: 0.75rem;
@@ -92,7 +92,7 @@
 }
 
 .github-visit:hover {
-  background: rgba(166, 124, 82, 0.2);
+  background: var(--glass-border);
   border-color: var(--primary);
   gap: 1rem;
 }
@@ -136,18 +136,18 @@
   grid-template-columns: repeat(4, 1fr);
   gap: 1rem;
   padding-top: 2rem;
-  border-top: 1px solid rgba(166, 124, 82, 0.1);
+  border-top: 1px solid var(--glass-border);
 }
 
 .github-stat {
   text-align: center;
   padding: 1rem;
-  background: rgba(166, 124, 82, 0.03);
+  background: var(--glass-bg);
   transition: all 0.3s ease;
 }
 
 .github-stat:hover {
-  background: rgba(166, 124, 82, 0.08);
+  background: var(--glass-border);
   transform: translateY(-2px);
 }
 
@@ -182,15 +182,15 @@
   align-items: center;
   gap: 1rem;
   padding: 2rem 1.5rem;
-  background: rgba(166, 124, 82, 0.02);
-  border: 1px solid rgba(166, 124, 82, 0.1);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
   text-decoration: none;
   color: var(--cream);
   transition: all 0.4s ease;
 }
 
 .profile-card:hover {
-  background: rgba(166, 124, 82, 0.08);
+  background: var(--glass-border);
   border-color: var(--primary);
   transform: translateY(-5px);
 }

@@ -13,7 +13,6 @@ import Work from './components/Work'
 import Stats from './components/Stats'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import ThemeToggle from './components/ThemeToggle'
 
 // Styles
 import './styles/global.css'
