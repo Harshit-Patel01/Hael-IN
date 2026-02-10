@@ -232,21 +232,6 @@ const Hero = () => {
           })
         }
 
-        // Push pinned section up when work section comes into view
-        const workSection = document.getElementById('work')
-        if (workSection) {
-          gsap.to(pinnedSectionRef.current, {
-            y: () => -window.innerHeight,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: workSection,
-              start: 'top bottom',
-              end: 'top top',
-              scrub: 1,
-            }
-          })
-        }
-
         // Hide floating elements (code, orbs) when scrolling into Skills section
         const skillsSection = document.getElementById('skills')
         if (skillsSection) {
@@ -275,6 +260,22 @@ const Hero = () => {
               toggleActions: 'play reverse play reverse'
             }
           })
+
+          // Scale down Hero content for stacking effect
+          if (pinnedSectionRef.current) {
+            gsap.to(pinnedSectionRef.current, {
+              scale: 0.9,
+              opacity: 0,
+              filter: 'brightness(0.5)',
+              ease: 'none',
+              scrollTrigger: {
+                trigger: skillsSection,
+                start: 'top bottom',
+                end: 'top top',
+                scrub: 1
+              }
+            })
+          }
         }
 
         // Handle resize

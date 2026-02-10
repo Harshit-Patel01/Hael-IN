@@ -48,6 +48,27 @@ const Contact = () => {
     return () => ctx.revert()
   }, [])
 
+  // Stacking effect - Contact scales down when Footer enters
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const footer = document.querySelector('.footer')
+      if (footer && sectionRef.current) {
+        gsap.to(sectionRef.current, {
+          scale: 0.9,
+          filter: 'brightness(0.5)',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: footer,
+            start: 'top bottom',
+            end: 'top top',
+            scrub: true
+          }
+        })
+      }
+    })
+    return () => ctx.revert()
+  }, [])
+
   return (
     <section ref={sectionRef} id="contact" className="contact-section">
       <div className="contact-wrapper">

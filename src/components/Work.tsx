@@ -132,6 +132,27 @@ const Work = () => {
     return () => ctx.revert()
   }, [])
 
+  // Stacking effect
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const nextSection = document.getElementById('stats')
+      if (nextSection && sectionRef.current) {
+        gsap.to(sectionRef.current, {
+          scale: 0.9,
+          filter: 'brightness(0.5)',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: nextSection,
+            start: 'top bottom',
+            end: 'top top',
+            scrub: true
+          }
+        })
+      }
+    })
+    return () => ctx.revert()
+  }, [])
+
   return (
     <section ref={sectionRef} id="work" className="work-section">
       {/* Parallax Background Elements */}

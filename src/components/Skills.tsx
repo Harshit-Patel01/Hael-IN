@@ -7,48 +7,25 @@ gsap.registerPlugin(ScrollTrigger)
 
 interface SkillCategory {
   name: string
-  skills: { name: string; level: number }[]
+  skills: string[]
 }
 
 const skillCategories: SkillCategory[] = [
   {
     name: 'Frontend',
-    skills: [
-      { name: 'React', level: 95 },
-      { name: 'TypeScript', level: 90 },
-      { name: 'Next.js', level: 85 },
-      { name: 'Tailwind CSS', level: 90 },
-      { name: 'GSAP', level: 80 }
-    ]
+    skills: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'GSAP', 'Three.js']
   },
   {
     name: 'Backend',
-    skills: [
-      { name: 'Node.js', level: 90 },
-      { name: 'Python', level: 85 },
-      { name: 'PostgreSQL', level: 80 },
-      { name: 'MongoDB', level: 85 },
-      { name: 'Redis', level: 75 }
-    ]
+    skills: ['Node.js', 'Python', 'PostgreSQL', 'MongoDB', 'Redis', 'GraphQL']
   },
   {
     name: 'DevOps & Tools',
-    skills: [
-      { name: 'AWS', level: 85 },
-      { name: 'Docker', level: 90 },
-      { name: 'Kubernetes', level: 75 },
-      { name: 'Git', level: 95 },
-      { name: 'CI/CD', level: 85 }
-    ]
+    skills: ['AWS', 'Docker', 'Kubernetes', 'Git', 'CI/CD', 'Linux']
   },
   {
-    name: 'Other',
-    skills: [
-      { name: 'Reverse Engineering', level: 80 },
-      { name: 'Security', level: 75 },
-      { name: 'IoT', level: 70 },
-      { name: 'System Design', level: 85 }
-    ]
+    name: 'Architecture',
+    skills: ['System Design', 'Microservices', 'Event-Driven', 'Security', 'IoT', 'REST']
   }
 ]
 
@@ -62,38 +39,58 @@ const Skills = () => {
       categoryRefs.current.forEach((category, i) => {
         if (category) {
           gsap.from(category, {
-            y: 60,
+            y: 100,
             opacity: 0,
-            duration: 0.8,
+            duration: 1,
             delay: i * 0.1,
             ease: 'power3.out',
             scrollTrigger: {
               trigger: category,
-              start: 'top 85%',
+              start: 'top 90%',
               toggleActions: 'play none none reverse'
             }
           })
 
-          // Animate skill bars
-          const skillBars = category.querySelectorAll('.skill-bar-fill')
-          skillBars.forEach((bar, j) => {
-            const level = bar.getAttribute('data-level')
-            gsap.from(bar, {
-              width: 0,
-              duration: 1.2,
-              delay: i * 0.1 + j * 0.05 + 0.3,
-              ease: 'power2.out',
-              scrollTrigger: {
-                trigger: category,
-                start: 'top 75%',
-                toggleActions: 'play none none reverse'
-              }
-            })
+          // Stagger animate skills within category
+          const skills = category.querySelectorAll('.skill-tag')
+          gsap.from(skills, {
+            y: 20,
+            opacity: 0,
+            duration: 0.5,
+            stagger: 0.05,
+            delay: i * 0.1 + 0.3,
+            ease: 'back.out(1.7)',
+            scrollTrigger: {
+              trigger: category,
+              start: 'top 90%',
+              toggleActions: 'play none none reverse'
+            }
           })
         }
       })
     })
 
+    return () => ctx.revert()
+  }, [])
+
+  // Stacking effect
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const nextSection = document.getElementById('experience')
+      if (nextSection && sectionRef.current) {
+        gsap.to(sectionRef.current, {
+          scale: 0.9,
+          filter: 'brightness(0.5)',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: nextSection,
+            start: 'top bottom',
+            end: 'top top',
+            scrub: true
+          }
+        })
+      }
+    })
     return () => ctx.revert()
   }, [])
 
@@ -104,31 +101,25 @@ const Skills = () => {
         <h2 className="section-title">Skills & <span>Technologies</span></h2>
       </div>
 
-      <div className="skills-grid">
+      <div className="skills-grid-new">
         {skillCategories.map((category, index) => (
           <div
             key={index}
             ref={el => { categoryRefs.current[index] = el }}
-            className="skill-category"
+            className="skill-category-card"
           >
-            <h3 className="category-title">{category.name}</h3>
-            <div className="skills-list">
+            <div className="category-header">
+              <span className="category-number">0{index + 1}</span>
+              <h3 className="category-title-new">{category.name}</h3>
+            </div>
+            <div className="skills-tags-container">
               {category.skills.map((skill, skillIndex) => (
-                <div key={skillIndex} className="skill-item">
-                  <div className="skill-header">
-                    <span className="skill-name">{skill.name}</span>
-                    <span className="skill-level">{skill.level}%</span>
-                  </div>
-                  <div className="skill-bar">
-                    <div
-                      className="skill-bar-fill"
-                      data-level={skill.level}
-                      style={{ width: `${skill.level}%` }}
-                    />
-                  </div>
-                </div>
+                <span key={skillIndex} className="skill-tag">
+                  {skill}
+                </span>
               ))}
             </div>
+            <div className="card-decoration"></div>
           </div>
         ))}
       </div>

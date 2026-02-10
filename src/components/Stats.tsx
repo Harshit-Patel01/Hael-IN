@@ -66,6 +66,27 @@ const Stats = () => {
     return () => ctx.revert()
   }, [])
 
+  // Stacking effect
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const nextSection = document.getElementById('contact')
+      if (nextSection && sectionRef.current) {
+        gsap.to(sectionRef.current, {
+          scale: 0.9,
+          filter: 'brightness(0.5)',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: nextSection,
+            start: 'top bottom',
+            end: 'top top',
+            scrub: true
+          }
+        })
+      }
+    })
+    return () => ctx.revert()
+  }, [])
+
   const profiles = [
     { name: 'GitHub', url: 'https://github.com/Harshit-Patel01', icon: 'github' },
     { name: 'LeetCode', url: 'https://leetcode.com/Harshit_Patel01', icon: 'leetcode' },

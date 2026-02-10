@@ -9,7 +9,10 @@
       "Bash(npm install @astrojs/react)",
       "Bash(npx tsc:*)",
       "Bash(timeout 10 tail:*)",
-      "Bash(exit 0)"
+      "Bash(exit 0)",
+      "Bash(npm install)",
+      "Bash(npm run build:*)",
+      "Bash(git rm:*)"
     ]
   }
 }
