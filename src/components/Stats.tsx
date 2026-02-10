@@ -12,11 +12,8 @@ interface GitHubData {
   public_gists: number
 }
 
-interface StatsProps {
-  sectionRef: React.RefObject<HTMLElement | null>
-}
-
-const Stats = ({ sectionRef }: StatsProps) => {
+const Stats = () => {
+  const sectionRef = useRef<HTMLElement>(null)
   const [githubData, setGithubData] = useState<GitHubData | null>(null)
   const statsContentRef = useRef<HTMLDivElement>(null)
   const profileCardsRef = useRef<(HTMLAnchorElement | null)[]>([])
@@ -67,7 +64,7 @@ const Stats = ({ sectionRef }: StatsProps) => {
     })
 
     return () => ctx.revert()
-  }, [sectionRef])
+  }, [])
 
   const profiles = [
     { name: 'GitHub', url: 'https://github.com/Harshit-Patel01', icon: 'github' },

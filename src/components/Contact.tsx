@@ -5,11 +5,8 @@ import '../styles/Contact.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
-interface ContactProps {
-  sectionRef: React.RefObject<HTMLElement | null>
-}
-
-const Contact = ({ sectionRef }: ContactProps) => {
+const Contact = () => {
+  const sectionRef = useRef<HTMLElement>(null)
   const contactTitleRef = useRef<HTMLHeadingElement>(null)
   const contactContentRef = useRef<HTMLDivElement>(null)
 
@@ -49,7 +46,7 @@ const Contact = ({ sectionRef }: ContactProps) => {
     })
 
     return () => ctx.revert()
-  }, [sectionRef])
+  }, [])
 
   return (
     <section ref={sectionRef} id="contact" className="contact-section">

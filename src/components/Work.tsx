@@ -49,11 +49,8 @@ const projects: Project[] = [
   }
 ]
 
-interface WorkProps {
-  sectionRef: React.RefObject<HTMLElement | null>
-}
-
-const Work = ({ sectionRef }: WorkProps) => {
+const Work = () => {
+  const sectionRef = useRef<HTMLElement>(null)
   const projectCardsRef = useRef<(HTMLDivElement | null)[]>([])
   const parallaxBgRef = useRef<HTMLDivElement>(null)
 
@@ -133,7 +130,7 @@ const Work = ({ sectionRef }: WorkProps) => {
     })
 
     return () => ctx.revert()
-  }, [sectionRef])
+  }, [])
 
   return (
     <section ref={sectionRef} id="work" className="work-section">
