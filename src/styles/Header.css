@@ -122,38 +122,8 @@
     transform: rotate(20deg);
 }
 
-/* Grid Icon */
-.grid-icon {
-  width: 24px;
-  height: 24px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 4px;
-  transition: transform 0.3s ease;
-  cursor: pointer;
-}
-
-.grid-icon:hover {
-  transform: rotate(45deg);
-}
-
-.grid-icon span {
-  width: 100%;
-  height: 100%;
-  background: var(--cream);
-  opacity: 0.6;
-  transition: all 0.3s ease;
-}
-
-.grid-icon:hover span {
-  opacity: 1;
-  background: var(--primary);
-}
-
-.grid-icon:hover span:nth-child(1) { transform: translate(-2px, -2px); }
-.grid-icon:hover span:nth-child(2) { transform: translate(2px, -2px); }
-.grid-icon:hover span:nth-child(3) { transform: translate(-2px, 2px); }
-.grid-icon:hover span:nth-child(4) { transform: translate(2px, 2px); }
+/* Grid Icon removed per user request */
+/* .grid-icon { ... } */
 
 /* Responsive */
 @media (max-width: 1024px) {

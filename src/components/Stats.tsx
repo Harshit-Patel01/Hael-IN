@@ -73,6 +73,7 @@ const Stats = () => {
       if (nextSection && sectionRef.current) {
         gsap.to(sectionRef.current, {
           scale: 0.9,
+          // opacity: 0, // Ensure opacity is not reduced
           // filter: 'brightness(0.5)', // Removed per user request
           ease: 'none',
           scrollTrigger: {

@@ -40,7 +40,7 @@ const Cursor = () => {
       const target = e.target as HTMLElement
 
       // Check for interactive elements
-      if (target.closest('a, button, .nav-link, .logo, .grid-icon, .indicator-dot, .project-card, .profile-card, .contact-card')) {
+      if (target.closest('a, button, .nav-link, .logo, .indicator-dot, .project-card, .profile-card, .contact-card')) {
         setIsHovering(true)
       } else {
         setIsHovering(false)

@@ -42,7 +42,7 @@ const Header = () => {
 
     tl.fromTo(logoRef.current,
       { x: '42vw', y: '40vh', scale: 2, rotation: -180 }, // Start big in center
-      { x: 0, y: 0, scale: 1, rotation: 0, duration: 1.5, ease: 'expo.inOut' }
+      { x: 0, y: 0, scale: 1, rotation: 0, duration: 2, ease: 'power4.inOut' }
     )
 
     tl.fromTo(navRef.current,
