@@ -199,7 +199,7 @@
 /* Main Scroll Container */
 .scroll-container {
   position: relative;
-  height: 100vh; /* Changed from 300vh to just viewport height */
+  height: 300vh; /* Increased to allow scroll scrubbing before next section covers it */
   width: 100%;
 }
 
