@@ -298,8 +298,8 @@ const Hero = () => {
 })`}
       </div>
 
-      {/* About Section Animated Visual - TEMPORARILY HIDDEN */}
-      {/* <div ref={aboutVisualRef} className="about-visual">
+      {/* About Section Animated Visual */}
+      <div ref={aboutVisualRef} className="about-visual">
         <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="150" cy="150" r="120" stroke="#afc0ef" strokeWidth="0.5" opacity="0.3" className="visual-orbit" />
           <circle cx="150" cy="150" r="90" stroke="#eaeced" strokeWidth="0.5" opacity="0.2" className="visual-orbit-reverse" />
@@ -328,7 +328,7 @@ const Hero = () => {
           <circle cx="150" cy="150" r="8" fill="#afc0ef" opacity="0.3" />
           <circle cx="150" cy="150" r="3" fill="#eaeced" opacity="0.8" />
         </svg>
-      </div> */}
+      </div>
 
       {/* Floating Graphics - Right Side - TEMPORARILY HIDDEN */}
       {/* <div ref={floatingGraphicsRef} className="floating-graphics">
