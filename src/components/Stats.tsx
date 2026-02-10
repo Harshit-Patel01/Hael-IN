@@ -152,7 +152,7 @@ const Stats = () => {
           <div className="github-contributions">
             <div className="contributions-label">contribution activity</div>
             <img
-              src="https://ghchart.rshah.org/a67c52/Harshit-Patel01"
+              src="https://ghchart.rshah.org/afc0ef/Harshit-Patel01"
               alt="GitHub Contribution Graph"
               className="github-chart"
             />

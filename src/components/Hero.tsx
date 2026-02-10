@@ -331,32 +331,32 @@ const Hero = () => {
       {/* About Section Animated Visual */}
       <div ref={aboutVisualRef} className="about-visual">
         <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="150" cy="150" r="120" stroke="#afc0ef" strokeWidth="0.5" opacity="0.3" className="visual-orbit" />
-          <circle cx="150" cy="150" r="90" stroke="#eaeced" strokeWidth="0.5" opacity="0.2" className="visual-orbit-reverse" />
-          <circle cx="150" cy="150" r="60" stroke="#3f3b39" strokeWidth="0.5" opacity="0.3" className="visual-orbit" />
-          <line x1="150" y1="30" x2="150" y2="270" stroke="#afc0ef" strokeWidth="0.5" opacity="0.2" className="visual-line" />
-          <line x1="30" y1="150" x2="270" y2="150" stroke="#afc0ef" strokeWidth="0.5" opacity="0.2" className="visual-line" />
-          <line x1="60" y1="60" x2="240" y2="240" stroke="#eaeced" strokeWidth="0.5" opacity="0.15" className="visual-line" />
-          <line x1="240" y1="60" x2="60" y2="240" stroke="#eaeced" strokeWidth="0.5" opacity="0.15" className="visual-line" />
-          <polygon points="150,110 185,130 185,170 150,190 115,170 115,130" stroke="#afc0ef" strokeWidth="1" fill="none" opacity="0.4" />
-          <polygon points="150,125 170,137 170,163 150,175 130,163 130,137" fill="#afc0ef" opacity="0.1" />
+          <circle cx="150" cy="150" r="120" stroke="var(--primary)" strokeWidth="0.5" opacity="0.3" className="visual-orbit" />
+          <circle cx="150" cy="150" r="90" stroke="var(--cream)" strokeWidth="0.5" opacity="0.2" className="visual-orbit-reverse" />
+          <circle cx="150" cy="150" r="60" stroke="var(--brown-dark)" strokeWidth="0.5" opacity="0.3" className="visual-orbit" />
+          <line x1="150" y1="30" x2="150" y2="270" stroke="var(--primary)" strokeWidth="0.5" opacity="0.2" className="visual-line" />
+          <line x1="30" y1="150" x2="270" y2="150" stroke="var(--primary)" strokeWidth="0.5" opacity="0.2" className="visual-line" />
+          <line x1="60" y1="60" x2="240" y2="240" stroke="var(--cream)" strokeWidth="0.5" opacity="0.15" className="visual-line" />
+          <line x1="240" y1="60" x2="60" y2="240" stroke="var(--cream)" strokeWidth="0.5" opacity="0.15" className="visual-line" />
+          <polygon points="150,110 185,130 185,170 150,190 115,170 115,130" stroke="var(--primary)" strokeWidth="1" fill="none" opacity="0.4" />
+          <polygon points="150,125 170,137 170,163 150,175 130,163 130,137" fill="var(--primary)" opacity="0.1" />
           <g className="visual-orbit">
-            <circle cx="150" cy="30" r="8" fill="#afc0ef" opacity="0.6" className="visual-pulse" />
-            <circle cx="150" cy="30" r="4" fill="#afc0ef" />
+            <circle cx="150" cy="30" r="8" fill="var(--primary)" opacity="0.6" className="visual-pulse" />
+            <circle cx="150" cy="30" r="4" fill="var(--primary)" />
           </g>
           <g className="visual-orbit-reverse">
-            <circle cx="60" cy="150" r="6" stroke="#eaeced" strokeWidth="1" fill="none" opacity="0.6" />
-            <circle cx="60" cy="150" r="2" fill="#eaeced" opacity="0.8" />
+            <circle cx="60" cy="150" r="6" stroke="var(--cream)" strokeWidth="1" fill="none" opacity="0.6" />
+            <circle cx="60" cy="150" r="2" fill="var(--cream)" opacity="0.8" />
           </g>
           <g className="visual-orbit">
-            <circle cx="220" cy="220" r="7" fill="#3f3b39" opacity="0.5" className="visual-pulse" style={{animationDelay: '0.5s'}} />
-            <circle cx="220" cy="220" r="3" fill="#3f3b39" opacity="0.8" />
+            <circle cx="220" cy="220" r="7" fill="var(--brown-dark)" opacity="0.5" className="visual-pulse" style={{animationDelay: '0.5s'}} />
+            <circle cx="220" cy="220" r="3" fill="var(--brown-dark)" opacity="0.8" />
           </g>
-          <rect x="230" y="70" width="10" height="10" fill="#afc0ef" opacity="0.2" transform="rotate(45 235 75)" className="visual-pulse" style={{animationDelay: '1s'}} />
-          <rect x="55" y="210" width="8" height="8" stroke="#eaeced" strokeWidth="1" fill="none" opacity="0.3" transform="rotate(45 59 214)" />
-          <circle cx="150" cy="150" r="15" fill="#afc0ef" opacity="0.15" className="visual-pulse" />
-          <circle cx="150" cy="150" r="8" fill="#afc0ef" opacity="0.3" />
-          <circle cx="150" cy="150" r="3" fill="#eaeced" opacity="0.8" />
+          <rect x="230" y="70" width="10" height="10" fill="var(--primary)" opacity="0.2" transform="rotate(45 235 75)" className="visual-pulse" style={{animationDelay: '1s'}} />
+          <rect x="55" y="210" width="8" height="8" stroke="var(--cream)" strokeWidth="1" fill="none" opacity="0.3" transform="rotate(45 59 214)" />
+          <circle cx="150" cy="150" r="15" fill="var(--primary)" opacity="0.15" className="visual-pulse" />
+          <circle cx="150" cy="150" r="8" fill="var(--primary)" opacity="0.3" />
+          <circle cx="150" cy="150" r="3" fill="var(--cream)" opacity="0.8" />
         </svg>
       </div>
 

@@ -119,16 +119,16 @@ const Contact = () => {
         {/* Decorative Element */}
         <div className="contact-visual">
           <svg viewBox="0 0 400 400" fill="none">
-            <circle cx="200" cy="200" r="150" stroke="#a67c52" strokeWidth="0.5" opacity="0.2" className="contact-orbit" />
-            <circle cx="200" cy="200" r="100" stroke="#e2d8c3" strokeWidth="0.5" opacity="0.15" className="contact-orbit-reverse" />
-            <circle cx="200" cy="200" r="50" stroke="#5c4d3f" strokeWidth="0.5" opacity="0.2" className="contact-orbit" />
-            <polygon points="200,50 300,200 200,350 100,200" stroke="#a67c52" strokeWidth="0.5" opacity="0.15" fill="none" />
-            <circle cx="200" cy="50" r="8" fill="#a67c52" opacity="0.4" className="contact-node" />
-            <circle cx="300" cy="200" r="6" stroke="#e2d8c3" strokeWidth="1" fill="none" opacity="0.4" />
-            <circle cx="100" cy="200" r="6" fill="#5c4d3f" opacity="0.4" className="contact-node" />
-            <circle cx="200" cy="200" r="15" fill="#a67c52" opacity="0.1" />
-            <circle cx="200" cy="200" r="8" fill="#a67c52" opacity="0.2" />
-            <circle cx="200" cy="200" r="3" fill="#e2d8c3" opacity="0.6" />
+            <circle cx="200" cy="200" r="150" stroke="var(--primary)" strokeWidth="0.5" opacity="0.2" className="contact-orbit" />
+            <circle cx="200" cy="200" r="100" stroke="var(--cream)" strokeWidth="0.5" opacity="0.15" className="contact-orbit-reverse" />
+            <circle cx="200" cy="200" r="50" stroke="var(--brown-dark)" strokeWidth="0.5" opacity="0.2" className="contact-orbit" />
+            <polygon points="200,50 300,200 200,350 100,200" stroke="var(--primary)" strokeWidth="0.5" opacity="0.15" fill="none" />
+            <circle cx="200" cy="50" r="8" fill="var(--primary)" opacity="0.4" className="contact-node" />
+            <circle cx="300" cy="200" r="6" stroke="var(--cream)" strokeWidth="1" fill="none" opacity="0.4" />
+            <circle cx="100" cy="200" r="6" fill="var(--brown-dark)" opacity="0.4" className="contact-node" />
+            <circle cx="200" cy="200" r="15" fill="var(--primary)" opacity="0.1" />
+            <circle cx="200" cy="200" r="8" fill="var(--primary)" opacity="0.2" />
+            <circle cx="200" cy="200" r="3" fill="var(--cream)" opacity="0.6" />
           </svg>
         </div>
       </div>
