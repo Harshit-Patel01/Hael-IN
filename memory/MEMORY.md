@@ -39,9 +39,8 @@ All sections use `position: sticky; top: 0` for the stacking card effect.
 3. **Experience** (#experience) - z-index: 20 (Vertical timeline)
 4. **Work** (#work) - z-index: 30 (Project grid)
 5. **Stats** (#stats) - z-index: 40 (GitHub stats)
-6. **Contact** (#contact) - z-index: 50 (Contact info)
-7. **Footer** - z-index: 60 (Copyright & links)
-8. **Header** - z-index: 10000 (Fixed on top)
+6. **Contact** (#contact) - z-index: 50 (Contact info & Footer)
+7. **Header** - z-index: 10000 (Fixed on top)
 
 ## UI Enhancements
 - **Scroll Progress Bar**: Top indicator showing page scroll progress

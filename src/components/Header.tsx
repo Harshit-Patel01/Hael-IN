@@ -3,6 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import ThemeToggle from './ThemeToggle'
 import '../styles/Header.css'
+import SVG from '../../public/favicon.svg'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -141,42 +142,9 @@ const Header = () => {
       <header ref={headerRef} className={`header ${isMenuOpen ? 'menu-open' : ''}`}>
         <div className="header-inner">
           {/* Logo */}
-          <div className="logo">
-            <svg ref={logoRef} className="logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-              {/* Outer hexagon */}
-              <polygon
-                points="20,3 35,11 35,29 20,37 5,29 5,11"
-                stroke="var(--primary)"
-                strokeWidth="1.5"
-                fill="none"
-                opacity="0.7"
-              />
-              {/* Inner triangle up */}
-              <polygon
-                points="20,8 30,25 10,25"
-                stroke="var(--cream)"
-                strokeWidth="1"
-                fill="none"
-                opacity="0.6"
-              />
-              {/* Inner triangle down */}
-              <polygon
-                points="20,30 27,15 13,15"
-                fill="var(--brown-dark)"
-                opacity="0.5"
-              />
-              {/* Center core */}
-              <circle cx="20" cy="20" r="4" fill="var(--primary)" opacity="0.8"/>
-              <circle cx="20" cy="20" r="2" fill="var(--cream)"/>
-              {/* Node points */}
-              <circle cx="20" cy="8" r="2.5" fill="var(--primary)"/>
-              <circle cx="30" cy="25" r="2.5" stroke="var(--cream)" strokeWidth="1" fill="none"/>
-              <circle cx="10" cy="25" r="2.5" fill="var(--brown-dark)"/>
-              {/* Connection lines */}
-              <line x1="20" y1="8" x2="20" y2="16" stroke="var(--primary)" strokeWidth="0.75" opacity="0.4"/>
-              <line x1="30" y1="25" x2="24" y2="20" stroke="var(--cream)" strokeWidth="0.75" opacity="0.4"/>
-              <line x1="10" y1="25" x2="16" y2="20" stroke="var(--brown-dark)" strokeWidth="0.75" opacity="0.4"/>
-            </svg>
+          <div className="logo" style={{display: 'flex', alignItems: 'center', gap: '10px'}}>
+            <img ref={logoRef} src={SVG} alt="HAEL Logo" className="header-logo" />
+            <p className="header-logo-text">HAEL</p>
           </div>
 
           {/* Navigation */}

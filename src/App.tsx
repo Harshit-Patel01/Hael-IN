@@ -12,7 +12,6 @@ import Experience from './components/Experience'
 import Work from './components/Work'
 import Stats from './components/Stats'
 import Contact from './components/Contact'
-import Footer from './components/Footer'
 
 // Styles
 import './styles/global.css'
@@ -111,9 +110,6 @@ function App() {
 
           {/* Contact Section */}
           <Contact />
-
-          {/* Footer */}
-          <Footer />
 
           {/* Back to Top Button */}
           <button className="back-to-top" id="back-to-top" aria-label="Back to top" onClick={scrollToTop}>
