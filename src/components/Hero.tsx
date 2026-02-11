@@ -16,7 +16,6 @@ const Hero = () => {
   const explain3Ref = useRef<HTMLParagraphElement>(null)
   const orb1Ref = useRef<HTMLDivElement>(null)
   const orb2Ref = useRef<HTMLDivElement>(null)
-  const floatingGraphicsRef = useRef<HTMLDivElement>(null)
   const shapeRefs = useRef<(HTMLDivElement | null)[]>([])
   const aboutVisualRef = useRef<HTMLDivElement>(null)
   const bioHeaderRef = useRef<HTMLDivElement>(null)

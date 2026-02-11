@@ -36,6 +36,15 @@ const projects: Project[] = [
   },
   {
     number: '03',
+    title: 'Room Finder',
+    description: 'Roommate Finder, your one-stop destination for finding compatible roommates in your area.',
+    tags: ['TypeScript', 'React', 'NodeJS', 'Supabase'],
+    image: '/roommate.png',
+    link: 'https://roommate.hael.in',
+    hiddenText: 'Find Compatible Roommates, Simplify Your Search'
+  },
+  {
+    number: '04',
     title: 'Secure Exam App Exploit',
     description: 'The security weakness exploited by the tools allows escaping the secure exam environment, enabling students to view and share answers in real-time.',
     tags: ['C++', 'Python', 'Electron','Windows DLL Injection'],
