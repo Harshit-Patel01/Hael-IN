@@ -235,55 +235,76 @@
   height: 100%;
 }
 
-/* Bio Section */
-.bio-section {
+/* Bio Header - Top Left */
+.bio-header {
   position: absolute;
   left: 10%;
-  bottom: 20%;
-  width: 400px;
-  max-width: 90%;
+  top: 12%;
   z-index: 10;
   pointer-events: auto;
   opacity: 0;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-}
-
-.bio-name {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  line-height: 1.2;
+  gap: 0.3rem;
 }
 
 .bio-label {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: var(--primary);
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.15em;
   opacity: 0.8;
 }
 
 .bio-title {
   font-family: 'Syne', sans-serif;
-  font-size: 2.5rem;
+  font-size: 2.8rem;
   font-weight: 700;
   color: var(--cream);
+  line-height: 1.1;
 }
 
-.bio-text {
+/* Bio Marquee - Scrolling Bar */
+.bio-marquee {
+  position: absolute;
+  bottom: 8%;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 0.8rem 0;
+}
+
+.bio-marquee-track {
+  display: flex;
+  white-space: nowrap;
+  animation: marqueeScroll 25s linear infinite;
+  will-change: transform;
+}
+
+.bio-marquee-text {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 1rem;
-  line-height: 1.7;
+  font-size: 0.9rem;
   color: var(--cream);
-  opacity: 0.8;
+  opacity: 0.6;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 .highlight {
   color: var(--primary);
   font-weight: 500;
+  opacity: 1;
 }
 
 /* Word wrapper */
@@ -412,14 +433,13 @@
 
 /* Responsive */
 @media (max-width: 1024px) {
-  .bio-section {
+  .bio-header {
     left: 5%;
-    bottom: 15%;
-    width: 350px;
+    top: 10%;
   }
 
   .bio-title {
-    font-size: 2rem;
+    font-size: 2.2rem;
   }
 
   .word-text {
@@ -444,24 +464,9 @@
 }
 
 @media (max-width: 768px) {
-  .bio-section {
-    position: absolute;
-    bottom: 5%;
+  .bio-header {
     left: 5%;
-    width: 90%;
-    max-width: 400px;
-    background: rgba(32, 29, 27, 0.6);
-    backdrop-filter: blur(10px);
-    padding: 1rem;
-    border-radius: 12px;
-    border: 1px solid var(--glass-border);
-    gap: 0.5rem;
-  }
-
-  .bio-name {
-    flex-direction: row;
-    align-items: baseline;
-    gap: 0.5rem;
+    top: 8%;
   }
 
   .bio-label {
@@ -469,12 +474,16 @@
   }
 
   .bio-title {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
   }
 
-  .bio-text {
-    font-size: 0.8rem;
-    line-height: 1.4;
+  .bio-marquee {
+    bottom: 4%;
+    padding: 0.6rem 0;
+  }
+
+  .bio-marquee-text {
+    font-size: 0.75rem;
   }
 
   .word-text {

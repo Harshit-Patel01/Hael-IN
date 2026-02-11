@@ -19,7 +19,8 @@ const Hero = () => {
   const floatingGraphicsRef = useRef<HTMLDivElement>(null)
   const shapeRefs = useRef<(HTMLDivElement | null)[]>([])
   const aboutVisualRef = useRef<HTMLDivElement>(null)
-  const bioRef = useRef<HTMLDivElement>(null)
+  const bioHeaderRef = useRef<HTMLDivElement>(null)
+  const bioMarqueeRef = useRef<HTMLDivElement>(null)
   const blockRefs = useRef<(HTMLDivElement | null)[]>([])
 
   const getPositions = () => {
@@ -219,15 +220,26 @@ const Hero = () => {
           }
         })
 
-        // Bio Section Animation (New)
-        if (bioRef.current) {
-          gsap.set(bioRef.current, { opacity: 0, y: 30 })
-          explainTl.to(bioRef.current, {
+        // Bio Header Animation (top-left name)
+        if (bioHeaderRef.current) {
+          gsap.set(bioHeaderRef.current, { opacity: 0, y: -20 })
+          explainTl.to(bioHeaderRef.current, {
             opacity: 1,
             y: 0,
             duration: 1.2,
             ease: 'power2.out'
-          }, 0.5) // Slight delay after words start moving
+          }, 0)
+        }
+
+        // Bio Marquee Animation (scrolling bar)
+        if (bioMarqueeRef.current) {
+          gsap.set(bioMarqueeRef.current, { opacity: 0, y: 20 })
+          explainTl.to(bioMarqueeRef.current, {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power2.out'
+          }, 0.3)
         }
 
         // About visual scroll animation
@@ -453,17 +465,22 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* New Bio Section */}
-          <div ref={bioRef} className="bio-section">
-            <h2 className="bio-name">
-              <span className="bio-label">Hello, I am</span>
-              <span className="bio-title">Harshit Patel</span>
-            </h2>
-            <p className="bio-text">
-              A full-stack engineer driven by curiosity. I build digital experiences that are not just functional, but
-              <span className="highlight"> resilient</span>, <span className="highlight"> scalable</span>, and <span className="highlight"> beautiful</span>.
-              From low-level systems to high-level interfaces, I explore the full stack to create meaningful impact.
-            </p>
+          {/* Bio Header - Top Left */}
+          <div ref={bioHeaderRef} className="bio-header">
+            <span className="bio-label">Hello, I am</span>
+            <span className="bio-title">Harshit Patel</span>
+          </div>
+
+          {/* Bio Marquee - Scrolling Bar */}
+          <div ref={bioMarqueeRef} className="bio-marquee">
+            <div className="bio-marquee-track">
+              <span className="bio-marquee-text">
+                Full-Stack Engineer — Building <span className="highlight">resilient</span>, <span className="highlight">scalable</span>, and <span className="highlight">beautiful</span> digital experiences — From low-level systems to high-level interfaces — Driven by curiosity &amp; code —&nbsp;
+              </span>
+              <span className="bio-marquee-text">
+                Full-Stack Engineer — Building <span className="highlight">resilient</span>, <span className="highlight">scalable</span>, and <span className="highlight">beautiful</span> digital experiences — From low-level systems to high-level interfaces — Driven by curiosity &amp; code —&nbsp;
+              </span>
+            </div>
           </div>
         </div>
       </div>
