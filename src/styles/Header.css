@@ -208,6 +208,11 @@
   opacity: 0.8;
 }
 
+/* Mobile Theme Toggle (inside hamburger menu) */
+.mobile-theme-toggle {
+  display: none;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .header {
@@ -223,6 +228,13 @@
   }
 
   .header-theme-toggle {
-    margin-right: 1.5rem;
+    display: none; /* Hide from header bar on mobile */
+  }
+
+  .mobile-theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2rem;
   }
 }

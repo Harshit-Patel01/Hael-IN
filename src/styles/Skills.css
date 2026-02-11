@@ -142,13 +142,14 @@
 @media (max-width: 768px) {
   .skills-section {
     height: auto; /* Disable sticky scroll on mobile */
+    overflow: visible; /* Allow content to show */
   }
 
   .skills-sticky-container {
     position: relative;
     height: auto;
     overflow: visible;
-    padding: 6rem 0 3rem;
+    padding: 6rem 5% 3rem;
   }
 
   .skills-horizontal-track {

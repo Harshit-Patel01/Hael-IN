@@ -199,6 +199,10 @@ const Header = () => {
             <a href="#contact" className={`mobile-nav-link ${activeSection === 5 ? 'active' : ''}`} onClick={toggleMenu}>Contact</a>
           </li>
         </ul>
+        {/* Theme Toggle inside mobile menu */}
+        <div className="mobile-theme-toggle">
+          <ThemeToggle />
+        </div>
       </div>
 
       {/* Header Blur Gradient */}

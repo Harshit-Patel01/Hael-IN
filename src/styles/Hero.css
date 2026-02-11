@@ -506,7 +506,7 @@
   }
 
   .scroll-container {
-    height: 100vh; /* Match desktop - keep viewport height */
+    height: 200vh; /* Give enough scroll distance for word animations to complete */
   }
 
   .floating-graphics {

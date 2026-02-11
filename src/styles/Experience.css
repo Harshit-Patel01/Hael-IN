@@ -151,6 +151,7 @@
 @media (max-width: 768px) {
   .experience-section {
     height: auto; /* Fallback to normal scroll */
+    overflow: visible; /* Allow content to show */
   }
 
   .experience-pinned-container {
