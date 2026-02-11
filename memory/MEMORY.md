@@ -88,6 +88,8 @@ All sections use `position: sticky; top: 0` for the stacking card effect.
     - **Footer Integration**: Removed standalone footer; integrated branding, copyright, and social links directly into the `Contact` section to ensure a single, clean 100vh view.
     - **Bio Section**: Added a new "Intro/Bio" block ("Hello, I am Harshit Patel...") to the About/Hero section. It animates in alongside the existing "FORGE/PROBE/MESH" words without disrupting their flow.
     - **Skills Update**: Refined the skills list (added Supabase, Express, Firebase, Azure).
+    13. **Stats Scroll Fix** (Current): Increased `Stats` section height to `300vh` and added sticky positioning to allow sufficient scroll time for animations.
+    14. **Asset Fixes** (Current): Moved assets to `public/` and corrected paths to root-relative to fix build warnings and 404s.
 
 ## Performance Optimizations
 - Astro's partial hydration reduces JavaScript bundle size

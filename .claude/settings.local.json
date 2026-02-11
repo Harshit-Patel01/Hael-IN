@@ -12,7 +12,8 @@
       "Bash(exit 0)",
       "Bash(npm install)",
       "Bash(npm run build:*)",
-      "Bash(git rm:*)"
+      "Bash(git rm:*)",
+      "Bash(npm run lint)"
     ]
   }
 }
