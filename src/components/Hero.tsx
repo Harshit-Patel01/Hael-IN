@@ -468,7 +468,7 @@ const Hero = () => {
           {/* Bio Header - Top Left */}
           <div ref={bioHeaderRef} className="bio-header">
             <span className="bio-label">Hello, I am</span>
-            <span className="bio-title">Harshit Patel</span>
+            <span className="bio-title">Harshit Singh Patel</span>
           </div>
 
           {/* Bio Marquee - Scrolling Bar */}

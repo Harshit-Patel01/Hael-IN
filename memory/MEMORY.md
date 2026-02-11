@@ -74,6 +74,10 @@ All sections use `position: sticky; top: 0` for the stacking card effect.
     - Reduced scroll distance for Skills section.
     - Implemented 3D scroll effect for Work section.
     - Improved Header mobile responsiveness and active state detection.
+12. **Content & Layout Updates** (Current):
+    - **Footer Integration**: Removed standalone footer; integrated branding, copyright, and social links directly into the `Contact` section to ensure a single, clean 100vh view.
+    - **Bio Section**: Added a new "Intro/Bio" block ("Hello, I am Harshit Patel...") to the About/Hero section. It animates in alongside the existing "FORGE/PROBE/MESH" words without disrupting their flow.
+    - **Skills Update**: Refined the skills list (added Supabase, Express, Firebase, Azure).
 
 ## Performance Optimizations
 - Astro's partial hydration reduces JavaScript bundle size
