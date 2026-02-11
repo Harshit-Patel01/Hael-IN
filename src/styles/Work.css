@@ -214,8 +214,43 @@
     width: 100%;
     max-width: none;
     height: auto;
-    margin-bottom: 3rem;
+    margin-bottom: 2rem;
     background: var(--glass-bg);
+  }
+
+  .project-info-box {
+    padding: 1.5rem; /* Reduced from 2rem */
+  }
+
+  .project-number-display {
+    font-size: 3rem; /* Reduced from 5rem */
+    top: 0.5rem;
+    right: 1rem;
+  }
+
+  .project-title-display {
+    font-size: 1.5rem; /* Reduced from 2.2rem */
+    margin-bottom: 1rem;
+  }
+
+  .project-desc-display {
+    font-size: 0.9rem; /* Reduced from 1rem */
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-tags-display {
+    gap: 0.6rem;
+    margin-bottom: 2rem;
+  }
+
+  .tag-pill {
+    font-size: 0.7rem; /* Reduced from 0.75rem */
+    padding: 0.35rem 0.7rem;
+  }
+
+  .project-view-link {
+    font-size: 0.8rem; /* Reduced from 0.9rem */
   }
 
   /* Reset transform for mobile if any JS remains */
