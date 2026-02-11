@@ -342,9 +342,8 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  line-height: 1.15;
+  line-height: 1;
   white-space: nowrap;
-  padding: 0.05em 0;
 }
 
 .word-text.style-1 { color: var(--primary); }
