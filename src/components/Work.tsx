@@ -21,7 +21,7 @@ const projects: Project[] = [
     title: 'AI Evaluator - Answer Sheet Evaluation',
     description: 'Intelligent answer sheet evaluation platform that leverages AI/ML to automatically grade student exam papers.',
     tags: ['TypeScript', 'NodeJS', 'React','Docker','PostgreSQL','AI API'],
-    image: 'src/assets/evaluator.png',
+    image: '/evaluator.png',
     link: 'https://evaluator.hael.in',
     hiddenText: 'AI Grading, Real Results'
   },
@@ -30,7 +30,7 @@ const projects: Project[] = [
     title: 'Skepped - Premium Sneaker Store',
     description: 'Skepped, your one-stop destination for premium sneakers from the worlds most popular brands.',
     tags: ['TypeScript', 'React', 'NodeJS', 'Supabase'],
-    image: 'src/assets/skepped.png',
+    image: '/skepped.png',
     link: 'https://skepped.hael.in',
     hiddenText: 'Buy Sneakers, Not Hassles'
   },
@@ -39,7 +39,7 @@ const projects: Project[] = [
     title: 'Secure Exam App Exploit',
     description: 'The security weakness exploited by the tools allows escaping the secure exam environment, enabling students to view and share answers in real-time.',
     tags: ['C++', 'Python', 'Electron','Windows DLL Injection'],
-    image: 'src/assets/exploit.png',
+    image: '/exploit.png',
     link: 'https://github.com/Harshit-Patel01/CodeTantra-Vulnerability',
     hiddenText: 'Finding Flaws, Building Strength'
   }

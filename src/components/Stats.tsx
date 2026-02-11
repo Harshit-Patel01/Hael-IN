@@ -122,13 +122,14 @@ const Stats = () => {
 
   return (
     <section ref={sectionRef} id="stats" className="stats-section">
-      <div className="section-header">
-        <div className="section-label">presence</div>
-        <h2 className="section-title">Where I <span>exist</span></h2>
-      </div>
+      <div className="stats-sticky-content">
+        <div className="section-header">
+          <div className="section-label">presence</div>
+          <h2 className="section-title">Where I <span>exist</span></h2>
+        </div>
 
-      <div ref={statsContentRef} className="stats-content">
-        {/* GitHub Card - Full Width */}
+        <div ref={statsContentRef} className="stats-content">
+          {/* GitHub Card - Full Width */}
         <div className="github-card-large">
           <div className="github-header-large">
             <div className="github-identity">
@@ -194,6 +195,7 @@ const Stats = () => {
               <span className="profile-card-name">{profile.name}</span>
             </a>
           ))}
+        </div>
         </div>
       </div>
     </section>

@@ -1,13 +1,18 @@
 /* ========== STATS SECTION ========== */
 .stats-section {
+  height: 150vh; /* Scroll container - Increased headroom for animations */
   position: sticky;
   top: 0;
   z-index: 40; /* Above Work */
-  min-height: 100vh;
-  padding: 6rem 5%;
-  overflow: hidden;
+  padding: 0;
+  overflow: hidden; /* Hide the extra height */
   background-color: var(--bg-stats);
   box-shadow: var(--section-shadow);
+}
+
+.stats-sticky-content {
+  height: 100vh;
+  padding: 6rem 5%;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -232,6 +237,14 @@
     min-height: auto;
     height: auto;
     padding: 6rem 5%;
+    overflow: visible;
+  }
+
+  .stats-sticky-content {
+    height: auto;
+    padding: 0;
+    display: block;
+    position: relative;
   }
 
   .github-stats-row {
