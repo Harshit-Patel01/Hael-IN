@@ -28,7 +28,7 @@ const skillCategories: SkillCategory[] = [
     skills: ['Docker', 'Git', 'CI/CD', 'Linux','Azure','AWS Cloud Practitioner']
   },
   {
-    name: 'Architecture',
+    name: 'Sys Ops',
     description: 'Designing resilient systems and secure application patterns.',
     skills: ['System Design', 'Microservices', 'Event-Driven', 'Security', 'IoT', 'REST']
   }
