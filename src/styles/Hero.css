@@ -467,9 +467,10 @@
 @media (max-width: 768px) {
   .bio-header {
     left: auto;
-    right: 5%;
-    top: 8%;
+    right: 8%;
+    top: 35%; /* Moved lower to align center alongside FORGE/PROBE/MESH */
     text-align: right;
+    max-width: 45%;
   }
 
   .bio-label {
@@ -477,7 +478,9 @@
   }
 
   .bio-title {
-    font-size: 1.6rem;
+    font-size: 1.4rem;
+    line-height: 1.3;
+    word-wrap: break-word;
   }
 
   .bio-marquee {
@@ -508,7 +511,7 @@
   }
 
   .scroll-container {
-    height: 300vh; /* Increased scroll distance for word animations to fully complete */
+    height: 400vh; /* Increased for more headspace and animation completion time */
   }
 
   .floating-graphics {

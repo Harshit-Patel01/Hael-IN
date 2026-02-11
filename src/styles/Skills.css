@@ -141,8 +141,9 @@
 
 @media (max-width: 768px) {
   .skills-section {
-    height: auto; /* Disable sticky scroll on mobile */
-    overflow: visible; /* Allow content to show */
+    position: relative; /* Remove sticky on mobile */
+    height: auto;
+    overflow: visible;
   }
 
   .skills-sticky-container {
@@ -153,15 +154,17 @@
   }
 
   .skills-horizontal-track {
-    flex-direction: column;
+    display: block; /* Stack vertically */
     width: 100%;
-    transform: none !important; /* Disable GSAP transform override via CSS if needed, though GSAP matchMedia is better */
+    height: auto;
+    transform: none !important; /* Disable GSAP transform */
     gap: 2rem;
   }
 
   .skill-card-wrapper {
     width: 100%;
     height: auto;
+    margin-bottom: 2rem;
   }
 
   .skill-card-inner {
