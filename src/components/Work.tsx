@@ -73,7 +73,7 @@ const Work = () => {
         return -(trackWidth - window.innerWidth)
       }
 
-      const tween = gsap.to(track, {
+      gsap.to(track, {
         x: getScrollAmount,
         ease: 'none',
         scrollTrigger: {
@@ -99,7 +99,7 @@ const Work = () => {
         </div>
 
         <div ref={trackRef} className="work-horizontal-track">
-          {projects.map((project, index) => (
+          {projects.map((project) => (
             <div key={project.number} className="project-card-horizontal">
               <div className="project-image-box">
                  <div className="project-image-wrapper">
