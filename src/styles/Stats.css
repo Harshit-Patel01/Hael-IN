@@ -4,18 +4,22 @@
   top: 0;
   z-index: 40; /* Above Work */
   min-height: 100vh;
-  padding: 8rem 5%;
+  padding: 6rem 5%;
   overflow: hidden;
   background-color: var(--bg-stats);
   box-shadow: var(--section-shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .stats-content {
   max-width: 1100px;
-  height: 40rem;
+  width: 100%;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  gap: 2rem;
 }
 
 /* Large GitHub Card */
@@ -223,6 +227,13 @@
 
 /* Responsive */
 @media (max-width: 1024px) {
+  .stats-section {
+    position: relative; /* Disable sticky on tablets/smaller screens to prevent cutoff */
+    min-height: auto;
+    height: auto;
+    padding: 6rem 5%;
+  }
+
   .github-stats-row {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -232,7 +243,30 @@
   }
 }
 
+@media (max-height: 900px) {
+  .stats-section {
+    position: relative; /* Disable sticky if screen is too short for content */
+    min-height: auto;
+    height: auto;
+    padding: 4rem 5%;
+    justify-content: flex-start;
+  }
+
+  .stats-content {
+    gap: 2rem;
+  }
+
+  .github-card-large {
+    padding: 1.5rem;
+  }
+}
+
 @media (max-width: 768px) {
+  .stats-section {
+    padding: 4rem 5%;
+    position: relative;
+  }
+
   .github-stats-row {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -245,8 +279,16 @@
     padding: 1.5rem 1rem;
   }
 
+  .github-contributions {
+    overflow-x: auto; /* Allow horizontal scroll for chart if needed */
+    margin-right: -1.5rem; /* Negate padding for full-width scroll */
+    padding-right: 1.5rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
   .github-chart {
-    max-width: 100%;
+    min-width: 600px; /* Force min width to keep chart readable, scrollable */
+    max-width: none;
   }
 
   .github-header-large {

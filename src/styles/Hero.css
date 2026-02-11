@@ -1,7 +1,7 @@
 /* ========== HERO SECTION ========== */
 @font-face {
   font-family: 'erotic-display';
-  src: url('../assets/Alineatypeface-eldx.ttf') format('truetype');
+  src: url('../assets/projekt-blackbird.otf') format('opentype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -268,7 +268,7 @@
   font-size: clamp(2rem, 6vw, 7rem);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.2em;
   line-height: 1;
   white-space: nowrap;
 }

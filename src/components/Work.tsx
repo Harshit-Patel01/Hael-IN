@@ -47,7 +47,7 @@ const projects: Project[] = [
 
 const Work = () => {
   const sectionRef = useRef<HTMLElement>(null)
-  const cardsRef = useRef<(HTMLDivElement | null)[]>([])
+  const trackRef = useRef<HTMLDivElement>(null)
   const [isMobile, setIsMobile] = useState(false)
 
   // Handle resize for mobile check
@@ -62,73 +62,27 @@ const Work = () => {
     if (isMobile) return
 
     const ctx = gsap.context(() => {
-      const cards = cardsRef.current.filter(Boolean)
-      const totalCards = cards.length
+      const track = trackRef.current
+      if (!track) return
 
-      // Initialize first card
-      if (cards[0]) {
-        gsap.set(cards[0], { opacity: 1, visibility: 'visible', transform: 'translateZ(0) scale(1) translateY(0)' })
-        cards[0].classList.add('active')
+      // Calculate total width to scroll
+      // We want to scroll the track to the left
+      // Total scroll distance = total width of track - viewport width
+      const getScrollAmount = () => {
+        let trackWidth = track.scrollWidth
+        return -(trackWidth - window.innerWidth)
       }
 
-      // Animate cards based on scroll - using CSS sticky
-      ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: 'top top',
-        end: 'bottom bottom', // Animate over the full height of the sticky section
-        scrub: 1,
-        onUpdate: (self) => {
-          const progress = self.progress
-          const index = Math.min(
-            Math.floor(progress * totalCards),
-            totalCards - 1
-          )
-
-          cards.forEach((card, i) => {
-            if (!card) return
-
-            if (i === index) {
-              // Active Card - Front and center
-              card.classList.add('active')
-              gsap.to(card, {
-                opacity: 1,
-                visibility: 'visible',
-                y: 0,
-                z: 0,
-                rotateX: 0,
-                scale: 1,
-                duration: 0.8,
-                ease: 'power2.out',
-                overwrite: true
-              })
-            } else if (i < index) {
-              // Previous Card - Moves up and pushes back into 3D space (Stacking top)
-              card.classList.remove('active')
-              gsap.to(card, {
-                opacity: 0, // Fade out to avoid clutter
-                y: -150,
-                z: -200, // Push deeper
-                rotateX: 15, // Tilt slightly
-                scale: 0.85,
-                duration: 0.8,
-                ease: 'power2.out',
-                overwrite: true
-              })
-            } else {
-              // Next Card - Waits below, tilted forward
-              card.classList.remove('active')
-              gsap.to(card, {
-                opacity: 0,
-                y: 150,
-                z: 0,
-                rotateX: -15, // Tilt forward
-                scale: 0.9,
-                duration: 0.8,
-                ease: 'power2.out',
-                overwrite: true
-              })
-            }
-          })
+      const tween = gsap.to(track, {
+        x: getScrollAmount,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          pin: true,
+          start: 'top top',
+          end: () => `+=${getScrollAmount() * -1}`, // Scroll amount defines the duration
+          scrub: 1,
+          invalidateOnRefresh: true,
         }
       })
     })
@@ -137,51 +91,37 @@ const Work = () => {
   }, [isMobile])
 
   return (
-    <section ref={sectionRef} id="work" className="work-section">
-      <div className="work-parallax-bg">
-        <div className="work-bg-shape work-bg-shape-1" />
-        <div className="work-bg-shape work-bg-shape-2" />
-      </div>
-
-      <div className="work-pinned-container">
-        <div className="section-header-work">
+    <section ref={sectionRef} id="work" className="work-section-horizontal">
+      <div className="work-container-wrapper">
+        <div className="section-header-work-horizontal">
           <div className="section-label">selected work</div>
           <h2 className="section-title">Things I've <span>built</span></h2>
         </div>
 
-        <div className="work-grid-container">
+        <div ref={trackRef} className="work-horizontal-track">
           {projects.map((project, index) => (
-            <div
-              key={project.number}
-              ref={el => { cardsRef.current[index] = el }}
-              className="project-card-3d"
-            >
-              <div className="project-image-container">
-                <div className="project-image-placeholder">
-                  {project.image && <img src={project.image} alt={project.title} className="project-image" />}
-                </div>
+            <div key={project.number} className="project-card-horizontal">
+              <div className="project-image-box">
+                 <div className="project-image-wrapper">
+                  {project.image && <img src={project.image} alt={project.title} className="project-img" />}
+                 </div>
               </div>
 
-              <div className="project-content">
-                <span className="project-number-large">{project.number}</span>
-
-                <div className="project-info">
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
-
-                  <div className="project-tags">
+              <div className="project-info-box">
+                <span className="project-number-display">{project.number}</span>
+                <h3 className="project-title-display">{project.title}</h3>
+                <p className="project-desc-display">{project.description}</p>
+                <div className="project-tags-display">
                     {project.tags.map(tag => (
-                      <span key={tag} className="project-tag">{tag}</span>
+                      <span key={tag} className="tag-pill">{tag}</span>
                     ))}
-                  </div>
-
-                  <a href={project.link} className="project-link-btn">
+                </div>
+                <a href={project.link} className="project-view-link">
                     View Project
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="16" height="16">
                       <path d="M5 12h14M12 5l7 7-7 7" />
                     </svg>
-                  </a>
-                </div>
+                </a>
               </div>
             </div>
           ))}

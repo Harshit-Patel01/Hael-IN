@@ -20,6 +20,22 @@ const Footer = () => {
           scrub: 2
         }
       })
+
+      // Footer Push Effect - Pushes Contact section up
+      const contactSection = document.querySelector('.contact-section')
+      if (contactSection) {
+        gsap.to(contactSection, {
+          y: () => -window.innerHeight,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: footerRef.current,
+            start: 'top bottom',
+            end: 'top top',
+            scrub: true,
+            invalidateOnRefresh: true
+          }
+        })
+      }
     })
 
     return () => ctx.revert()

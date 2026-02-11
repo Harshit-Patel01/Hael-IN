@@ -1,177 +1,138 @@
-/* ========== WORK SECTION ========== */
-.work-section {
-  position: sticky;
-  top: 0;
-  z-index: 30; /* Above Experience */
-  height: 400vh; /* Scroll space for pinned content */
-  background-color: var(--bg-work);
-  box-shadow: var(--section-shadow);
+/* ========== WORK SECTION HORIZONTAL ========== */
+.work-section-horizontal {
+  position: relative;
+  overflow: hidden;
+  /* background-color: var(--bg-work); */
+  /* Using a distinct background color for the section */
+  background-color: var(--bg-dark);
+  z-index: 30;
 }
 
-.work-pinned-container {
+.work-container-wrapper {
   height: 100vh;
   width: 100%;
-  position: sticky;
-  top: 0;
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
   overflow: hidden;
-  padding: 0 5%;
 }
 
-/* Parallax Background */
-.work-parallax-bg {
+.section-header-work-horizontal {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.work-bg-shape {
-  position: absolute;
-  filter: blur(80px);
-  opacity: 0.08;
-}
-
-.work-bg-shape-1 {
-  width: 600px;
-  height: 600px;
-  background: var(--primary);
-  top: -20%;
-  right: -10%;
-}
-
-.work-bg-shape-2 {
-  width: 500px;
-  height: 500px;
-  background: var(--cream);
-  bottom: -10%;
-  left: -10%;
-}
-
-.section-header-work {
-  position: absolute;
-  top: 10%;
+  top: 5rem;
   left: 5%;
-  z-index: 2;
-  width: 100%;
-  max-width: 1200px;
-}
-
-.work-grid-container {
-  top:8%;
-  position: relative;
-  width: 100%;
-  max-width: 1000px;
-  height: 60vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1;
-  perspective: 1000px; /* Added for 3D effect */
-  transform-style: preserve-3d;
-}
-
-/* 3D Project Card */
-.project-card-3d {
-  position: absolute;
-  width: 100%;
-  max-width: 900px;
-  height: 500px;
-  background: var(--glass-bg);
-  backdrop-filter: blur(20px);
-  border: 1px solid var(--glass-border);
-  padding: 0; /* Content handles padding */
-  display: flex;
-  overflow: hidden;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateZ(0) scale(0.8) translateY(100px);
-  will-change: transform, opacity;
-  box-shadow: var(--card-shadow);
-}
-
-.project-card-3d.active {
   z-index: 10;
+}
+
+.work-horizontal-track {
+  display: flex;
+  gap: 4rem;
+  padding-left: 5vw; /* Start with some padding */
+  padding-right: 20vw; /* End with some padding */
+  width: max-content; /* Ensure track is as wide as its content */
+  height: 60vh;
+  align-items: center;
+  margin-top: 5rem; /* Space for header */
+}
+
+/* Horizontal Project Card */
+.project-card-horizontal {
+  width: 70vw; /* Takes up most of the screen width */
+  max-width: 900px;
+  height: 100%;
+  display: flex;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.project-card-horizontal:hover {
   border-color: var(--primary);
   box-shadow: var(--card-shadow-active);
 }
 
-.project-image-container {
+.project-image-box {
   width: 55%;
   height: 100%;
   background: var(--bg-dark);
+  border-right: 1px solid var(--glass-border);
   position: relative;
   overflow: hidden;
-  border-right: 1px solid var(--glass-border);
 }
 
-/* Placeholder pattern for image */
-.project-image-placeholder {
+.project-image-wrapper {
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, var(--placeholder-gradient-start) 0%, var(--placeholder-gradient-end) 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 5rem;
-  font-weight: 700;
-  color: var(--glass-border);
-  font-family: 'Syne', sans-serif;
+  transition: transform 0.5s ease;
 }
 
-.project-content {
+.project-card-horizontal:hover .project-image-wrapper {
+  transform: scale(1.05);
+}
+
+.project-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.project-card-horizontal:hover .project-img {
+  opacity: 1;
+}
+
+.project-info-box {
   width: 45%;
   padding: 3rem;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   position: relative;
 }
 
-.project-number-large {
-  position: absolute;
-  top: 1rem;
-  right: 2rem;
+.project-number-display {
   font-family: 'Syne', sans-serif;
-  font-size: 6rem;
+  font-size: 5rem;
   font-weight: 800;
   color: var(--glass-border);
   opacity: 0.3;
+  position: absolute;
+  top: 1rem;
+  right: 2rem;
   line-height: 1;
-  pointer-events: none;
 }
 
-.project-info h3 {
+.project-title-display {
   font-family: 'Syne', sans-serif;
-  font-size: 2rem;
+  font-size: 2.2rem;
   font-weight: 700;
   color: var(--cream);
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
   line-height: 1.1;
 }
 
-.project-info p {
+.project-desc-display {
   font-size: 1rem;
   color: var(--cream);
   opacity: 0.7;
   line-height: 1.6;
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
 }
 
-.project-tags {
+.project-tags-display {
   display: flex;
   flex-wrap: wrap;
   gap: 0.8rem;
-  margin-bottom: 2rem;
+  margin-bottom: 3rem;
 }
 
-.project-tag {
+.tag-pill {
   font-size: 0.75rem;
   padding: 0.4rem 0.8rem;
   background: var(--tag-bg);
@@ -180,7 +141,7 @@
   border-radius: 4px;
 }
 
-.project-link-btn {
+.project-view-link {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -190,71 +151,75 @@
   font-size: 0.9rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  transition: gap 0.3s ease;
   margin-top: auto;
+  transition: gap 0.3s ease;
 }
 
-.project-link-btn:hover {
+.project-view-link:hover {
   gap: 1rem;
 }
 
 /* Responsive */
 @media (max-width: 1024px) {
-  .project-card-3d {
-    flex-direction: column;
-    height: auto;
-    max-width: 600px;
+  .work-horizontal-track {
+    gap: 2rem;
   }
 
-  .project-image-container {
+  .project-card-horizontal {
+    width: 85vw;
+    flex-direction: column;
+  }
+
+  .project-image-box {
     width: 100%;
-    height: 200px;
+    height: 250px;
     border-right: none;
     border-bottom: 1px solid var(--glass-border);
   }
 
-  .project-content {
+  .project-info-box {
     width: 100%;
     padding: 2rem;
   }
 }
 
 @media (max-width: 768px) {
-  .work-section {
+  .work-section-horizontal {
     height: auto;
-  }
-
-  .work-pinned-container {
-    height: auto;
-    position: relative;
-    padding: 6rem 5% 4rem;
     overflow: visible;
   }
 
-  .section-header-work {
+  .work-container-wrapper {
+    height: auto;
+    display: block;
+    padding: 6rem 5% 4rem;
+  }
+
+  .section-header-work-horizontal {
     position: relative;
     top: 0;
     left: 0;
     margin-bottom: 3rem;
   }
 
-  .work-grid-container {
-    height: auto;
+  .work-horizontal-track {
     display: block;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    margin-top: 0;
   }
 
-  .project-card-3d {
-    position: relative;
-    opacity: 1 !important;
-    visibility: visible !important;
-    transform: none !important;
+  .project-card-horizontal {
+    width: 100%;
+    max-width: none;
+    height: auto;
     margin-bottom: 3rem;
-    max-width: 100%;
+    background: var(--glass-bg);
   }
 
-  .project-number-large {
-    font-size: 4rem;
-    top: 1rem;
-    right: 1rem;
+  /* Reset transform for mobile if any JS remains */
+  .work-horizontal-track {
+    transform: none !important;
   }
 }
