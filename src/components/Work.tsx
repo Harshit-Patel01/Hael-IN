@@ -18,31 +18,24 @@ interface Project {
 const projects: Project[] = [
   {
     number: '01',
-    title: 'Cloud Infrastructure Platform',
-    description: 'Automated deployment system for multi-region cloud architecture with real-time monitoring and scaling.',
-    tags: ['AWS', 'Terraform', 'K8s'],
-    link: '#',
-    hiddenText: 'Built for scale'
-  },
-  {
-    number: '02',
-    title: 'IoT Mesh Network',
-    description: 'Connected sensor network with edge computing capabilities and web-based control interface.',
-    tags: ['React', 'MQTT', 'Node'],
-    link: '#',
+    title: 'Secure Exam App Exploit',
+    description: 'The security weakness exploited by the tools allows escaping the secure exam environment, enabling students to view and share answers in real-time.',
+    tags: ['C++', 'Python', 'Electron','Windows DLL Injection'],
+    image: 'src/assets/exploit.png',
+    link: 'https://github.com/Harshit-Patel01/CodeTantra-Vulnerability',
     hiddenText: 'Always connected'
   },
   {
-    number: '03',
-    title: 'Binary Analysis Tool',
-    description: 'Automated vulnerability scanner for desktop applications using static and dynamic analysis.',
-    tags: ['Python', 'RE', 'Security'],
-    image: 'assets/binary.png',
-    link: '#',
+    number: '02',
+    title: 'Skepped - Premium Sneaker Store',
+    description: 'Skepped, your one-stop destination for premium sneakers from the worlds most popular brands.',
+    tags: ['TypeScript', 'React', 'NodeJS', 'Supabase'],
+    image: 'src/assets/skepped.png',
+    link: 'https://skepped.hael.in',
     hiddenText: 'Find the flaws'
   },
   {
-    number: '04',
+    number: '03',
     title: 'AI Evaluator - Answer Sheet Evaluation',
     description: 'Intelligent answer sheet evaluation platform that leverages AI/ML to automatically grade student exam papers.',
     tags: ['TypeScript', 'NodeJS', 'React','Docker','PostgreSQL','AI API'],
