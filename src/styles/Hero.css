@@ -1,4 +1,11 @@
 /* ========== HERO SECTION ========== */
+@font-face {
+  font-family: 'erotic-display';
+  src: url('../assets/erotic-display.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* Grid Background */
 .grid-bg {
@@ -257,7 +264,7 @@
 .word-block-3 { background: var(--brown-dark); }
 
 .word-text {
-  font-family: 'Syne', sans-serif;
+  font-family: 'erotic-display', 'Syne', sans-serif;
   font-size: clamp(2rem, 6vw, 7rem);
   font-weight: 700;
   text-transform: uppercase;
