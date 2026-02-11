@@ -15,17 +15,17 @@ const skillCategories: SkillCategory[] = [
   {
     name: 'Frontend',
     description: 'Crafting responsive, performant, and accessible user interfaces.',
-    skills: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'GSAP', 'Three.js']
+    skills: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'GSAP']
   },
   {
     name: 'Backend',
     description: 'Building robust, scalable server-side logic and databases.',
-    skills: ['Node.js', 'Python', 'PostgreSQL', 'MongoDB', 'Redis', 'GraphQL']
+    skills: ['Node.js', 'Python', 'PostgreSQL', 'MongoDB', 'Supabase', 'Express', 'Firebase']
   },
   {
     name: 'DevOps & Tools',
     description: 'Streamlining deployment pipelines and infrastructure management.',
-    skills: ['AWS', 'Docker', 'Kubernetes', 'Git', 'CI/CD', 'Linux']
+    skills: ['Docker', 'Git', 'CI/CD', 'Linux','Azure','AWS Cloud Practitioner']
   },
   {
     name: 'Architecture',

@@ -19,6 +19,7 @@ const Hero = () => {
   const floatingGraphicsRef = useRef<HTMLDivElement>(null)
   const shapeRefs = useRef<(HTMLDivElement | null)[]>([])
   const aboutVisualRef = useRef<HTMLDivElement>(null)
+  const bioRef = useRef<HTMLDivElement>(null)
   const blockRefs = useRef<(HTMLDivElement | null)[]>([])
 
   const getPositions = () => {
@@ -217,6 +218,17 @@ const Hero = () => {
             }, i * 0.1)
           }
         })
+
+        // Bio Section Animation (New)
+        if (bioRef.current) {
+          gsap.set(bioRef.current, { opacity: 0, y: 30 })
+          explainTl.to(bioRef.current, {
+            opacity: 1,
+            y: 0,
+            duration: 1.2,
+            ease: 'power2.out'
+          }, 0.5) // Slight delay after words start moving
+        }
 
         // About visual scroll animation
         if (aboutVisualRef.current) {
@@ -439,6 +451,19 @@ const Hero = () => {
                 everything connected.
               </p>
             </div>
+          </div>
+
+          {/* New Bio Section */}
+          <div ref={bioRef} className="bio-section">
+            <h2 className="bio-name">
+              <span className="bio-label">Hello, I am</span>
+              <span className="bio-title">Harshit Patel</span>
+            </h2>
+            <p className="bio-text">
+              A full-stack engineer driven by curiosity. I build digital experiences that are not just functional, but
+              <span className="highlight"> resilient</span>, <span className="highlight"> scalable</span>, and <span className="highlight"> beautiful</span>.
+              From low-level systems to high-level interfaces, I explore the full stack to create meaningful impact.
+            </p>
           </div>
         </div>
       </div>

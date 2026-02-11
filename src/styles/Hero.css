@@ -235,6 +235,57 @@
   height: 100%;
 }
 
+/* Bio Section */
+.bio-section {
+  position: absolute;
+  left: 10%;
+  bottom: 20%;
+  width: 400px;
+  max-width: 90%;
+  z-index: 10;
+  pointer-events: auto;
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.bio-name {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  line-height: 1.2;
+}
+
+.bio-label {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.9rem;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.8;
+}
+
+.bio-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.bio-text {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--cream);
+  opacity: 0.8;
+}
+
+.highlight {
+  color: var(--primary);
+  font-weight: 500;
+}
+
 /* Word wrapper */
 .word-wrapper {
   position: absolute;
@@ -361,6 +412,16 @@
 
 /* Responsive */
 @media (max-width: 1024px) {
+  .bio-section {
+    left: 5%;
+    bottom: 15%;
+    width: 350px;
+  }
+
+  .bio-title {
+    font-size: 2rem;
+  }
+
   .word-text {
     font-size: clamp(1.8rem, 5vw, 4rem);
   }
@@ -383,6 +444,39 @@
 }
 
 @media (max-width: 768px) {
+  .bio-section {
+    position: absolute;
+    bottom: 5%;
+    left: 5%;
+    width: 90%;
+    max-width: 400px;
+    background: rgba(32, 29, 27, 0.6);
+    backdrop-filter: blur(10px);
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    gap: 0.5rem;
+  }
+
+  .bio-name {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .bio-label {
+    font-size: 0.7rem;
+  }
+
+  .bio-title {
+    font-size: 1.5rem;
+  }
+
+  .bio-text {
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
   .word-text {
     font-size: clamp(1.6rem, 6vw, 2.5rem);
   }
