@@ -320,6 +320,7 @@
 .word-text-container {
   position: relative;
   overflow: hidden;
+  display: inline-block;
 }
 
 .word-block {
@@ -341,8 +342,9 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  line-height: 1;
+  line-height: 1.15;
   white-space: nowrap;
+  padding: 0.05em 0;
 }
 
 .word-text.style-1 { color: var(--primary); }
