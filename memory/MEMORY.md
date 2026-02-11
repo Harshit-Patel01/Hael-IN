@@ -9,19 +9,29 @@
 5. Keep commits focused and atomic
 
 ## Color Theme
-Current color palette:
-- **Primary**: #afc0ef (soft blue/lavender) - main accent color
-- **Primary foreground**: #201d1b (very dark) - background color
-- **Secondary**: #3f3b39 (dark gray) - secondary accent
-- **Secondary foreground**: #eaeced (light gray) - text color
+Current color palette — **"Violet Noir"**:
+- **Primary (dark)**: #a78bfa (Soft Violet)
+- **Primary (light)**: #7c3aed (Vivid Violet)
+- **Text dark mode**: #e4e4e7 (Zinc 200 cool silver)
+- **Text light mode**: #18181b (Zinc 900)
+- **Muted**: #71717a (Zinc 500)
+- **Bg dark**: #09090b (Zinc 950)
+- **Bg light**: #fafafa (Zinc 50)
 
 CSS Variables:
 ```css
---primary: #afc0ef
---primary-light: #c7d5f5
---cream: #eaeced
---brown-dark: #3f3b39
---bg-dark: #201d1b
+/* Dark */
+--primary: #a78bfa
+--primary-light: #c4b5fd
+--cream: #e4e4e7
+--brown-dark: #71717a
+--bg-dark: #09090b
+
+/* Light */
+--primary: #7c3aed
+--primary-light: #8b5cf6
+--cream: #18181b
+--bg-dark: #fafafa
 ```
 
 ## Current Project State (React + Vite)
