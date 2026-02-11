@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 const Header = () => {
   const headerRef = useRef<HTMLElement>(null)
-  const logoRef = useRef<SVGSVGElement>(null)
+  const logoRef = useRef<HTMLDivElement>(null)
   const navRef = useRef<HTMLElement>(null)
   const themeToggleRef = useRef<HTMLDivElement>(null)
   const [activeSection, setActiveSection] = useState(0)
@@ -34,7 +34,7 @@ const Header = () => {
         const windowWidth = window.innerWidth
 
         // Calculate the total width of the content group (Logo + Gap + Nav)
-        const gap = 40
+        const gap = 90
         const totalContentWidth = logoRect.width + gap + navRect.width
 
         // Calculate the starting X position to center the entire group
@@ -142,8 +142,8 @@ const Header = () => {
       <header ref={headerRef} className={`header ${isMenuOpen ? 'menu-open' : ''}`}>
         <div className="header-inner">
           {/* Logo */}
-          <div className="logo" style={{display: 'flex', alignItems: 'center', gap: '10px'}}>
-            <img ref={logoRef} src={SVG} alt="HAEL Logo" className="header-logo" />
+          <div ref={logoRef} className="logo" style={{display: 'flex', alignItems: 'center', gap: '10px'}}>
+            <img src={SVG} alt="HAEL Logo" className="header-logo" />
             <p className="header-logo-text">HAEL</p>
           </div>
 
