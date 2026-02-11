@@ -23,7 +23,7 @@ const projects: Project[] = [
     tags: ['TypeScript', 'NodeJS', 'React','Docker','PostgreSQL','AI API'],
     image: 'src/assets/evaluator.png',
     link: 'https://evaluator.hael.in',
-    hiddenText: 'Work together'
+    hiddenText: 'AI Grading, Real Results'
   },
   {
     number: '02',
@@ -32,7 +32,7 @@ const projects: Project[] = [
     tags: ['TypeScript', 'React', 'NodeJS', 'Supabase'],
     image: 'src/assets/skepped.png',
     link: 'https://skepped.hael.in',
-    hiddenText: 'Find the flaws'
+    hiddenText: 'Buy Sneakers, Not Hassles'
   },
   {
     number: '03',
@@ -41,7 +41,7 @@ const projects: Project[] = [
     tags: ['C++', 'Python', 'Electron','Windows DLL Injection'],
     image: 'src/assets/exploit.png',
     link: 'https://github.com/Harshit-Patel01/CodeTantra-Vulnerability',
-    hiddenText: 'Always connected'
+    hiddenText: 'Finding Flaws, Building Strength'
   }
 ]
 
@@ -65,9 +65,6 @@ const Work = () => {
       const track = trackRef.current
       if (!track) return
 
-      // Calculate total width to scroll
-      // We want to scroll the track to the left
-      // Total scroll distance = total width of track - viewport width
       const getScrollAmount = () => {
         let trackWidth = track.scrollWidth
         return -(trackWidth - window.innerWidth)
