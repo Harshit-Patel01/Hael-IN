@@ -2,88 +2,88 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --primary: #afc0ef;
-  --primary-light: #c7d5f5;
+  --primary: #a78bfa;          /* Soft Violet */
+  --primary-light: #c4b5fd;    /* Light Violet */
   --white: #ffffff;
-  --cream: #eaeced;
-  --brown-dark: #3f3b39;
-  --brown-deeper: #2a2725;
-  --bg-dark: #201d1b;
+  --cream: #e4e4e7;            /* Zinc 200 - cool silver text */
+  --brown-dark: #71717a;       /* Zinc 500 - muted gray */
+  --brown-deeper: #27272a;     /* Zinc 800 */
+  --bg-dark: #09090b;          /* Zinc 950 - true near-black */
 
-  /* Section Backgrounds - Dark Mode (Default) */
-  --bg-hero: #161616;      /* Near Black */
-  --bg-skills: #1c2329;    /* Deep Slate */
-  --bg-experience: #242022; /* Deep Espresso */
-  --bg-work: #1f2420;      /* Deep Forest */
-  --bg-stats: #241f24;     /* Deep Aubergine */
-  --bg-contact: #161616;   /* Near Black */
-  --bg-footer: #161616;
+  /* Section Backgrounds - Dark Mode */
+  --bg-hero: #09090b;          /* Pure dark */
+  --bg-skills: #0f0b1e;        /* Violet tinted */
+  --bg-experience: #130c18;    /* Purple tinted */
+  --bg-work: #0c0f1a;          /* Indigo tinted */
+  --bg-stats: #150a12;         /* Rose tinted */
+  --bg-contact: #09090b;       /* Pure dark */
+  --bg-footer: #09090b;
 
   /* Shadows */
-  --section-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
-  --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-  --card-shadow-active: 0 30px 60px rgba(0, 0, 0, 0.4);
-  --shadow-primary: 0 0 10px rgba(175, 192, 239, 0.5);
-  --shadow-primary-btn: 0 4px 20px rgba(175, 192, 239, 0.3);
-  --shadow-primary-btn-hover: 0 6px 30px rgba(175, 192, 239, 0.5);
+  --section-shadow: 0 -10px 30px rgba(0, 0, 0, 0.6);
+  --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  --card-shadow-active: 0 30px 60px rgba(0, 0, 0, 0.5);
+  --shadow-primary: 0 0 10px rgba(167, 139, 250, 0.5);
+  --shadow-primary-btn: 0 4px 20px rgba(167, 139, 250, 0.3);
+  --shadow-primary-btn-hover: 0 6px 30px rgba(167, 139, 250, 0.5);
 
   /* Gradients */
   --placeholder-gradient-start: var(--glass-bg);
   --placeholder-gradient-end: rgba(0, 0, 0, 0.2);
 
   /* Grid Pattern */
-  --grid-color: rgba(175, 192, 239, 0.04);
+  --grid-color: rgba(167, 139, 250, 0.04);
 
   /* UI Elements - Dark Mode */
-  --glass-bg: rgba(175, 192, 239, 0.05);
-  --glass-border: rgba(175, 192, 239, 0.1);
-  --tag-bg: rgba(175, 192, 239, 0.1);
+  --glass-bg: rgba(167, 139, 250, 0.05);
+  --glass-border: rgba(167, 139, 250, 0.12);
+  --tag-bg: rgba(167, 139, 250, 0.1);
   --tag-color: var(--primary);
 
   /* Header Navigation Background */
-  --nav-bg: rgba(32, 29, 27, 0.6);
-  --selection-bg: rgba(175, 192, 239, 0.3);
+  --nav-bg: rgba(9, 9, 11, 0.7);
+  --selection-bg: rgba(167, 139, 250, 0.3);
 }
 
 [data-theme='light'] {
-  --primary: #5c7cfa;      /* Blue-Indigo for better visibility */
-  --primary-light: #748ffc;
-  --cream: #201d1b;        /* Dark text for light mode */
-  --bg-dark: #ffffff;      /* White background base */
-  --brown-dark: #495057;   /* Slate gray */
-  --brown-deeper: #f1f3f5;
+  --primary: #7c3aed;          /* Vivid Violet */
+  --primary-light: #8b5cf6;    /* Medium Violet */
+  --cream: #18181b;            /* Zinc 900 - dark text */
+  --bg-dark: #fafafa;          /* Zinc 50 - clean white */
+  --brown-dark: #a1a1aa;       /* Zinc 400 */
+  --brown-deeper: #f4f4f5;     /* Zinc 100 */
 
-  /* Section Backgrounds - Light Mode (Pastel/Sticky Notes) */
-  --bg-hero: #ffffff;      /* White */
-  --bg-skills: #f0f7ff;    /* Pale Blue */
-  --bg-experience: #fff5f5; /* Pale Rose */
-  --bg-work: #f2f9f2;      /* Pale Mint */
-  --bg-stats: #f8f5fa;     /* Pale Lavender */
-  --bg-contact: #fffbf0;   /* Pale Cream */
-  --bg-footer: #ffffff;
+  /* Section Backgrounds - Light Mode */
+  --bg-hero: #fafafa;          /* Clean white */
+  --bg-skills: #f5f3ff;        /* Violet 50 */
+  --bg-experience: #fdf2f8;    /* Pink 50 */
+  --bg-work: #eff6ff;          /* Blue 50 */
+  --bg-stats: #ecfdf5;         /* Emerald 50 */
+  --bg-contact: #faf5ff;       /* Purple 50 */
+  --bg-footer: #fafafa;
 
-  /* Shadows - Light Mode (Softer) */
-  --section-shadow: 0 -10px 30px rgba(0, 0, 0, 0.1);
-  --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+  /* Shadows - Light Mode */
+  --section-shadow: 0 -10px 30px rgba(0, 0, 0, 0.08);
+  --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
   --card-shadow-active: 0 30px 60px rgba(0, 0, 0, 0.1);
-  --shadow-primary: 0 0 10px rgba(92, 124, 250, 0.5);
-  --shadow-primary-btn: 0 4px 20px rgba(92, 124, 250, 0.3);
-  --shadow-primary-btn-hover: 0 6px 30px rgba(92, 124, 250, 0.5);
+  --shadow-primary: 0 0 10px rgba(124, 58, 237, 0.4);
+  --shadow-primary-btn: 0 4px 20px rgba(124, 58, 237, 0.25);
+  --shadow-primary-btn-hover: 0 6px 30px rgba(124, 58, 237, 0.4);
 
   /* Gradients */
   --placeholder-gradient-start: var(--glass-bg);
-  --placeholder-gradient-end: rgba(92, 124, 250, 0.05);
+  --placeholder-gradient-end: rgba(124, 58, 237, 0.05);
 
   /* UI Elements - Light Mode */
-  --glass-bg: rgba(255, 255, 255, 0.6);
-  --glass-border: rgba(92, 124, 250, 0.2);
-  --tag-bg: rgba(92, 124, 250, 0.1);
+  --glass-bg: rgba(124, 58, 237, 0.04);
+  --glass-border: rgba(124, 58, 237, 0.15);
+  --tag-bg: rgba(124, 58, 237, 0.08);
   --tag-color: var(--primary);
-  --grid-color: rgba(92, 124, 250, 0.1);
+  --grid-color: rgba(124, 58, 237, 0.06);
 
   /* Header Navigation Background */
-  --nav-bg: rgba(255, 255, 255, 0.8);
-  --selection-bg: rgba(92, 124, 250, 0.3);
+  --nav-bg: rgba(250, 250, 250, 0.8);
+  --selection-bg: rgba(124, 58, 237, 0.2);
 }
 
 * {
