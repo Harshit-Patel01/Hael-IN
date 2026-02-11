@@ -466,8 +466,10 @@
 
 @media (max-width: 768px) {
   .bio-header {
-    left: 5%;
+    left: auto;
+    right: 5%;
     top: 8%;
+    text-align: right;
   }
 
   .bio-label {
@@ -506,7 +508,7 @@
   }
 
   .scroll-container {
-    height: 200vh; /* Give enough scroll distance for word animations to complete */
+    height: 300vh; /* Increased scroll distance for word animations to fully complete */
   }
 
   .floating-graphics {
