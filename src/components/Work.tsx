@@ -11,6 +11,7 @@ interface Project {
   description: string
   tags: string[]
   link: string
+  image?: string
   hiddenText?: string
 }
 
@@ -36,15 +37,17 @@ const projects: Project[] = [
     title: 'Binary Analysis Tool',
     description: 'Automated vulnerability scanner for desktop applications using static and dynamic analysis.',
     tags: ['Python', 'RE', 'Security'],
+    image: 'assets/binary.png',
     link: '#',
     hiddenText: 'Find the flaws'
   },
   {
     number: '04',
-    title: 'Real-time Collaboration App',
-    description: 'Full-stack web application with live document editing, presence indicators, and version control.',
-    tags: ['TypeScript', 'WebSocket', 'Redis'],
-    link: '#',
+    title: 'AI Evaluator - Answer Sheet Evaluation',
+    description: 'Intelligent answer sheet evaluation platform that leverages AI/ML to automatically grade student exam papers.',
+    tags: ['TypeScript', 'NodeJS', 'React','Docker','PostgreSQL','AI API'],
+    image: 'src/assets/evaluator.png',
+    link: 'https://evaluator.hael.in',
     hiddenText: 'Work together'
   }
 ]
@@ -162,7 +165,7 @@ const Work = () => {
             >
               <div className="project-image-container">
                 <div className="project-image-placeholder">
-                  {project.title.substring(0, 2)}
+                  {project.image && <img src={project.image} alt={project.title} className="project-image" />}
                 </div>
               </div>
 

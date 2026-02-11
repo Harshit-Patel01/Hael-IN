@@ -63,7 +63,7 @@ const Skills = () => {
           if (!trackRef.current) return 0
           const trackWidth = trackRef.current.scrollWidth
           const viewportWidth = window.innerWidth
-          return -(trackWidth - viewportWidth + 100) // +100 for some padding
+          return -(trackWidth - viewportWidth) // +100 for some padding
         }
 
         const tween = gsap.to(trackRef.current, {

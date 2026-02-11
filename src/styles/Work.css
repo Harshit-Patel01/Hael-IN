@@ -34,7 +34,6 @@
 
 .work-bg-shape {
   position: absolute;
-  border-radius: 50%;
   filter: blur(80px);
   opacity: 0.08;
 }
@@ -65,6 +64,7 @@
 }
 
 .work-grid-container {
+  top:8%;
   position: relative;
   width: 100%;
   max-width: 1000px;
@@ -86,7 +86,6 @@
   background: var(--glass-bg);
   backdrop-filter: blur(20px);
   border: 1px solid var(--glass-border);
-  border-radius: 24px;
   padding: 0; /* Content handles padding */
   display: flex;
   overflow: hidden;

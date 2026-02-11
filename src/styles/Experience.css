@@ -17,14 +17,14 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 8rem 5%; /* Increased top/bottom padding for more space */
+  padding: 10rem 10%; /* Increased top/bottom padding for more space */
   margin: 0 auto;
 }
 
 .experience-header {
   position: absolute;
   top: 10%;
-  left: 5%;
+  left: 12%;
   z-index: 10;
 }
 
@@ -53,9 +53,9 @@
 /* Timeline Cards Container */
 .timeline-cards-container {
   position: relative;
-  width: 70%;
+  width: 60%;
   max-width: 1000px;
-  height: 60vh;
+  height: 50vh;
   margin-left: 25%; /* Space for the line */
   display: flex;
   align-items: center;
@@ -71,7 +71,6 @@
   height: 100%;
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
-  border-radius: 20px;
   padding: 3rem;
   opacity: 0;
   visibility: hidden;

@@ -186,6 +186,7 @@ html {
 
 .section-header {
   margin-bottom: 4rem;
+  padding: 0;
   position: relative;
   z-index: 1;
 }

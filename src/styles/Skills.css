@@ -45,10 +45,9 @@
 .skills-horizontal-track {
   display: flex;
   gap: 3rem;
-  padding: 0 5%;
+  /* padding: 0 5%; */
   height: 100%;
   align-items: center;
-  width: max-content; /* Allow it to grow horizontally */
   will-change: transform;
 }
 
