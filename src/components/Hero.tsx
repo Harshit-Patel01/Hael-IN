@@ -289,8 +289,7 @@ const Hero = () => {
           if (scrollContainerRef.current) {
             gsap.to(scrollContainerRef.current, {
               scale: 0.9,
-              opacity: 0.5,
-              borderRadius: '20px',
+              opacity: 1,
               scrollTrigger: {
                 trigger: skillsSection,
                 start: 'top bottom',

@@ -254,7 +254,7 @@
   color: var(--primary);
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  opacity: 0.8;
+  opacity: 1;
 }
 
 .bio-title {
