@@ -3,11 +3,11 @@ import { gsap } from 'gsap'
 import '../styles/ThemeToggle.css'
 
 const ThemeToggle = () => {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark')
+  const [theme, setTheme] = useState<'dark' | 'light'>('light')
 
   useEffect(() => {
-    // Check for saved theme preference or default to dark
-    const savedTheme = localStorage.getItem('theme') as 'dark' | 'light' || 'dark'
+    // Check for saved theme preference or default to light
+    const savedTheme = localStorage.getItem('theme') as 'dark' | 'light' || 'light'
     setTheme(savedTheme)
     document.documentElement.setAttribute('data-theme', savedTheme)
   }, [])

@@ -9,7 +9,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--bg-contact);
+  background: var(--bg-contact);
+  background-color: var(--bg-color); /* Fallback solid color */
   box-shadow: var(--section-shadow);
   overflow: hidden; /* Prevent overflow */
 }
@@ -47,7 +48,7 @@
 }
 
 .contact-title {
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-heading);
   font-size: clamp(2.5rem, 6vw, 4.5rem);
   font-weight: 700;
   line-height: 1;
@@ -253,7 +254,7 @@
 }
 
 .footer-name {
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-heading);
   font-size: 1rem;
   font-weight: 700;
   color: var(--cream);
@@ -282,7 +283,7 @@
 }
 
 .footer-year-text {
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-heading);
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--cream);

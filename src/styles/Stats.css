@@ -6,7 +6,8 @@
   z-index: 40; /* Above Work */
   padding: 0;
   overflow: hidden; /* Hide the extra height */
-  background-color: var(--bg-stats);
+  background: var(--bg-stats);
+  background-color: var(--bg-color); /* Fallback solid color */
   box-shadow: var(--section-shadow);
 }
 
@@ -72,7 +73,7 @@
 }
 
 .github-username-large {
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-heading);
   font-size: 1.1rem;
   font-weight: 600;
   color: var(--cream);
@@ -162,7 +163,7 @@
 }
 
 .github-stat-number {
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-heading);
   font-size: 1.75rem;
   font-weight: 700;
   color: var(--primary);

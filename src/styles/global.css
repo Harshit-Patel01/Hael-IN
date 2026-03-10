@@ -1,89 +1,177 @@
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --primary: #a78bfa;          /* Soft Violet */
-  --primary-light: #c4b5fd;    /* Light Violet */
-  --white: #ffffff;
-  --cream: #e4e4e7;            /* Zinc 200 - cool silver text */
-  --brown-dark: #71717a;       /* Zinc 500 - muted gray */
-  --brown-deeper: #27272a;     /* Zinc 800 */
-  --bg-dark: #09090b;          /* Zinc 950 - true near-black */
+  /* Font Family Variables */
+  --font-heading: 'Space Mono', monospace;
+  --font-body: 'Inter', sans-serif;
 
-  /* Section Backgrounds - Dark Mode */
-  --bg-hero: #09090b;          /* Pure dark */
-  --bg-skills: #0f0b1e;        /* Violet tinted */
-  --bg-experience: #130c18;    /* Purple tinted */
-  --bg-work: #0c0f1a;          /* Indigo tinted */
-  --bg-stats: #150a12;         /* Rose tinted */
-  --bg-contact: #09090b;       /* Pure dark */
-  --bg-footer: #09090b;
+  /* LIGHT THEME (Default) */
+  --bg-color: #E4DDB5;
+  --surface-color: #DCCF9E;
+  --bg-gradient: radial-gradient(circle at center, var(--bg-color) 0%, var(--surface-color) 100%);
+  --text-primary: #141414;
+  --text-secondary: #4A4A4A;
+  --accent-primary: #D55E50;
+  --accent-secondary: #86A7A8;
+  --border-color: #141414; /* Solid black borders look great with this theme */
+
+  /* RGB Values for Gradients */
+  --accent-primary-rgb: 213, 94, 80;
+  --accent-secondary-rgb: 134, 167, 168;
+
+  /* Legacy Variable Mapping (Light) */
+  --primary: var(--accent-primary);
+  --primary-light: var(--accent-secondary);
+  --white: #ffffff;
+  --cream: var(--text-primary);
+  --brown-dark: var(--text-secondary);
+  --brown-deeper: var(--surface-color);
+  --bg-dark: var(--bg-color);
+
+  /* Gradients & Section Backgrounds */
+  --bg-hero: radial-gradient(circle at 50% 30%, var(--bg-color) 0%, var(--surface-color) 100%);
+
+  /* Skills: Subtle Teal tint (Technical feel) */
+  --bg-skills:
+    radial-gradient(circle at 90% 10%, rgba(var(--accent-secondary-rgb), 0.15) 0%, transparent 40%),
+    linear-gradient(180deg, var(--bg-color) 0%, var(--surface-color) 100%);
+
+  /* Experience: Subtle Red tint (Energetic/Active) */
+  --bg-experience:
+    radial-gradient(circle at 10% 50%, rgba(var(--accent-primary-rgb), 0.08) 0%, transparent 50%),
+    linear-gradient(135deg, var(--surface-color) 0%, var(--bg-color) 100%);
+
+  /* Work: Mix of Surface and subtle Teal */
+  --bg-work:
+    radial-gradient(ellipse at top, rgba(var(--accent-secondary-rgb), 0.1) 0%, transparent 70%),
+    var(--surface-color);
+
+  /* Stats: Deep gradient */
+  --bg-stats: radial-gradient(circle at center, var(--surface-color) 0%, var(--bg-color) 100%);
+
+  /* Contact: Warm Red tint at bottom */
+  --bg-contact:
+    radial-gradient(circle at 50% 100%, rgba(var(--accent-primary-rgb), 0.1) 0%, transparent 60%),
+    linear-gradient(0deg, var(--bg-color) 0%, var(--surface-color) 100%);
+
+  --bg-footer: var(--bg-color);
 
   /* Shadows */
-  --section-shadow: 0 -10px 30px rgba(0, 0, 0, 0.6);
-  --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-  --card-shadow-active: 0 30px 60px rgba(0, 0, 0, 0.5);
-  --shadow-primary: 0 0 10px rgba(167, 139, 250, 0.5);
-  --shadow-primary-btn: 0 4px 20px rgba(167, 139, 250, 0.3);
-  --shadow-primary-btn-hover: 0 6px 30px rgba(167, 139, 250, 0.5);
+  --section-shadow: 0 -10px 30px rgba(0, 0, 0, 0.05);
+  --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+  --card-shadow-active: 0 30px 60px rgba(0, 0, 0, 0.1);
+  --shadow-primary: 0 0 10px rgba(213, 94, 80, 0.4);
+  --shadow-primary-btn: 0 4px 20px rgba(213, 94, 80, 0.25);
+  --shadow-primary-btn-hover: 0 6px 30px rgba(213, 94, 80, 0.4);
 
   /* Gradients */
   --placeholder-gradient-start: var(--glass-bg);
-  --placeholder-gradient-end: rgba(0, 0, 0, 0.2);
+  --placeholder-gradient-end: rgba(213, 94, 80, 0.05);
 
-  /* Grid Pattern */
-  --grid-color: rgba(167, 139, 250, 0.04);
-
-  /* UI Elements - Dark Mode */
-  --glass-bg: rgba(167, 139, 250, 0.05);
-  --glass-border: rgba(167, 139, 250, 0.12);
-  --tag-bg: rgba(167, 139, 250, 0.1);
-  --tag-color: var(--primary);
+  /* UI Elements */
+  --glass-bg: rgba(213, 94, 80, 0.04);
+  --glass-border: var(--border-color);
+  --tag-bg: rgba(213, 94, 80, 0.08);
+  --tag-color: var(--accent-primary);
+  --grid-color: rgba(20, 20, 20, 0.06);
 
   /* Header Navigation Background */
-  --nav-bg: rgba(9, 9, 11, 0.7);
-  --selection-bg: rgba(167, 139, 250, 0.3);
+  --nav-bg: rgba(228, 221, 181, 0.9);
+  --selection-bg: var(--accent-secondary);
 }
 
-[data-theme='light'] {
-  --primary: #7c3aed;          /* Vivid Violet */
-  --primary-light: #8b5cf6;    /* Medium Violet */
-  --cream: #18181b;            /* Zinc 900 - dark text */
-  --bg-dark: #fafafa;          /* Zinc 50 - clean white */
-  --brown-dark: #a1a1aa;       /* Zinc 400 */
-  --brown-deeper: #f4f4f5;     /* Zinc 100 */
+/* DARK THEME OVERRIDES */
+[data-theme='dark'] {
+  --bg-color: #141414;
+  --surface-color: #1F1F1F;
+  --bg-gradient: radial-gradient(circle at center, var(--surface-color) 0%, var(--bg-color) 100%);
+  --text-primary: #E4DDB5;
+  --text-secondary: #86A7A8;
+  --accent-primary: #E06C5E;
+  --accent-secondary: #A1C1C2;
+  --border-color: #E4DDB5;
 
-  /* Section Backgrounds - Light Mode */
-  --bg-hero: #fafafa;          /* Clean white */
-  --bg-skills: #f5f3ff;        /* Violet 50 */
-  --bg-experience: #fdf2f8;    /* Pink 50 */
-  --bg-work: #eff6ff;          /* Blue 50 */
-  --bg-stats: #ecfdf5;         /* Emerald 50 */
-  --bg-contact: #faf5ff;       /* Purple 50 */
-  --bg-footer: #fafafa;
+  /* RGB Values for Gradients (Dark Mode) */
+  --accent-primary-rgb: 224, 108, 94;
+  --accent-secondary-rgb: 161, 193, 194;
 
-  /* Shadows - Light Mode */
-  --section-shadow: 0 -10px 30px rgba(0, 0, 0, 0.08);
-  --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
-  --card-shadow-active: 0 30px 60px rgba(0, 0, 0, 0.1);
-  --shadow-primary: 0 0 10px rgba(124, 58, 237, 0.4);
-  --shadow-primary-btn: 0 4px 20px rgba(124, 58, 237, 0.25);
-  --shadow-primary-btn-hover: 0 6px 30px rgba(124, 58, 237, 0.4);
+  /* Legacy Variable Mapping (Dark) */
+  --primary: var(--accent-primary);
+  --primary-light: var(--accent-secondary);
+  --cream: var(--text-primary);
+  --brown-dark: var(--text-secondary);
+  --brown-deeper: var(--surface-color);
+  --bg-dark: var(--bg-color);
 
-  /* Gradients */
-  --placeholder-gradient-start: var(--glass-bg);
-  --placeholder-gradient-end: rgba(124, 58, 237, 0.05);
+  /* Gradients & Section Backgrounds (Dark) */
+  --bg-hero: radial-gradient(circle at 50% 30%, var(--surface-color) 0%, var(--bg-color) 100%);
 
-  /* UI Elements - Light Mode */
-  --glass-bg: rgba(124, 58, 237, 0.04);
-  --glass-border: rgba(124, 58, 237, 0.15);
-  --tag-bg: rgba(124, 58, 237, 0.08);
-  --tag-color: var(--primary);
-  --grid-color: rgba(124, 58, 237, 0.06);
+  /* Skills: Deep Dark with Cyan/Teal Glow */
+  --bg-skills:
+    radial-gradient(circle at 90% 10%, rgba(var(--accent-secondary-rgb), 0.1) 0%, transparent 40%),
+    linear-gradient(180deg, #1A1A1A 0%, var(--surface-color) 100%);
 
-  /* Header Navigation Background */
-  --nav-bg: rgba(250, 250, 250, 0.8);
-  --selection-bg: rgba(124, 58, 237, 0.2);
+  /* Experience: Dark with subtle Red/Orange Glow */
+  --bg-experience:
+    radial-gradient(circle at 10% 50%, rgba(var(--accent-primary-rgb), 0.06) 0%, transparent 50%),
+    linear-gradient(135deg, #1C1C1C 0%, #181818 100%);
+
+  /* Work: Deep surface blend */
+  --bg-work:
+    radial-gradient(ellipse at top, rgba(var(--accent-secondary-rgb), 0.08) 0%, transparent 70%),
+    #1E1E1E;
+
+  /* Stats: Standard Dark Gradient */
+  --bg-stats: radial-gradient(circle at center, #1D1D1D 0%, #161616 100%);
+
+  /* Contact: Dark with bottom Red Glow */
+  --bg-contact:
+    radial-gradient(circle at 50% 100%, rgba(var(--accent-primary-rgb), 0.08) 0%, transparent 60%),
+    linear-gradient(0deg, #171717 0%, #1B1B1B 100%);
+
+  --bg-footer: var(--bg-color);
+
+  --shadow-primary: 0 0 10px rgba(224, 108, 94, 0.5);
+  --shadow-primary-btn: 0 4px 20px rgba(224, 108, 94, 0.3);
+  --shadow-primary-btn-hover: 0 6px 30px rgba(224, 108, 94, 0.5);
+
+  --glass-bg: rgba(224, 108, 94, 0.05);
+  --glass-border: rgba(228, 221, 181, 0.2);
+  --tag-bg: rgba(224, 108, 94, 0.1);
+  --nav-bg: rgba(20, 20, 20, 0.9);
+  --grid-color: rgba(228, 221, 181, 0.04);
+}
+
+/* Also support system preference if no data-theme is set */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg-color: #141414;
+    --surface-color: #1F1F1F;
+    --bg-gradient: radial-gradient(circle at center, var(--surface-color) 0%, var(--bg-color) 100%);
+    --text-primary: #E4DDB5;
+    --text-secondary: #86A7A8;
+    --accent-primary: #E06C5E;
+    --accent-secondary: #A1C1C2;
+    --border-color: #E4DDB5;
+
+    /* Legacy Map */
+    --primary: var(--accent-primary);
+    --primary-light: var(--accent-secondary);
+    --cream: var(--text-primary);
+    --brown-dark: var(--text-secondary);
+    --brown-deeper: var(--surface-color);
+    --bg-dark: var(--bg-color);
+    --bg-hero: var(--bg-gradient);
+    --bg-skills: var(--bg-gradient-linear);
+    --bg-experience: var(--bg-gradient-diagonal);
+    --bg-work: var(--bg-gradient-inverse);
+    --bg-stats: var(--bg-gradient);
+    --bg-contact: var(--bg-gradient-linear);
+    --bg-footer: var(--bg-color);
+
+    --nav-bg: rgba(20, 20, 20, 0.9);
+    --grid-color: rgba(228, 221, 181, 0.04);
+  }
 }
 
 * {
@@ -98,7 +186,7 @@ html, body {
   max-width: 100vw;
   margin: 0;
   padding: 0;
-  overflow-x: clip; /* Safer than hidden for sticky positioning */
+  overflow-x: clip;
 }
 
 html {
@@ -106,11 +194,19 @@ html {
 }
 
 body {
-  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-  background-color: var(--bg-dark);
-  color: var(--cream);
+  font-family: var(--font-body);
+  background-color: var(--bg-color);
+  background-image: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-primary);
   position: relative;
   min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, .section-title {
+  font-family: var(--font-heading);
+  color: var(--text-primary);
 }
 
 #root {
@@ -122,7 +218,7 @@ body {
 /* Hide scrollbar but allow scroll */
 html {
   scrollbar-width: thin;
-  scrollbar-color: var(--primary) var(--bg-dark);
+  scrollbar-color: var(--accent-primary) var(--bg-color);
 }
 
 ::-webkit-scrollbar {
@@ -130,22 +226,22 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-dark);
+  background: var(--bg-color);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--primary);
+  background: var(--accent-primary);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--primary-light);
+  background: var(--accent-secondary);
 }
 
 /* Selection */
 ::selection {
   background: var(--selection-bg);
-  color: var(--cream);
+  color: var(--text-primary);
 }
 
 /* Mobile cursor fix */
@@ -155,33 +251,27 @@ html {
   }
 }
 
-/* Smooth scroll */
-html {
-  scroll-behavior: smooth;
-}
-
 /* Section labels (shared) */
 .section-label {
   font-size: 0.7rem;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--primary);
+  color: var(--accent-primary);
   opacity: 0.8;
   margin-bottom: 1rem;
+  font-family: var(--font-heading);
 }
 
 .section-title {
-  font-family: 'Syne', sans-serif;
   font-size: clamp(2rem, 5vw, 4rem);
   font-weight: 700;
-  color: var(--cream);
+  color: var(--text-primary);
   line-height: 1.1;
-  
 }
 
 .section-title span {
   color: transparent;
-  -webkit-text-stroke: 1px var(--cream);
+  -webkit-text-stroke: 1px var(--text-primary);
 }
 
 .section-header {
@@ -197,7 +287,7 @@ html {
   top: 0;
   left: 0;
   height: 3px;
-  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
   width: 0%;
   z-index: 99999;
   transition: width 0.1s ease-out;
@@ -212,9 +302,9 @@ html {
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background: var(--primary);
-  color: var(--bg-dark);
-  border: none;
+  background: var(--accent-primary);
+  color: var(--bg-color);
+  border: 2px solid var(--border-color);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -231,7 +321,8 @@ html {
 .back-to-top:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-primary-btn-hover);
-  background: var(--primary-light);
+  background: var(--accent-secondary);
+  border-color: var(--text-primary);
 }
 
 .back-to-top.visible {

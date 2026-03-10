@@ -10,7 +10,8 @@
   position: sticky; /* Make the section itself sticky for stacking effect */
   top: 0;
   z-index: 10;
-  background-color: var(--bg-skills);
+  background: var(--bg-skills);
+  background-color: var(--surface-color); /* Fallback solid color */
   padding: 0;
   overflow: hidden; /* Hide the extra height content */
   box-shadow: var(--section-shadow);
@@ -88,7 +89,7 @@
 }
 
 .skill-card-number {
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-heading);
   font-size: 4rem;
   font-weight: 700;
   color: var(--glass-border);
@@ -96,7 +97,7 @@
 }
 
 .skill-card-title {
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-heading);
   font-size: 2rem;
   font-weight: 600;
   color: var(--cream);

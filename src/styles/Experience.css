@@ -4,7 +4,8 @@
   position: sticky;
   top: 0;
   z-index: 20;
-  background-color: var(--bg-experience);
+  background: var(--bg-experience);
+  background-color: var(--surface-color); /* Fallback solid color */
   box-shadow: var(--section-shadow);
 }
 
@@ -97,7 +98,7 @@
 }
 
 .timeline-role {
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-heading);
   font-size: 2.5rem;
   font-weight: 700;
   color: var(--cream);
@@ -115,7 +116,7 @@
 }
 
 .timeline-date {
-  font-family: 'Space Grotesk', monospace;
+  font-family: var(--font-heading);
   font-size: 1rem;
   color: var(--cream);
   opacity: 0.6;

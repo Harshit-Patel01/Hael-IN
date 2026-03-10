@@ -1,11 +1,4 @@
 /* ========== HERO SECTION ========== */
-@font-face {
-  font-family: 'blackbird';
-  src: url('/projekt-blackbird.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
 
 /* Grid Background */
 .grid-bg {
@@ -61,7 +54,7 @@
   pointer-events: none;
   z-index: 5;
   will-change: transform;
-  font-family: 'Space Grotesk', monospace;
+  font-family: var(--font-heading);
 }
 
 .code-1 { top: 12%; right: 8%; }
@@ -225,7 +218,8 @@
   z-index: 1; /* Lowered from 10 to allow sections to render above */
   pointer-events: none; /* Keep this, but make interactive elements clickable below */
   will-change: transform;
-  background-color: var(--bg-hero);
+  background: var(--bg-hero);
+  background-color: var(--bg-color); /* Fallback solid color */
 }
 
 /* Words container */
@@ -249,7 +243,7 @@
 }
 
 .bio-label {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.85rem;
   color: var(--primary);
   text-transform: uppercase;
@@ -258,7 +252,7 @@
 }
 
 .bio-title {
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-heading);
   font-size: 2.8rem;
   font-weight: 700;
   color: var(--cream);
@@ -288,7 +282,7 @@
 }
 
 .bio-marquee-text {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.9rem;
   color: var(--cream);
   opacity: 0.6;
@@ -337,7 +331,7 @@
 .word-block-3 { background: var(--brown-dark); }
 
 .word-text {
-  font-family: 'blackbird', 'Syne', sans-serif;
+  font-family: var(--font-heading);
   font-size: clamp(2rem, 6vw, 7rem);
   font-weight: 700;
   text-transform: uppercase;

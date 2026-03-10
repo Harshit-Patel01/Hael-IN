@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
                             <rect width="32" height="32"/>
-                            <rect x="10" y="10" width="12" height="12" fill="#3f3b39" stroke="#afc0ef" stroke-width="1.5"/>
-                            <rect x="13" y="13" width="6" height="6" fill="#afc0ef"/>
-                            <line x1="10" y1="13" x2="6" y2="13" stroke="#eaeced" stroke-width="1.5"/>
-                            <line x1="10" y1="16" x2="6" y2="16" stroke="#eaeced" stroke-width="1.5"/>
-                            <line x1="10" y1="19" x2="6" y2="19" stroke="#eaeced" stroke-width="1.5"/>
-                            <line x1="22" y1="13" x2="26" y2="13" stroke="#eaeced" stroke-width="1.5"/>
-                            <line x1="22" y1="16" x2="26" y2="16" stroke="#eaeced" stroke-width="1.5"/>
-                            <line x1="22" y1="19" x2="26" y2="19" stroke="#eaeced" stroke-width="1.5"/>
+                            <rect x="10" y="10" width="12" height="12" fill="#DCCF9E" stroke="#afc0ef" stroke-width="1.5"/>
+                            <rect x="13" y="13" width="6" height="6" fill="#D55E50"/>
+                            <line x1="10" y1="13" x2="6" y2="13" stroke="#E4DDB5" stroke-width="1.5"/>
+                            <line x1="10" y1="16" x2="6" y2="16" stroke="#E4DDB5" stroke-width="1.5"/>
+                            <line x1="10" y1="19" x2="6" y2="19" stroke="#E4DDB5" stroke-width="1.5"/>
+                            <line x1="22" y1="13" x2="26" y2="13" stroke="#E4DDB5" stroke-width="1.5"/>
+                            <line x1="22" y1="16" x2="26" y2="16" stroke="#E4DDB5" stroke-width="1.5"/>
+                            <line x1="22" y1="19" x2="26" y2="19" stroke="#E4DDB5" stroke-width="1.5"/>
                         </svg>

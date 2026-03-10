@@ -4,7 +4,8 @@
   overflow: hidden;
   /* background-color: var(--bg-work); */
   /* Using a distinct background color for the section */
-  background-color: var(--bg-dark);
+  background: var(--bg-work);
+  background-color: var(--surface-color); /* Fallback solid color */
   z-index: 30;
 }
 
@@ -97,7 +98,7 @@
 }
 
 .project-number-display {
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-heading);
   font-size: 5rem;
   font-weight: 800;
   color: var(--glass-border);
@@ -109,7 +110,7 @@
 }
 
 .project-title-display {
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-heading);
   font-size: 2.2rem;
   font-weight: 700;
   color: var(--cream);
