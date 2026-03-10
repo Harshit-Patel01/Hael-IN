@@ -50,10 +50,8 @@
   align-items: center;
   gap: 2rem;
   list-style: none;
-  background: var(--nav-bg);
   backdrop-filter: blur(10px);
   padding: 0.75rem 2rem;
-  border: 1px solid var(--glass-border);
   transition: all 0.3s ease;
 }
 

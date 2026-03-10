@@ -6,18 +6,18 @@
   --font-body: 'Inter', sans-serif;
 
   /* LIGHT THEME (Default) */
-  --bg-color: #E4DDB5;
-  --surface-color: #DCCF9E;
+  --bg-color: #F5F1E8;
+  --surface-color: #E8DFD0;
   --bg-gradient: radial-gradient(circle at center, var(--bg-color) 0%, var(--surface-color) 100%);
-  --text-primary: #141414;
-  --text-secondary: #4A4A4A;
-  --accent-primary: #D55E50;
-  --accent-secondary: #86A7A8;
-  --border-color: #141414; /* Solid black borders look great with this theme */
+  --text-primary: #3E2723;
+  --text-secondary: #6D4C41;
+  --accent-primary: #D4735E;
+  --accent-secondary: #A1887F;
+  --border-color: #3E2723; /* Solid dark brown borders */
 
   /* RGB Values for Gradients */
-  --accent-primary-rgb: 213, 94, 80;
-  --accent-secondary-rgb: 134, 167, 168;
+  --accent-primary-rgb: 212, 115, 94;
+  --accent-secondary-rgb: 161, 136, 127;
 
   /* Legacy Variable Mapping (Light) */
   --primary: var(--accent-primary);
@@ -31,28 +31,28 @@
   /* Gradients & Section Backgrounds */
   --bg-hero: radial-gradient(circle at 50% 30%, var(--bg-color) 0%, var(--surface-color) 100%);
 
-  /* Skills: Subtle Teal tint (Technical feel) */
+  /* Skills: Subtle warm brown tint */
   --bg-skills:
     radial-gradient(circle at 90% 10%, rgba(var(--accent-secondary-rgb), 0.15) 0%, transparent 40%),
-    linear-gradient(180deg, var(--bg-color) 0%, var(--surface-color) 100%);
+    linear-gradient(180deg, #F7F3EA 0%, var(--surface-color) 100%);
 
-  /* Experience: Subtle Red tint (Energetic/Active) */
+  /* Experience: Subtle terracotta tint */
   --bg-experience:
     radial-gradient(circle at 10% 50%, rgba(var(--accent-primary-rgb), 0.08) 0%, transparent 50%),
-    linear-gradient(135deg, var(--surface-color) 0%, var(--bg-color) 100%);
+    linear-gradient(135deg, #EBE3D5 0%, #F2EDE3 100%);
 
-  /* Work: Mix of Surface and subtle Teal */
+  /* Work: Warm surface blend */
   --bg-work:
     radial-gradient(ellipse at top, rgba(var(--accent-secondary-rgb), 0.1) 0%, transparent 70%),
-    var(--surface-color);
+    #EAE1D2;
 
-  /* Stats: Deep gradient */
-  --bg-stats: radial-gradient(circle at center, var(--surface-color) 0%, var(--bg-color) 100%);
+  /* Stats: Soft gradient */
+  --bg-stats: radial-gradient(circle at center, #E6DDD0 0%, #F0EBE0 100%);
 
-  /* Contact: Warm Red tint at bottom */
+  /* Contact: Warm terracotta tint at bottom */
   --bg-contact:
     radial-gradient(circle at 50% 100%, rgba(var(--accent-primary-rgb), 0.1) 0%, transparent 60%),
-    linear-gradient(0deg, var(--bg-color) 0%, var(--surface-color) 100%);
+    linear-gradient(0deg, #F1EAE0 0%, #ECE4D8 100%);
 
   --bg-footer: var(--bg-color);
 
@@ -60,23 +60,23 @@
   --section-shadow: 0 -10px 30px rgba(0, 0, 0, 0.05);
   --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
   --card-shadow-active: 0 30px 60px rgba(0, 0, 0, 0.1);
-  --shadow-primary: 0 0 10px rgba(213, 94, 80, 0.4);
-  --shadow-primary-btn: 0 4px 20px rgba(213, 94, 80, 0.25);
-  --shadow-primary-btn-hover: 0 6px 30px rgba(213, 94, 80, 0.4);
+  --shadow-primary: 0 0 10px rgba(212, 115, 94, 0.4);
+  --shadow-primary-btn: 0 4px 20px rgba(212, 115, 94, 0.25);
+  --shadow-primary-btn-hover: 0 6px 30px rgba(212, 115, 94, 0.4);
 
   /* Gradients */
   --placeholder-gradient-start: var(--glass-bg);
-  --placeholder-gradient-end: rgba(213, 94, 80, 0.05);
+  --placeholder-gradient-end: rgba(212, 115, 94, 0.05);
 
   /* UI Elements */
-  --glass-bg: rgba(213, 94, 80, 0.04);
+  --glass-bg: rgba(212, 115, 94, 0.04);
   --glass-border: var(--border-color);
-  --tag-bg: rgba(213, 94, 80, 0.08);
+  --tag-bg: rgba(212, 115, 94, 0.08);
   --tag-color: var(--accent-primary);
-  --grid-color: rgba(20, 20, 20, 0.06);
+  --grid-color: rgba(62, 39, 35, 0.06);
 
   /* Header Navigation Background */
-  --nav-bg: rgba(228, 221, 181, 0.9);
+  --nav-bg: rgba(245, 241, 232, 0.9);
   --selection-bg: var(--accent-secondary);
 }
 

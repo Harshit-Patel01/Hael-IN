@@ -98,9 +98,14 @@
 }
 
 .contact-card:hover {
-  background: var(--glass-border);
+  background: var(--tag-bg);
   border-color: var(--primary);
   transform: translateX(10px);
+}
+
+.contact-card:hover .contact-card-value {
+  color: var(--cream);
+  opacity: 1;
 }
 
 .contact-card-primary {
@@ -177,7 +182,7 @@
 }
 
 .contact-social:hover {
-  background: var(--glass-border);
+  background: var(--tag-bg);
   border-color: var(--primary);
   transform: translateY(-3px);
 }

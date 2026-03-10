@@ -76,7 +76,19 @@
 .skill-card-inner:hover {
   border-color: var(--primary);
   box-shadow: var(--card-shadow);
-  background: var(--glass-border);
+  background: var(--tag-bg);
+  transform: translateY(-5px);
+}
+
+.skill-card-inner:hover .skill-card-title,
+.skill-card-inner:hover .skill-card-desc {
+  color: var(--cream);
+  opacity: 1;
+}
+
+.skill-card-inner:hover .skill-pill {
+  background: var(--glass-bg);
+  border-color: var(--primary);
 }
 
 .skill-card-header {
