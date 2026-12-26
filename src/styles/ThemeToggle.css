@@ -1,48 +1,33 @@
-/* Theme Toggle Button */
+/* Theme toggle — an ink/paper swatch, not a moon-and-sun pair.
+   The switch IS the swatch; the label says what pressing it does. */
 .theme-toggle {
-  /* Removed fixed positioning to allow flow in Header */
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
-  background: var(--tag-bg);
-  border: 1px solid var(--glass-border);
-  color: var(--primary);
-  cursor: pointer;
   display: flex;
   align-items: center;
-  justify-content: center;
-  z-index: 1001;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  backdrop-filter: blur(10px);
-  pointer-events: auto; /* Ensure button is clickable */
+  gap: 7px;
+  padding: 6px 8px;
+  border: 1px solid var(--rule);
+  font-family: var(--f-data);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  transition: color 0.2s var(--ease-std), border-color 0.2s var(--ease-std);
+}
+.theme-toggle:hover { color: var(--ink); border-color: var(--red); }
+
+.theme-toggle__swatch {
+  inline-size: 11px;
+  block-size: 11px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  flex: none;
+  transition: background-color 0.3s var(--ease-std);
+}
+.theme-toggle[data-next='dark'] .theme-toggle__swatch {
+  background: var(--ink);
 }
 
-.theme-toggle:hover {
-  background: var(--glass-border);
-  border-color: var(--primary);
-  transform: scale(1.1) rotate(20deg);
+@media (max-width: 900px) {
+  .theme-toggle__text { display: none; }
+  .theme-toggle { padding: 6px; }
 }
-
-.theme-toggle svg {
-  width: 22px;
-  height: 22px;
-  transition: transform 0.3s ease;
-}
-
-.theme-toggle:hover svg {
-  transform: rotate(20deg);
-}
-
-/* Mobile responsive */
-@media (max-width: 768px) {
-  .theme-toggle {
-    width: 40px;
-    height: 40px;
-  }
-
-  .theme-toggle svg {
-    width: 20px;
-    height: 20px;
-  }
-}
-

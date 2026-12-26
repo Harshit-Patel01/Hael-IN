@@ -1,0 +1,122 @@
+/* ============================================================
+   TOKENS — Swiss / International Typographic Style
+   Material, ink, one signal red. Hierarchy from scale alone.
+
+   Every text colour below is gated against the surface it sits on:
+     ink      16.90:1 (light) / 15.03:1 (dark)
+     ink-soft  6.97:1 (light) /  7.29:1 (dark)
+     ink-mute  5.11:1 (light) /  5.54:1 (dark)  ← was 3.28 / 4.03
+     red       4.85:1 (light) /  4.90:1 (dark)
+   rule-strong is the only hairline allowed to carry meaning (tag and
+   control boundaries) at 3.21:1 / 2.97:1. rule-soft stays decorative.
+   ============================================================ */
+
+:root {
+  /* ---- TYPEFACES ----------------------------------------
+     Three families, not four. Space Mono was a second monospace
+     competing with IBM Plex Mono for the same job; it lost. */
+  --f-masthead: 'Archivo', system-ui, sans-serif;
+  --f-display:  'Big Shoulders Display', 'Archivo', system-ui, sans-serif;
+  --f-mono:     'IBM Plex Mono', ui-monospace, monospace;
+  --f-data:     'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Masthead variation axes — frozen before any split */
+  --wdth: 62;
+  --wght: 700;
+
+  /* ---- TRACKING (em) ------------------------------------ */
+  --track-masthead: -0.02em;
+  --track-display:  -0.015em;
+  --track-label:    0.16em;
+  --track-index:    0.08em;
+  --track-vertical: 0.24em;
+
+  /* ---- MATERIAL / INK / SIGNAL --------------------------
+     oklch(0.956 0.011 85) etc. — hex kept for universal support. */
+  --paper:      #F5F2EC;
+  --paper-sunk: #EAE5D9;
+  --paper-pure: #FFFFFF;
+  --ink:        #111111;
+  --ink-soft:   #55524C;
+  --ink-mute:   #6B665C;
+  --red:        #D6001C;
+  --red-deep:   #A80016;
+  --red-on:     #FFFFFF;
+
+  /* ---- HAIRLINES ---------------------------------------- */
+  --rule:        #111111;
+  --rule-strong: #8C8778;
+  --rule-soft:   #C9C4B8;
+  --hairline:    1px;
+  --signal:      6px;
+
+  /* ---- GRID ---------------------------------------------- */
+  --baseline: 8px;
+  --cols: 12;
+  --gutter: 24px;
+  /* Expansive editorial grid: generous width, crisp margins calibrated
+     to house the vertical rails with ~30px breathing space. */
+  --margin: clamp(24px, 3vw, 52px);
+  --measure: 1720px;
+
+  /* ---- TYPE SCALE (8pt baseline, 1.333 modular) --------- */
+  --step--3: 10px;
+  --step--2: 11px;
+  --step--1: 13px;
+  --step-0:  16px;
+  --step-1:  21px;
+  --step-2:  28px;
+  --step-3:  37px;
+  --step-4:  49px;
+  --step-5:  65px;
+  --step-6:  86px;
+
+  /* ---- MOTION EASING (CustomEase, mirrored in CSS) ------- */
+  --ease-poster:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-settle:  cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-std:     cubic-bezier(0.2, 0, 0.38, 0.9);
+  --ease-exit:    cubic-bezier(0.2, 0, 1, 0.9);
+
+  /* ---- PAPER GRAIN -------------------------------------- */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   DARK — a second edition, not an inversion.
+   Warm charcoal paper, cream ink, and a DIFFERENT red primitive:
+   #D6001C scores 3.35:1 on charcoal and fails, so the signal is
+   lifted to #F04148 (4.90:1).
+   ============================================================ */
+[data-theme='dark'] {
+  --paper:      #16130F;
+  --paper-sunk: #0F0D0A;
+  --paper-pure: #000000;
+  --ink:        #EDE7DA;
+  --ink-soft:   #A8A296;
+  --ink-mute:   #928C7F;
+  --red:        #F04148;
+  --red-deep:   #FF6B70;
+  --red-on:     #16130F;
+
+  --rule:        #5A544A;
+  --rule-strong: #666056;
+  --rule-soft:   #2C2822;
+}
+
+/* Honour the OS on first load, before any explicit toggle */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not([data-theme='dark']) {
+    --paper:      #16130F;
+    --paper-sunk: #0F0D0A;
+    --paper-pure: #000000;
+    --ink:        #EDE7DA;
+    --ink-soft:   #A8A296;
+    --ink-mute:   #928C7F;
+    --red:        #F04148;
+    --red-deep:   #FF6B70;
+    --red-on:     #16130F;
+    --rule:        #5A544A;
+    --rule-strong: #666056;
+    --rule-soft:   #2C2822;
+  }
+}

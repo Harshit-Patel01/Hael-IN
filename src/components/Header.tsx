@@ -1,212 +1,237 @@
-import { useEffect, useRef, useState, useLayoutEffect } from 'react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useEffect, useRef, useState } from 'react'
+import { gsap, useGSAP, D } from '../gsap/motion'
 import ThemeToggle from './ThemeToggle'
 import '../styles/Header.css'
-import SVG from '../../public/favicon.svg'
 
-gsap.registerPlugin(ScrollTrigger)
+const SECTIONS = [
+  { id: 'home', label: 'Index', n: '01' },
+  { id: 'skills', label: 'Capabilities', n: '02' },
+  { id: 'experience', label: 'Timeline', n: '03' },
+  { id: 'work', label: 'Work', n: '04' },
+  { id: 'contact', label: 'Contact', n: '05' },
+]
 
 const Header = () => {
-  const headerRef = useRef<HTMLElement>(null)
-  const logoRef = useRef<HTMLDivElement>(null)
-  const navRef = useRef<HTMLElement>(null)
-  const themeToggleRef = useRef<HTMLDivElement>(null)
-  const [activeSection, setActiveSection] = useState(0)
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const root = useRef<HTMLElement>(null)
+  const overlay = useRef<HTMLDivElement>(null)
+  const burgerRef = useRef<HTMLButtonElement>(null)
+  const [open, setOpen] = useState(false)
+  const [isClosing, setIsClosing] = useState(false)
+  const [current, setCurrent] = useState('home')
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen)
-    document.body.style.overflow = !isMenuOpen ? 'hidden' : 'auto'
-  }
-
-  // Header Animation: Starts clustered, spreads on scroll
-  useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
-      // Dynamic centering calculation
-      const logo = logoRef.current
-      const nav = navRef.current
-
-      if (logo && nav) {
-        // Get dimensions
-        const logoRect = logo.getBoundingClientRect()
-        const navRect = nav.getBoundingClientRect()
-        const windowWidth = window.innerWidth
-
-        // Calculate the total width of the content group (Logo + Gap + Nav)
-        const gap = 90
-        const totalContentWidth = logoRect.width + gap + navRect.width
-
-        // Calculate the starting X position to center the entire group
-        const startX = (windowWidth - totalContentWidth) / 2
-
-        // Target positions (relative to viewport)
-        const logoTargetX = startX
-        const navTargetX = startX + logoRect.width + gap
-
-        // Calculate the translation distance needed from their CSS-defined positions
-        const logoTranslation = logoTargetX - logoRect.left
-        const navTranslation = navTargetX - navRect.left
-
-        // Set initial positions (clustered in center)
-        gsap.set(logo, { x: logoTranslation })
-        gsap.set(nav, { x: navTranslation })
-
-        // Initial Fade In
-        gsap.fromTo(headerRef.current,
-          { opacity: 0, y: -20 },
-          { opacity: 1, y: 0, duration: 1, ease: 'power2.out' }
-        )
-
-        // Scroll Animation: Spread back to natural positions (x: 0)
-        gsap.to([logo, nav], {
-          x: 0,
-          ease: 'power1.inOut',
-          scrollTrigger: {
-            trigger: document.body,
-            start: 'top top',
-            end: '500px top',
-            scrub: 1,
-          }
-        })
-      }
-    }, headerRef)
-
-    return () => ctx.revert()
-  }, [])
-
-  // Track active section based on scroll position
+  // Active section.
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Home section (First 30% of Hero)
-      ScrollTrigger.create({
-        trigger: '#home',
-        start: 'top 10px', // Adjusted to catch "top" better
-        end: '30% top',
-        onEnter: () => setActiveSection(0),
-        onEnterBack: () => setActiveSection(0),
-        onLeave: () => setActiveSection(1) // Ensure we switch when leaving
-      })
+    const visible = new Set<string>()
 
-      // About section (Remaining 70% of Hero)
-      ScrollTrigger.create({
-        trigger: '#home',
-        start: '30% top',
-        end: 'bottom top',
-        onEnter: () => setActiveSection(1),
-        onEnterBack: () => setActiveSection(1),
-      })
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) visible.add(e.target.id)
+          else visible.delete(e.target.id)
+        })
 
-      // Skills section
-      ScrollTrigger.create({
-        trigger: '#skills',
-        start: 'top center',
-        end: 'bottom center',
-        onEnter: () => setActiveSection(2),
-        onEnterBack: () => setActiveSection(2),
-      })
+        const order = SECTIONS.map((s) => s.id)
+        const hit = order.find((id) => visible.has(id))
+        if (hit) setCurrent((prev) => (prev === hit ? prev : hit))
+      },
+      {
+        rootMargin: '-40% 0px -59% 0px',
+        threshold: 0,
+      },
+    )
 
-      // Experience section
-      ScrollTrigger.create({
-        trigger: '#experience',
-        start: 'top center',
-        end: 'bottom center',
-        onEnter: () => setActiveSection(3),
-        onEnterBack: () => setActiveSection(3),
-      })
-
-      // Work section
-      ScrollTrigger.create({
-        trigger: '#work',
-        start: 'top center',
-        end: 'bottom center',
-        onEnter: () => setActiveSection(4),
-        onEnterBack: () => setActiveSection(4),
-      })
-
-      // Contact section
-      ScrollTrigger.create({
-        trigger: '#contact',
-        start: 'top center',
-        end: 'bottom bottom',
-        onEnter: () => setActiveSection(5),
-        onEnterBack: () => setActiveSection(5),
-      })
+    SECTIONS.forEach(({ id }) => {
+      const el = document.getElementById(id)
+      if (el) io.observe(el)
     })
 
-    return () => ctx.revert()
+    return () => io.disconnect()
   }, [])
+
+  // Lock scroll while the overlay is up
+  useEffect(() => {
+    document.documentElement.style.overflow = (open || isClosing) ? 'hidden' : ''
+    return () => {
+      document.documentElement.style.overflow = ''
+    }
+  }, [open, isClosing])
+
+  const closeMenu = (cb?: () => void) => {
+    if (!open || isClosing || !overlay.current) {
+      cb?.()
+      return
+    }
+    setIsClosing(true)
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        setOpen(false)
+        setIsClosing(false)
+        cb?.()
+      },
+    })
+
+    // Items slide up and fade
+    tl.to('.overlay__item', {
+      yPercent: -35,
+      opacity: 0,
+      duration: 0.25,
+      ease: 'power2.in',
+      stagger: 0.02,
+    })
+      .to('.overlay__foot', { opacity: 0, duration: 0.2 }, 0)
+      // Overlay wipes away in the opposite direction (upward exit)
+      .to(
+        overlay.current,
+        { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.45, ease: 'poster' },
+        0.1,
+      )
+  }
+
+  const toggleMenu = () => {
+    if (isClosing) return
+    if (open) {
+      closeMenu()
+    } else {
+      setOpen(true)
+    }
+  }
+
+  // Escape closes; focus returns to the burger
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeMenu()
+    }
+    window.addEventListener('keydown', onKey)
+    burgerRef.current?.focus()
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open, isClosing])
+
+  useGSAP(
+    () => {
+      if (!open || isClosing || !overlay.current) return
+
+      const tl = gsap.timeline()
+      tl.fromTo(
+        overlay.current,
+        { clipPath: 'inset(100% 0% 0% 0%)' },
+        { clipPath: 'inset(0% 0% 0% 0%)', duration: D.turn, ease: 'poster' },
+      )
+        .fromTo('.overlay__red', { scaleX: 0 }, { scaleX: 1, duration: D.turn, ease: 'settle' }, 0.12)
+        .fromTo(
+          '.overlay__item',
+          { yPercent: 105, opacity: 0 },
+          { yPercent: 0, opacity: 1, duration: D.reveal * 3, ease: 'poster', stagger: 0.055 },
+          0.2,
+        )
+        .fromTo(
+          '.overlay__idx',
+          { xPercent: -110, opacity: 0 },
+          { xPercent: 0, opacity: 1, duration: D.block, ease: 'prod-std', stagger: 0.055 },
+          0.34,
+        )
+        .fromTo('.overlay__foot', { opacity: 0 }, { opacity: 1, duration: D.reveal, ease: 'prod-std' }, 0.5)
+
+      return () => tl.kill()
+    },
+    { dependencies: [open], scope: overlay },
+  )
+
+  const go = (id: string) => {
+    closeMenu(() => {
+      const el = document.getElementById(id)
+      if (el) {
+        window.scrollTo({ top: el.offsetTop, behavior: 'smooth' })
+      }
+    })
+  }
 
   return (
     <>
-      <header ref={headerRef} className={`header ${isMenuOpen ? 'menu-open' : ''}`}>
-        <div className="header-inner">
-          {/* Logo */}
-          <div ref={logoRef} className="logo" style={{display: 'flex', alignItems: 'center', gap: '10px'}}>
-            <img src={SVG} alt="HAEL Logo" className="header-logo" />
-            <p className="header-logo-text">HAEL</p>
-          </div>
+      <header ref={root} className="header">
+        <div className="header__inner">
+          <a className="header__brand" href="#home" onClick={(e) => { e.preventDefault(); go('home') }}>
+            <span className="header__mark">
+              Harshit<span className="header__dot">.</span>
+            </span>
+            <span className="header__role">Aspiring Cloud Platform Engineer</span>
+          </a>
 
-          {/* Navigation */}
-          <nav ref={navRef} className="nav">
-            <ul className="nav-links">
-              <li><a href="#home" className={`nav-link ${activeSection === 0 ? 'active' : ''}`}>Home</a></li>
-              <li><a href="#about" className={`nav-link ${activeSection === 1 ? 'active' : ''}`}>About</a></li>
-              <li><a href="#skills" className={`nav-link ${activeSection === 2 ? 'active' : ''}`}>Skills</a></li>
-              <li><a href="#experience" className={`nav-link ${activeSection === 3 ? 'active' : ''}`}>Experience</a></li>
-              <li><a href="#work" className={`nav-link ${activeSection === 4 ? 'active' : ''}`}>Work</a></li>
-              <li><a href="#contact" className={`nav-link ${activeSection === 5 ? 'active' : ''}`}>Contact</a></li>
+          <nav className="header__nav" aria-label="Sections">
+            <ul className="header__links">
+              {SECTIONS.map((s) => (
+                <li key={s.id}>
+                  <a
+                    href={`#${s.id}`}
+                    className="header__link"
+                    data-current={current === s.id}
+                    onClick={(e) => { e.preventDefault(); go(s.id) }}
+                  >
+                    <span className="header__link-num" aria-hidden="true">{s.n}</span>
+                    {s.label}
+                  </a>
+                </li>
+              ))}
             </ul>
-
-            {/* Theme Toggle in Header */}
-            <div ref={themeToggleRef} className="header-theme-toggle">
-                <ThemeToggle />
-            </div>
-
-            {/* Mobile Menu Button */}
-            <button
-              className={`mobile-menu-btn ${isMenuOpen ? 'open' : ''}`}
-              onClick={toggleMenu}
-              aria-label="Toggle menu"
-            >
-              <span className="hamburger-line"></span>
-              <span className="hamburger-line"></span>
-              <span className="hamburger-line"></span>
-            </button>
           </nav>
+
+          <div className="header__actions">
+            <ThemeToggle />
+            <button
+              ref={burgerRef}
+              className="burger"
+              onClick={toggleMenu}
+              aria-expanded={open}
+              aria-controls="site-menu"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+            >
+              <span className="burger__bar" />
+              <span className="burger__bar" />
+              <span className="burger__bar" />
+            </button>
+          </div>
         </div>
       </header>
 
-      {/* Mobile Menu Overlay */}
-      <div className={`mobile-menu-overlay ${isMenuOpen ? 'open' : ''}`}>
-        <ul className="mobile-nav-links">
-          <li>
-            <a href="#home" className={`mobile-nav-link ${activeSection === 0 ? 'active' : ''}`} onClick={toggleMenu}>Home</a>
-          </li>
-          <li>
-            <a href="#about" className={`mobile-nav-link ${activeSection === 1 ? 'active' : ''}`} onClick={toggleMenu}>About</a>
-          </li>
-          <li>
-            <a href="#skills" className={`mobile-nav-link ${activeSection === 2 ? 'active' : ''}`} onClick={toggleMenu}>Skills</a>
-          </li>
-          <li>
-            <a href="#experience" className={`mobile-nav-link ${activeSection === 3 ? 'active' : ''}`} onClick={toggleMenu}>Experience</a>
-          </li>
-          <li>
-            <a href="#work" className={`mobile-nav-link ${activeSection === 4 ? 'active' : ''}`} onClick={toggleMenu}>Work</a>
-          </li>
-          <li>
-            <a href="#contact" className={`mobile-nav-link ${activeSection === 5 ? 'active' : ''}`} onClick={toggleMenu}>Contact</a>
-          </li>
+      <div
+        ref={overlay}
+        id="site-menu"
+        className="overlay"
+        data-open={open || isClosing}
+        aria-hidden={!open && !isClosing}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Navigation menu"
+      >
+        <div className="overlay__red" aria-hidden="true" />
+        <ul className="overlay__list">
+          {SECTIONS.map((s) => (
+            <li key={s.id} className="overlay__item">
+              <a
+                href={`#${s.id}`}
+                className="overlay__link"
+                onClick={(e) => { e.preventDefault(); go(s.id) }}
+                tabIndex={open ? 0 : -1}
+              >
+                <span className="overlay__idx">{s.n}</span>
+                <span className="overlay__word">{s.label}</span>
+              </a>
+            </li>
+          ))}
         </ul>
-        {/* Theme Toggle inside mobile menu */}
-        <div className="mobile-theme-toggle">
-          <ThemeToggle />
+
+        <div className="overlay__foot">
+          <a
+            className="overlay__email u-ltr"
+            href="mailto:Harshit.Patel01@outlook.com"
+            data-cursor="Write"
+            tabIndex={open ? 0 : -1}
+          >
+            HARSHIT.PATEL01@OUTLOOK.COM
+          </a>
         </div>
       </div>
-
-      {/* Header Blur Gradient */}
-      <div className="header-blur" />
     </>
   )
 }

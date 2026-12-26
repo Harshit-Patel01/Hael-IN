@@ -1,124 +1,77 @@
-import { useEffect, useState, useCallback } from 'react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-// Components
-import Loader from './components/Loader'
+import { useEffect, useState } from 'react'
+import { ScrollTrigger } from './gsap/motion'
+import { useSectionSnap } from './hooks/useSectionSnap'
+import Preloader from './components/Preloader'
 import Cursor from './components/Cursor'
+import Artifacts from './components/Artifacts'
 import Header from './components/Header'
-import Hero from './components/Hero'
+import Masthead from './components/Masthead'
 import Skills from './components/Skills'
 import Experience from './components/Experience'
 import Work from './components/Work'
-import Stats from './components/Stats'
 import Contact from './components/Contact'
-
-// Styles
 import './styles/global.css'
 
-gsap.registerPlugin(ScrollTrigger)
+const SECTIONS = ['home', 'skills', 'experience', 'work', 'contact']
+
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function App() {
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(() => !prefersReducedMotion())
 
-  const handleLoaderComplete = useCallback(() => {
-    setIsLoading(false)
+  // Sections settle onto their boundaries with an eased scroll, rather
+  // than the instant teleport CSS scroll-snap performs.
+  useSectionSnap(SECTIONS, !isLoading)
+
+  // Failsafe. The intro is a performance flourish and must never be able to
+  // hold the page hostage — if the preloader's timeline fails to build for
+  // any reason, scroll lock has to be released anyway. This is the single
+  // guard against a permanently unscrollable, empty page.
+  useEffect(() => {
+    if (!isLoading) return
+    const failsafe = window.setTimeout(() => setIsLoading(false), 4000)
+    return () => window.clearTimeout(failsafe)
+  }, [isLoading])
+
+  // Lock scroll during the intro only
+  useEffect(() => {
+    document.documentElement.style.overflow = isLoading ? 'hidden' : ''
+    return () => {
+      document.documentElement.style.overflow = ''
+    }
+  }, [isLoading])
+
+  // Reduced motion: skip the intro entirely, kill every ScrollTrigger,
+  // and clear any inline transform a cancelled animation left behind.
+  useEffect(() => {
+    if (!prefersReducedMotion()) return
+    ScrollTrigger.getAll().forEach((st) => st.kill())
+    document.documentElement.classList.add('fonts-ready', 'reduced-motion')
   }, [])
-
-  // Lock scroll during loading
-  useEffect(() => {
-    if (isLoading) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = ''
-    }
-  }, [isLoading])
-
-  // Scroll progress bar and back to top button
-  useEffect(() => {
-    if (isLoading) return
-
-    const updateScrollProgress = () => {
-      const scrollTop = window.scrollY
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight
-      const scrollPercent = (scrollTop / docHeight) * 100
-      const progressBar = document.getElementById('scroll-progress')
-      if (progressBar) {
-        progressBar.style.width = `${scrollPercent}%`
-      }
-
-      const backToTop = document.getElementById('back-to-top')
-      if (backToTop) {
-        if (scrollTop > 500) {
-          backToTop.classList.add('visible')
-        } else {
-          backToTop.classList.remove('visible')
-        }
-      }
-    }
-
-    window.addEventListener('scroll', updateScrollProgress)
-    return () => window.removeEventListener('scroll', updateScrollProgress)
-  }, [isLoading])
-
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    })
-  }
 
   return (
     <>
-      {/* Scroll Progress Indicator */}
-      <div className="scroll-progress-bar" id="scroll-progress" />
-
-      {/* Custom Cursor - Always rendered to ensure visibility */}
       <Cursor />
+      <Artifacts />
 
-      {/* Loader - dark background overlay that fades out */}
-      {isLoading && <Loader onComplete={handleLoaderComplete} />}
-
-      {/* Header */}
-      {!isLoading && <Header />}
-
-      {/* Grid Background */}
-      <div className="grid-bg" />
-
-      {/* Hero - ALWAYS rendered, block reveals controlled by loader event */}
-      <Hero />
-
-      {/* Content that mounts after loading */}
-      {!isLoading && (
-        <>
-          {/* Scroll Hint */}
-          <div className="scroll-hint" id="scroll-hint">
-            scroll
-          </div>
-
-          {/* Skills Section */}
-          <Skills />
-
-          {/* Experience Section */}
-          <Experience />
-
-          {/* Work Section */}
-          <Work />
-
-          {/* Stats Section */}
-          <Stats />
-
-          {/* Contact Section */}
-          <Contact />
-
-          {/* Back to Top Button */}
-          <button className="back-to-top" id="back-to-top" aria-label="Back to top" onClick={scrollToTop}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M12 19V5M5 12L12 5L19 12" />
-            </svg>
-          </button>
-        </>
+      {isLoading && (
+        <Preloader
+          onComplete={() => setIsLoading(false)}
+          onFail={() => setIsLoading(false)}
+        />
       )}
+
+      <Header />
+
+      <main>
+        <Masthead />
+        <Skills />
+        <Experience />
+        <Work />
+        <Contact />
+      </main>
     </>
   )
 }

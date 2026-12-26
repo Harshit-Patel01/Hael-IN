@@ -1,351 +1,590 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+@import './tokens.css';
 
-:root {
-  /* Font Family Variables */
-  --font-heading: 'Space Mono', monospace;
-  --font-body: 'Inter', sans-serif;
+/* ============================================================
+   RESET
+   ============================================================ */
 
-  /* LIGHT THEME (Default) */
-  --bg-color: #F5F1E8;
-  --surface-color: #E8DFD0;
-  --bg-gradient: radial-gradient(circle at center, var(--bg-color) 0%, var(--surface-color) 100%);
-  --text-primary: #3E2723;
-  --text-secondary: #6D4C41;
-  --accent-primary: #D4735E;
-  --accent-secondary: #A1887F;
-  --border-color: #3E2723; /* Solid dark brown borders */
-
-  /* RGB Values for Gradients */
-  --accent-primary-rgb: 212, 115, 94;
-  --accent-secondary-rgb: 161, 136, 127;
-
-  /* Legacy Variable Mapping (Light) */
-  --primary: var(--accent-primary);
-  --primary-light: var(--accent-secondary);
-  --white: #ffffff;
-  --cream: var(--text-primary);
-  --brown-dark: var(--text-secondary);
-  --brown-deeper: var(--surface-color);
-  --bg-dark: var(--bg-color);
-
-  /* Gradients & Section Backgrounds */
-  --bg-hero: radial-gradient(circle at 50% 30%, var(--bg-color) 0%, var(--surface-color) 100%);
-
-  /* Skills: Subtle warm brown tint */
-  --bg-skills:
-    radial-gradient(circle at 90% 10%, rgba(var(--accent-secondary-rgb), 0.15) 0%, transparent 40%),
-    linear-gradient(180deg, #F7F3EA 0%, var(--surface-color) 100%);
-
-  /* Experience: Subtle terracotta tint */
-  --bg-experience:
-    radial-gradient(circle at 10% 50%, rgba(var(--accent-primary-rgb), 0.08) 0%, transparent 50%),
-    linear-gradient(135deg, #EBE3D5 0%, #F2EDE3 100%);
-
-  /* Work: Warm surface blend */
-  --bg-work:
-    radial-gradient(ellipse at top, rgba(var(--accent-secondary-rgb), 0.1) 0%, transparent 70%),
-    #EAE1D2;
-
-  /* Stats: Soft gradient */
-  --bg-stats: radial-gradient(circle at center, #E6DDD0 0%, #F0EBE0 100%);
-
-  /* Contact: Warm terracotta tint at bottom */
-  --bg-contact:
-    radial-gradient(circle at 50% 100%, rgba(var(--accent-primary-rgb), 0.1) 0%, transparent 60%),
-    linear-gradient(0deg, #F1EAE0 0%, #ECE4D8 100%);
-
-  --bg-footer: var(--bg-color);
-
-  /* Shadows */
-  --section-shadow: 0 -10px 30px rgba(0, 0, 0, 0.05);
-  --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
-  --card-shadow-active: 0 30px 60px rgba(0, 0, 0, 0.1);
-  --shadow-primary: 0 0 10px rgba(212, 115, 94, 0.4);
-  --shadow-primary-btn: 0 4px 20px rgba(212, 115, 94, 0.25);
-  --shadow-primary-btn-hover: 0 6px 30px rgba(212, 115, 94, 0.4);
-
-  /* Gradients */
-  --placeholder-gradient-start: var(--glass-bg);
-  --placeholder-gradient-end: rgba(212, 115, 94, 0.05);
-
-  /* UI Elements */
-  --glass-bg: rgba(212, 115, 94, 0.04);
-  --glass-border: var(--border-color);
-  --tag-bg: rgba(212, 115, 94, 0.08);
-  --tag-color: var(--accent-primary);
-  --grid-color: rgba(62, 39, 35, 0.06);
-
-  /* Header Navigation Background */
-  --nav-bg: rgba(245, 241, 232, 0.9);
-  --selection-bg: var(--accent-secondary);
-}
-
-/* DARK THEME OVERRIDES */
-[data-theme='dark'] {
-  --bg-color: #141414;
-  --surface-color: #1F1F1F;
-  --bg-gradient: radial-gradient(circle at center, var(--surface-color) 0%, var(--bg-color) 100%);
-  --text-primary: #E4DDB5;
-  --text-secondary: #86A7A8;
-  --accent-primary: #E06C5E;
-  --accent-secondary: #A1C1C2;
-  --border-color: #E4DDB5;
-
-  /* RGB Values for Gradients (Dark Mode) */
-  --accent-primary-rgb: 224, 108, 94;
-  --accent-secondary-rgb: 161, 193, 194;
-
-  /* Legacy Variable Mapping (Dark) */
-  --primary: var(--accent-primary);
-  --primary-light: var(--accent-secondary);
-  --cream: var(--text-primary);
-  --brown-dark: var(--text-secondary);
-  --brown-deeper: var(--surface-color);
-  --bg-dark: var(--bg-color);
-
-  /* Gradients & Section Backgrounds (Dark) */
-  --bg-hero: radial-gradient(circle at 50% 30%, var(--surface-color) 0%, var(--bg-color) 100%);
-
-  /* Skills: Deep Dark with Cyan/Teal Glow */
-  --bg-skills:
-    radial-gradient(circle at 90% 10%, rgba(var(--accent-secondary-rgb), 0.1) 0%, transparent 40%),
-    linear-gradient(180deg, #1A1A1A 0%, var(--surface-color) 100%);
-
-  /* Experience: Dark with subtle Red/Orange Glow */
-  --bg-experience:
-    radial-gradient(circle at 10% 50%, rgba(var(--accent-primary-rgb), 0.06) 0%, transparent 50%),
-    linear-gradient(135deg, #1C1C1C 0%, #181818 100%);
-
-  /* Work: Deep surface blend */
-  --bg-work:
-    radial-gradient(ellipse at top, rgba(var(--accent-secondary-rgb), 0.08) 0%, transparent 70%),
-    #1E1E1E;
-
-  /* Stats: Standard Dark Gradient */
-  --bg-stats: radial-gradient(circle at center, #1D1D1D 0%, #161616 100%);
-
-  /* Contact: Dark with bottom Red Glow */
-  --bg-contact:
-    radial-gradient(circle at 50% 100%, rgba(var(--accent-primary-rgb), 0.08) 0%, transparent 60%),
-    linear-gradient(0deg, #171717 0%, #1B1B1B 100%);
-
-  --bg-footer: var(--bg-color);
-
-  --shadow-primary: 0 0 10px rgba(224, 108, 94, 0.5);
-  --shadow-primary-btn: 0 4px 20px rgba(224, 108, 94, 0.3);
-  --shadow-primary-btn-hover: 0 6px 30px rgba(224, 108, 94, 0.5);
-
-  --glass-bg: rgba(224, 108, 94, 0.05);
-  --glass-border: rgba(228, 221, 181, 0.2);
-  --tag-bg: rgba(224, 108, 94, 0.1);
-  --nav-bg: rgba(20, 20, 20, 0.9);
-  --grid-color: rgba(228, 221, 181, 0.04);
-}
-
-/* Also support system preference if no data-theme is set */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --bg-color: #141414;
-    --surface-color: #1F1F1F;
-    --bg-gradient: radial-gradient(circle at center, var(--surface-color) 0%, var(--bg-color) 100%);
-    --text-primary: #E4DDB5;
-    --text-secondary: #86A7A8;
-    --accent-primary: #E06C5E;
-    --accent-secondary: #A1C1C2;
-    --border-color: #E4DDB5;
-
-    /* Legacy Map */
-    --primary: var(--accent-primary);
-    --primary-light: var(--accent-secondary);
-    --cream: var(--text-primary);
-    --brown-dark: var(--text-secondary);
-    --brown-deeper: var(--surface-color);
-    --bg-dark: var(--bg-color);
-    --bg-hero: var(--bg-gradient);
-    --bg-skills: var(--bg-gradient-linear);
-    --bg-experience: var(--bg-gradient-diagonal);
-    --bg-work: var(--bg-gradient-inverse);
-    --bg-stats: var(--bg-gradient);
-    --bg-contact: var(--bg-gradient-linear);
-    --bg-footer: var(--bg-color);
-
-    --nav-bg: rgba(20, 20, 20, 0.9);
-    --grid-color: rgba(228, 221, 181, 0.04);
-  }
-}
-
-* {
+*, *::before, *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  cursor: none;
+}
+
+html {
+  /* Chrome 145+ makes 100vw scrollbar-aware; cqi is correct everywhere */
+  scrollbar-gutter: stable;
+  /* NOTE: no scroll-behavior:smooth — it breaks ScrollTrigger.refresh() */
+  /* No native scroll-snap here on purpose. CSS snapping has no duration
+     and no easing: it teleports. Snapping is animated in JS instead
+     (see useSectionSnap) so the move reads as a deliberate transition. */
 }
 
 html, body {
   width: 100%;
   max-width: 100vw;
-  margin: 0;
-  padding: 0;
   overflow-x: clip;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
-  font-family: var(--font-body);
-  background-color: var(--bg-color);
-  background-image: var(--bg-gradient);
-  background-attachment: fixed;
-  color: var(--text-primary);
+  font-family: var(--f-mono);
+  background: var(--paper);
+  color: var(--ink);
   position: relative;
   min-height: 100vh;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.35s var(--ease-std), color 0.35s var(--ease-std);
+  isolation: isolate;
 }
 
-h1, h2, h3, .section-title {
-  font-family: var(--font-heading);
-  color: var(--text-primary);
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { list-style: none; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; }
+
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
 }
 
-#root {
-  max-width: 100%;
-  margin: 0;
+/* Visually hidden, still read by assistive tech */
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
   padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
-/* Hide scrollbar but allow scroll */
-html {
-  scrollbar-width: thin;
-  scrollbar-color: var(--accent-primary) var(--bg-color);
-}
+::selection { background: var(--red); color: var(--red-on); }
 
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg-color);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--accent-primary);
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-secondary);
-}
-
-/* Selection */
-::selection {
-  background: var(--selection-bg);
-  color: var(--text-primary);
-}
-
-/* Mobile cursor fix */
-@media (max-width: 768px) {
-  * {
-    cursor: auto;
+/* The native cursor is only removed once the custom one has proved it can
+   replace it. Gating on `has-cursor` (set by Cursor.tsx after its pointer
+   listeners attach) means a failure in that component degrades to a working
+   system cursor instead of an invisible one over the whole document. */
+@media (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none;
   }
 }
 
-/* Section labels (shared) */
-.section-label {
-  font-size: 0.7rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--accent-primary);
-  opacity: 0.8;
-  margin-bottom: 1rem;
-  font-family: var(--font-heading);
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--paper-sunk); }
+::-webkit-scrollbar-thumb { background: var(--ink); }
+::-webkit-scrollbar-thumb:hover { background: var(--red); }
+
+/* ============================================================
+   PAPER GRAIN — tiled, blended, never over text
+   ============================================================ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  background-image: var(--grain);
+  background-size: 200px 200px;
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+  pointer-events: none;
 }
+[data-theme='dark'] body::before { opacity: 0.06; mix-blend-mode: screen; }
+
+/* ============================================================
+   GRID SYSTEM
+   ============================================================ */
+.container {
+  width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+/* Two-layer: hero bleeds, its inner content re-enters the grid */
+.bleed {
+  margin-inline: min(calc(var(--margin) * -1), calc(var(--measure) / 2 - 50cqw));
+}
+html { container-type: inline-size; }
+
+/* Snap targets. The masthead is the cover and always aligns to the very top;
+   everything below clears the fixed running head so the first line of a
+   section is never hidden beneath it. */
+.masthead-section {
+  scroll-snap-align: start;
+  scroll-margin-top: 0;
+}
+
+/* ============================================================
+   HAIRLINES — crisp at any DPR via scaleY, not border-width
+   ============================================================ */
+.rule {
+  position: relative;
+  border: 0;
+  height: 0;
+  margin: 0;
+}
+.rule::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  background: var(--rule);
+  transform: scaleY(0.5);
+  transform-origin: top;
+}
+@supports (border-width: 0.5px) {
+  @media (min-resolution: 2dppx) { .rule::after { transform: scaleY(0.34); } }
+  @media (min-resolution: 3dppx) { .rule::after { transform: scaleY(0.26); } }
+}
+
+.rule--signal { background: var(--red); height: var(--signal); }
+.rule--signal::after { display: none; }
+
+/* Edge-aware cell rules, Pentagram's grid-line pattern */
+.cells { position: relative; }
+.cells > * { position: relative; }
+.cells > *::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 1px;
+  background: var(--rule-soft);
+  transform: scaleX(0.5);
+  transform-origin: right;
+}
+
+/* ============================================================
+   TYPE ROLES
+   ============================================================ */
+
+/* Edge-to-edge masthead.
+   The fit is owned by JS (see Masthead.tsx `fit`), not by CSS: dividing by
+   an unregistered custom property — calc(1 / var(--fill)) — fails to parse
+   and silently falls back to transform:none. Structure only lives here. */
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: center;
+  inline-size: 100%;
+  transform-origin: 50% 50%;
+}
+.masthead > * {
+  inline-size: max-content;
+  justify-self: center;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.masthead__word {
+  font-family: var(--f-masthead);
+  font-size: clamp(1.8rem, 8.5vw, 11rem);
+  font-weight: var(--wght);
+  font-stretch: 62%;
+  font-variation-settings: 'wdth' var(--wdth), 'wght' var(--wght);
+  text-transform: uppercase;
+  line-height: 0.8;
+  white-space: nowrap;
+  letter-spacing: var(--track-masthead);
+  color: var(--red);
+  /* Kerning is frozen: horizontal motion on split text would break it */
+  font-kerning: none;
+  text-rendering: optimizeSpeed;
+}
+
+.masthead__word--ink { color: var(--ink); }
 
 .section-title {
-  font-size: clamp(2rem, 5vw, 4rem);
-  font-weight: 700;
-  color: var(--text-primary);
-  line-height: 1.1;
+  font-family: var(--f-display);
+  font-size: clamp(2.6rem, 7.5vw, 6.5rem);
+  font-weight: 800;
+  font-variation-settings: 'wght' 800;
+  letter-spacing: var(--track-display);
+  line-height: 0.86;
+  text-transform: uppercase;
 }
 
-.section-title span {
+.subsection {
+  font-family: var(--f-display);
+  font-size: clamp(1.4rem, 2.6vw, 2.25rem);
+  font-weight: 800;
+  font-variation-settings: 'wght' 800;
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.outline-type {
   color: transparent;
-  -webkit-text-stroke: 1px var(--text-primary);
+  -webkit-text-stroke: 1px var(--ink);
 }
 
-.section-header {
-  margin-bottom: 4rem;
-  padding: 0;
+/* Tiny letterspaced caps label */
+.label {
+  font-family: var(--f-mono);
+  font-size: var(--step--2);
+  font-weight: 400;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  line-height: 1.6;
+}
+.label--red { color: var(--red); }
+
+/* Data readout */
+.index {
+  font-family: var(--f-data);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: var(--track-index);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.body-text {
+  font-family: var(--f-mono);
+  font-size: clamp(0.8125rem, 1.05vw, 0.9375rem);
+  line-height: 1.7;
+  max-inline-size: 62ch;
+  color: var(--ink-soft);
+}
+
+.quote {
+  font-family: var(--f-mono);
+  font-size: clamp(0.875rem, 1.15vw, 1.0625rem);
+  line-height: 1.45;
+  font-style: italic;
+}
+
+/* Rotated vertical label — sideways-rl is the horizontal-script value.
+   vertical-rl is the CJK one and rotate() breaks layout flow. */
+.vlabel {
+  writing-mode: sideways-rl;
+  text-orientation: sideways;
+  font-family: var(--f-mono);
+  font-size: var(--step--2);
+  letter-spacing: var(--track-vertical);
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1;
+}
+.vlabel--btb { writing-mode: sideways-lr; }
+
+/* ============================================================
+   ARTIFACTS
+   ============================================================ */
+
+/* Printer's registration crosses — short marks print cleaner than
+   faint continuous lines. */
+.regmark {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  color: var(--red);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 9985;
+}
+.regmark::before,
+.regmark::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+}
+.regmark::before { inset-inline: 0; top: 50%; height: 1px; transform: translateY(-50%); }
+.regmark::after  { inset-block: 0; left: 50%; width: 1px; transform: translateX(-50%); }
+.regmark--tl { top: 62px; left: 12px; }
+.regmark--tr { top: 62px; right: 12px; }
+.regmark--bl { bottom: 12px; left: 12px; }
+.regmark--br { bottom: 12px; right: 12px; }
+
+/* Column grid overlay, toggleable */
+.grid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9980;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  padding-inline: var(--margin);
+  max-width: var(--measure);
+  margin-inline: auto;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-std);
+}
+.grid-overlay[data-on='true'] { opacity: 1; }
+.grid-overlay > span { background: color-mix(in srgb, var(--red) 7%, transparent); }
+
+/* B&W cutout over paper — white in the photo becomes the cream */
+.cutout {
   position: relative;
-  z-index: 1;
+  background: var(--paper);
+  isolation: isolate;
+}
+.cutout img {
+  filter: grayscale(1) contrast(1.22) brightness(1.02);
+  mix-blend-mode: multiply;
+  inline-size: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+[data-theme='dark'] .cutout img {
+  filter: grayscale(1) brightness(1.15) contrast(0.95);
+  mix-blend-mode: normal;
 }
 
-/* ========== SCROLL PROGRESS BAR ========== */
-.scroll-progress-bar {
+/* Project imagery.
+   At rest: a plain desaturated frame — a printed plate, not a colour cast.
+   On hover: FULL COLOUR comes up. No red multiply layer over the photo:
+   multiplying #D6001C over skin tones and UI screenshots is what produced
+   the pinkish tint, and a duotone was never actually requested for these.
+   The ink frame + scale is what carries the interaction. */
+.plate {
+  position: relative;
+  display: block;
+  background: var(--paper-sunk);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  isolation: isolate;
+}
+.plate img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.06) brightness(1.02);
+  transition: filter 0.45s var(--ease-std);
+}
+.plate:hover img,
+.plate:focus-visible img {
+  filter: grayscale(0) contrast(1) brightness(1);
+}
+
+/* Crop marks at the frame corners — the print artifact */
+.plate::before,
+.plate::after {
+  content: '';
+  position: absolute;
+  inline-size: 10px;
+  block-size: 10px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-std);
+}
+.plate::before {
+  top: 6px;
+  left: 6px;
+  border-top: 1px solid var(--red);
+  border-left: 1px solid var(--red);
+}
+.plate::after {
+  bottom: 6px;
+  right: 6px;
+  border-bottom: 1px solid var(--red);
+  border-right: 1px solid var(--red);
+}
+.plate:hover::before,
+.plate:hover::after,
+.plate:focus-visible::before,
+.plate:focus-visible::after { opacity: 1; }
+
+/* Halftone dot screen — the page's dot grid reads through */
+.halftone {
+  background:
+    radial-gradient(closest-side, var(--ink) 22%, transparent 23%) 0 / 6px 6px,
+    linear-gradient(0deg, transparent 50%, color-mix(in srgb, var(--ink) 8%, transparent) 50%);
+  background-size: 6px 6px, 100% 6px;
+  opacity: 0.5;
+}
+
+/* Square index chip */
+.idx-chip {
+  display: grid;
+  place-items: center;
+  inline-size: 34px;
+  block-size: 34px;
+  border: 1px solid var(--rule);
+  font-family: var(--f-data);
+  font-size: var(--step--1);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  flex: none;
+  transition: background-color 0.24s var(--ease-std), color 0.24s var(--ease-std);
+}
+.idx-chip[data-current='true'] { background: var(--red); border-color: var(--red); color: var(--red-on); }
+
+/* ============================================================
+   INTERACTION PRIMITIVES
+   ============================================================ */
+
+/* Underline wipe — scaleX is compositor-only, width is not */
+.u-ltr { position: relative; }
+.u-ltr::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  inline-size: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 150ms var(--ease-std);
+}
+.u-ltr:hover::after, .u-ltr:focus-visible::after { transform: scaleX(1); }
+.u-ltr[data-exiting='true']::after { transform-origin: right center; }
+
+/* Block fill — directional wipe, not a symmetric grow */
+.blk {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  padding-inline: 6px;
+}
+.blk > span { position: relative; z-index: 1; transition: color 160ms var(--ease-std); }
+.blk::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--red);
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  transition: transform 240ms var(--ease-std);
+}
+.blk:hover > span, .blk:focus-visible > span { color: var(--red-on); }
+.blk:hover::before, .blk:focus-visible::before { transform: scaleY(1); transform-origin: top center; }
+
+/* Rolling text — the duplicate slides up from below */
+.roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  line-height: 1;
+}
+.roll > span { display: block; transition: transform 400ms var(--ease-std); }
+.roll > span:last-child {
+  position: absolute;
+  inset: 0;
+  transform: translateY(100%);
+  color: var(--red);
+}
+.roll:hover > span:first-child,
+.roll:focus-visible > span:first-child { transform: translateY(-100%); }
+.roll:hover > span:last-child,
+.roll:focus-visible > span:last-child { transform: translateY(0); }
+
+/* Hairline-divided table — the metadata-bar content type */
+table.index-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-family: var(--f-data);
+  font-size: var(--step--1);
+}
+table.index-table th,
+table.index-table td {
+  text-align: left;
+  padding-block: calc(var(--baseline) * 1.25);
+  border-block-end: 1px solid var(--rule-soft);
+  vertical-align: baseline;
+}
+table.index-table th {
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-mute);
+}
+table.index-table td:last-child,
+table.index-table th:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-mute);
+}
+table.index-table tr { transition: background-color 0.15s var(--ease-std); }
+table.index-table tbody tr:hover { background: color-mix(in srgb, var(--red) 6%, transparent); }
+
+/* Square editorial bullets — Swiss doesn't round */
+.rules-list li {
+  position: relative;
+  padding-inline-start: 1.25rem;
+  padding-block: calc(var(--baseline) * 0.5);
+}
+.rules-list li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.7em;
+  inline-size: 5px;
+  block-size: 5px;
+  background: var(--ink);
+}
+.rules-list li[data-signal]::before { background: var(--red); }
+
+/* Scroll progress rule */
+.progress-rule {
   position: fixed;
   top: 0;
   left: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
-  width: 0%;
-  z-index: 99999;
-  transition: width 0.1s ease-out;
-  box-shadow: var(--shadow-primary);
+  inline-size: 100%;
+  height: 2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  z-index: 9999;
 }
 
-/* ========== BACK TO TOP BUTTON ========== */
-.back-to-top {
-  position: fixed;
-  bottom: 2rem;
-  right: 2rem;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: var(--accent-primary);
-  color: var(--bg-color);
-  border: 2px solid var(--border-color);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(100px);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  z-index: 1000;
-  box-shadow: var(--shadow-primary-btn);
-  pointer-events: auto;
-}
+/* ============================================================
+   SPLIT TEXT
+   Anti-FOUC: hidden only until the condensed face has loaded,
+   and only for elements that will actually be split.
 
-.back-to-top:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-primary-btn-hover);
-  background: var(--accent-secondary);
-  border-color: var(--text-primary);
-}
+   `js-enabled` is set by main.tsx. The rule is deliberately scoped to
+   it: if JS never runs, the content must still be visible, so the
+   stylesheet alone can never hide the page.
+   ============================================================ */
+html.js-enabled:not(.fonts-ready) [data-split] { opacity: 0; }
 
-.back-to-top.visible {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
+.line { will-change: transform; }
 
-.back-to-top svg {
-  width: 24px;
-  height: 24px;
-}
-
-@media (max-width: 768px) {
-  .back-to-top {
-    bottom: 1.5rem;
-    right: 1.5rem;
-    width: 45px;
-    height: 45px;
+/* ============================================================
+   REDUCED MOTION — a fully static, fully accessible page
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
+  .cursor, .regmark, .grid-overlay { display: none !important; }
+  [data-split] { opacity: 1 !important; transform: none !important; }
+  .ticker { overflow-x: auto; }
+  .ticker__track { animation: none !important; transform: none !important; }
+  /* Snapping is motion: it moves content after the user has stopped. */
+  html { scroll-snap-type: none !important; }
+}
 
-  .back-to-top svg {
-    width: 20px;
-    height: 20px;
-  }
+/* Coarse pointers get a scrollbar and momentum scrolling; snapping on top
+   of that feels like the page is fighting the finger. */
+@media (pointer: coarse) {
+  html { scroll-snap-type: none; }
 }

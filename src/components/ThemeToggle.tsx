@@ -1,63 +1,41 @@
-import { useEffect, useState } from 'react'
-import { gsap } from 'gsap'
+import { useState } from 'react'
 import '../styles/ThemeToggle.css'
 
+type Theme = 'dark' | 'light'
+
+/**
+ * Read the OS preference once, at module scope, so the initial state is
+ * correct on first render. Doing this in an effect would set state after
+ * paint, which is a cascading render and a visible theme flash.
+ */
+function readInitialTheme(): Theme {
+  if (typeof window === 'undefined') return 'light'
+  const saved = localStorage.getItem('theme') as Theme | null
+  if (saved === 'dark' || saved === 'light') return saved
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
 const ThemeToggle = () => {
-  const [theme, setTheme] = useState<'dark' | 'light'>('light')
+  const [theme, setTheme] = useState<Theme>(readInitialTheme)
 
-  useEffect(() => {
-    // Check for saved theme preference or default to light
-    const savedTheme = localStorage.getItem('theme') as 'dark' | 'light' || 'light'
-    setTheme(savedTheme)
-    document.documentElement.setAttribute('data-theme', savedTheme)
-  }, [])
+  const next: Theme = theme === 'dark' ? 'light' : 'dark'
 
-  const toggleTheme = () => {
-    const newTheme = theme === 'dark' ? 'light' : 'dark'
-
-    // Animate transition
-    gsap.to('body', {
-      opacity: 0.9,
-      duration: 0.2,
-      onComplete: () => {
-        setTheme(newTheme)
-        document.documentElement.setAttribute('data-theme', newTheme)
-        localStorage.setItem('theme', newTheme)
-
-        gsap.to('body', {
-          opacity: 1,
-          duration: 0.2
-        })
-      }
-    })
+  const toggle = () => {
+    setTheme(next)
+    document.documentElement.setAttribute('data-theme', next)
+    localStorage.setItem('theme', next)
   }
 
   return (
     <button
       className="theme-toggle"
-      onClick={toggleTheme}
-      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-      title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+      onClick={toggle}
+      data-next={next}
+      aria-label={`Switch to ${next} mode`}
+      title={`Switch to ${next} mode`}
     >
-      {theme === 'dark' ? (
-        // Sun icon for light mode
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <circle cx="12" cy="12" r="5" />
-          <line x1="12" y1="1" x2="12" y2="3" />
-          <line x1="12" y1="21" x2="12" y2="23" />
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-          <line x1="1" y1="12" x2="3" y2="12" />
-          <line x1="21" y1="12" x2="23" y2="12" />
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-        </svg>
-      ) : (
-        // Moon icon for dark mode
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-        </svg>
-      )}
+      <span className="theme-toggle__swatch" aria-hidden="true" />
+      <span className="theme-toggle__text">{next}</span>
     </button>
   )
 }
