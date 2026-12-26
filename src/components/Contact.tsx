@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { gsap, SplitText, useGSAP, D, S, split } from '../gsap/motion'
+import { gsap, SplitText, useGSAP, D, S } from '../gsap/motion'
 import Section from './Section'
 import { useEdgeFit, fitTextToWidth } from '../hooks/useEdgeFit'
 import '../styles/Contact.css'
@@ -76,18 +76,19 @@ const Contact = () => {
         type: 'lines,words,chars',
         mask: 'lines',
         autoSplit: true,
-        aria: 'auto',
+        aria: 'none',
         tag: 'span',
         charsClass: 'contact__mark-char',
         onSplit(self) {
           fitTextToWidth(markRef.current, '.masthead__word', 320, 0.3)
           markChars = self.chars as HTMLElement[]
           return gsap.from(self.lines, {
-            yPercent: 108,
+            yPercent: 30,
             duration: D.masthead,
             ease: 'settle',
             stagger: S.line,
-            scrollTrigger: { trigger: root.current, start: 'top 60%', once: true },
+            clearProps: 'transform',
+            scrollTrigger: { trigger: root.current, start: 'top 85%', once: true },
           })
         },
       })
@@ -225,24 +226,14 @@ const Contact = () => {
         })
       }
 
-      // 3. Channel rows — the row wipes in on scaleX, then its label chars resolve.
+      // 3. Channel rows — subtle upward settle without hiding content offscreen.
       gsap.utils.toArray<HTMLElement>('.contact__channel', root.current).forEach((row) => {
         gsap.from(row, {
-          scaleX: 0,
-          transformOrigin: '0 50%',
+          y: 12,
           duration: D.block,
           ease: 'prod-std',
-          scrollTrigger: { trigger: row, start: 'top 92%', once: true },
-        })
-        const nameEl = row.querySelector('.contact__channel-name')
-        if (!nameEl) return
-        const s = SplitText.create(nameEl, { ...split.chars, charsClass: 'char' })
-        gsap.from(s.chars, {
-          opacity: 0,
-          duration: D.micro,
-          ease: 'prod-std',
-          stagger: S.char,
-          scrollTrigger: { trigger: row, start: 'top 92%', once: true },
+          clearProps: 'transform',
+          scrollTrigger: { trigger: row, start: 'top 95%', once: true },
         })
       })
 
@@ -302,15 +293,10 @@ const Contact = () => {
         </div>
 
         {/* The closing wordmark — a second edition of the masthead */}
-        <p ref={markRef} className="contact__mark masthead" data-cursor="Toss">
-          <span className="masthead__word masthead__word--ink">Harshit</span>
-        </p>
-
-        {/* Imprint */}
-        <div className="contact__imprint">
-          <span className="label">Built with curiosity &amp; code</span>
-          <span className="label">Noida, India — Remote</span>
-          <span className="label">© 2026</span>
+        <div className="contact__mark-wrap" aria-hidden="true">
+          <p ref={markRef} className="contact__mark masthead" data-cursor="Toss">
+            <span className="masthead__word masthead__word--ink">Harshit</span>
+          </p>
         </div>
       </div>
     </Section>

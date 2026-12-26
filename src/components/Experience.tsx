@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { gsap, SplitText, useGSAP, D, S, split } from '../gsap/motion'
+import { gsap, useGSAP } from '../gsap/motion'
 import Section from './Section'
 import '../styles/Experience.css'
 
@@ -31,33 +31,6 @@ const Experience = () => {
     () => {
       if (!root.current) return
 
-      // No nested gsap.context() here — useGSAP already provides one, scoped
-      // and auto-reverted. Wrapping again and handing it a ref object is what
-      // produced "Invalid scope" / "querySelectorAll is not a function".
-
-      // The vertical rail writes itself downward as you descend — the one
-      // place `chars` is unambiguously right, because the axis IS vertical
-      // so kerning impact is nil, and the stagger order follows the label's
-      // own reading direction.
-      gsap.utils.toArray<HTMLElement>('.tl-rail', root.current).forEach((rail) => {
-        const s = SplitText.create(rail, { ...split.vertical, charsClass: 'char' })
-        gsap.from(s.chars, {
-          opacity: 0,
-          duration: D.fade,
-          // ease:'none' because this is scrubbed — the scroll IS the easing
-          ease: 'none',
-          stagger: 0.04,
-          scrollTrigger: {
-            trigger: root.current,
-            start: 'top 80%',
-            end: 'bottom 20%',
-            scrub: 0.8,
-          },
-        })
-      })
-
-      // A red progress rail fills as the timeline scrolls — scrubbed, so it
-      // reverses for free when you scroll back up
       gsap.fromTo(
         '.tl-progress',
         { scaleY: 0 },
@@ -67,26 +40,12 @@ const Experience = () => {
           transformOrigin: '50% 0%',
           scrollTrigger: {
             trigger: root.current,
-            start: 'top 65%',
+            start: 'top 75%',
             end: 'bottom 70%',
             scrub: 0.5,
           },
         },
       )
-
-      // Each entry's year gets a mechanical char reveal — distinct from
-      // every other text treatment on the page
-      gsap.utils.toArray<HTMLElement>('[data-digits]', root.current).forEach((el) => {
-        const s = SplitText.create(el, { ...split.chars, charsClass: 'char' })
-        gsap.from(s.chars, {
-          opacity: 0,
-          yPercent: 40,
-          duration: D.block,
-          ease: 'mech',
-          stagger: S.char * 1.5,
-          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-        })
-      })
     },
     { scope: root },
   )
@@ -114,7 +73,7 @@ const Experience = () => {
 
               <div className="tl__body">
                 <div className="tl__head">
-                  <span className="tl__year-badge index" data-digits>{e.year}</span>
+                  <span className="tl__year-badge index">{e.year}</span>
                   <span className="tl__type label">{e.type}</span>
                 </div>
 
@@ -122,7 +81,7 @@ const Experience = () => {
                 <p className="tl__org">
                   {e.org} <span aria-hidden="true">—</span> {e.place}
                 </p>
-                <p className="tl__desc" data-body>{e.desc}</p>
+                <p className="tl__desc">{e.desc}</p>
                 <ul className="tags">
                   {e.tech.map((t) => (
                     <li key={t} className="tag">{t}</li>
@@ -133,7 +92,7 @@ const Experience = () => {
           ))}
         </ol>
 
-        <p className="tl-rail vlabel" aria-hidden="true">
+        <p className="tl-rail vlabel">
           Journey — 2022 to 2028 and counting
         </p>
       </div>

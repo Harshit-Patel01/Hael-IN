@@ -11,7 +11,7 @@ const SECTIONS = [
   { id: 'contact', label: 'Contact', n: '05' },
 ]
 
-const Header = () => {
+const Header = ({ onNavigateSection }: { onNavigateSection?: (id: string) => void }) => {
   const root = useRef<HTMLElement>(null)
   const overlay = useRef<HTMLDivElement>(null)
   const burgerRef = useRef<HTMLButtonElement>(null)
@@ -143,6 +143,8 @@ const Header = () => {
       const el = document.getElementById(id)
       if (el) {
         window.scrollTo({ top: el.offsetTop, behavior: 'smooth' })
+      } else {
+        onNavigateSection?.(id)
       }
     })
   }

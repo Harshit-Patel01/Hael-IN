@@ -10,6 +10,8 @@ import Skills from './components/Skills'
 import Experience from './components/Experience'
 import Work from './components/Work'
 import Contact from './components/Contact'
+import Footer from './components/Footer'
+import LegalPage from './components/LegalPage'
 import './styles/global.css'
 
 const SECTIONS = ['home', 'skills', 'experience', 'work', 'contact']
@@ -18,20 +20,54 @@ const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+const readRoute = (): '/' | '/privacy' | '/terms' => {
+  if (typeof window === 'undefined') return '/'
+  const p = window.location.pathname.replace(/\/+$/, '') || '/'
+  if (p === '/privacy') return '/privacy'
+  if (p === '/terms') return '/terms'
+  return '/'
+}
+
 function App() {
-  const [isLoading, setIsLoading] = useState(() => !prefersReducedMotion())
+  const [route, setRoute] = useState<'/' | '/privacy' | '/terms'>(readRoute)
+  const [isLoading, setIsLoading] = useState(
+    () => route === '/' && !prefersReducedMotion(),
+  )
 
   // Sections settle onto their boundaries with an eased scroll, rather
   // than the instant teleport CSS scroll-snap performs.
-  useSectionSnap(SECTIONS, !isLoading)
+  useSectionSnap(SECTIONS, route === '/' && !isLoading)
 
-  // Failsafe. The intro is a performance flourish and must never be able to
-  // hold the page hostage — if the preloader's timeline fails to build for
-  // any reason, scroll lock has to be released anyway. This is the single
-  // guard against a permanently unscrollable, empty page.
+  useEffect(() => {
+    const onPop = () => setRoute(readRoute())
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
+  const navigate = (path: string, hashId?: string) => {
+    const next = path === '/privacy' ? '/privacy' : path === '/terms' ? '/terms' : '/'
+    if (window.location.pathname !== next) {
+      window.history.pushState({}, '', next)
+      setRoute(next)
+    }
+    if (next !== '/') {
+      window.scrollTo({ top: 0, behavior: 'auto' })
+      return
+    }
+    if (hashId) {
+      requestAnimationFrame(() => {
+        const el = document.getElementById(hashId)
+        if (el) window.scrollTo({ top: el.offsetTop, behavior: 'smooth' })
+      })
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+  }
+
+  // Failsafe so scroll lock is never held past 1.8s
   useEffect(() => {
     if (!isLoading) return
-    const failsafe = window.setTimeout(() => setIsLoading(false), 4000)
+    const failsafe = window.setTimeout(() => setIsLoading(false), 1800)
     return () => window.clearTimeout(failsafe)
   }, [isLoading])
 
@@ -43,8 +79,6 @@ function App() {
     }
   }, [isLoading])
 
-  // Reduced motion: skip the intro entirely, kill every ScrollTrigger,
-  // and clear any inline transform a cancelled animation left behind.
   useEffect(() => {
     if (!prefersReducedMotion()) return
     ScrollTrigger.getAll().forEach((st) => st.kill())
@@ -53,6 +87,10 @@ function App() {
 
   return (
     <>
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+
       <Cursor />
       <Artifacts />
 
@@ -63,15 +101,30 @@ function App() {
         />
       )}
 
-      <Header />
+      <Header
+        onNavigateSection={(id) => {
+          if (route !== '/') navigate('/', id)
+        }}
+      />
 
-      <main>
-        <Masthead />
-        <Skills />
-        <Experience />
-        <Work />
-        <Contact />
+      <main id="main-content">
+        {route === '/' ? (
+          <>
+            <Masthead />
+            <Skills />
+            <Experience />
+            <Work />
+            <Contact />
+          </>
+        ) : (
+          <LegalPage
+            kind={route === '/privacy' ? 'privacy' : 'terms'}
+            onBack={() => navigate('/')}
+          />
+        )}
       </main>
+
+      <Footer onNavigate={(path) => navigate(path)} />
     </>
   )
 }

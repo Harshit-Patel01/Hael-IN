@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { gsap, useGSAP, D } from '../gsap/motion'
+import { gsap, useGSAP } from '../gsap/motion'
 import Section from './Section'
 
 interface Project {
@@ -21,7 +21,7 @@ const PROJECTS: Project[] = [
       'Turns a Raspberry Pi or Linux host into a self-hosted PaaS — deploying GitHub apps into LXD containers behind Nginx, mDNS, and Cloudflare Tunnels.',
     tags: ['Go', 'Next.js', 'LXD', 'Nginx', 'Linux'],
     link: 'https://github.com/Harshit-Patel01/WebEl',
-    image: '/webel.png',
+    image: '/webel.webp',
   },
   {
     number: '02',
@@ -31,7 +31,7 @@ const PROJECTS: Project[] = [
       'Production real estate brokerage platform built for Global Noida, serving commercial and residential listings and deal inquiries across Noida and NCR.',
     tags: ['TypeScript', 'Next.js', 'React', 'Client Work'],
     link: 'https://globalnoida.com',
-    image: '/globalnoida.png',
+    image: '/globalnoida.webp',
   },
   {
     number: '03',
@@ -41,7 +41,7 @@ const PROJECTS: Project[] = [
       'Winter smog assistant pairing deterministic particulate exposure modeling with grounded Gemini daily routines and live Open-Meteo telemetry.',
     tags: ['Next.js', 'TypeScript', 'Gemini AI', 'Vitest'],
     link: 'https://vaayu-flax.vercel.app',
-    image: '/vaayu.png',
+    image: '/vaayu.webp',
   },
   {
     number: '04',
@@ -51,7 +51,7 @@ const PROJECTS: Project[] = [
       'Intelligent answer sheet evaluation that leverages AI/ML to automatically grade student exam papers.',
     tags: ['TypeScript', 'NodeJS', 'React', 'Docker', 'PostgreSQL'],
     link: 'https://github.com/Harshit-Patel01/AI-Evaluator',
-    image: '/evaluator.png',
+    image: '/evaluator.webp',
   },
   {
     number: '05',
@@ -61,7 +61,7 @@ const PROJECTS: Project[] = [
       'A premium sneaker storefront carrying the world’s most popular brands, built for speed and checkout clarity.',
     tags: ['TypeScript', 'React', 'NodeJS', 'Supabase'],
     link: 'https://skepped.applepiee.com',
-    image: '/skepped.png',
+    image: '/skepped.webp',
   },
   {
     number: '06',
@@ -70,7 +70,7 @@ const PROJECTS: Project[] = [
     description:
       'Roommate matching that narrows compatible housemates down by location, budget and living habits.',
     tags: ['TypeScript', 'React', 'NodeJS', 'Supabase'],
-    image: '/roommate.png',
+    image: '/roommate.webp',
   },
   {
     number: '07',
@@ -80,7 +80,7 @@ const PROJECTS: Project[] = [
       'A security weakness in secure exam tooling that allowed escaping the locked environment and sharing answers in real time.',
     tags: ['C++', 'Python', 'Electron', 'DLL Injection'],
     link: 'https://github.com/Harshit-Patel01/CodeTantra-Vulnerability',
-    image: '/exploit.png',
+    image: '/exploit.webp',
   },
 ]
 
@@ -90,35 +90,18 @@ const Work = () => {
   useGSAP(
     () => {
       if (!root.current) return
-      const offs: Array<() => void> = []
 
-      // useGSAP already supplies a scoped, auto-reverted context.
-
-        // Each card's frame opens from its own edge, on a typeset stagger.
-        // The image starts counter-scaled, so the mask opening reads as a
-        // window onto a bigger space rather than a div growing.
-        gsap.utils.toArray<HTMLElement>('.work-card__frame', root.current).forEach((frame) => {
-          const img = frame.querySelector('img')
-          if (img) gsap.set(img, { scale: 1.12 })
-          gsap.fromTo(
-            frame,
-            { clipPath: 'inset(0% 0% 100% 0%)' },
-            {
-              clipPath: 'inset(0% 0% 0% 0%)',
-              duration: D.reveal * 3,
-              ease: 'poster',
-              scrollTrigger: { trigger: frame, start: 'top 88%', once: true },
-            },
-          )
-          gsap.to(img, {
-            scale: 1,
-            duration: 0.9,
-            ease: 'poster',
-            scrollTrigger: { trigger: frame, start: 'top 88%', once: true },
-          })
+      gsap.utils.toArray<HTMLElement>('.work-card__frame', root.current).forEach((frame) => {
+        const img = frame.querySelector('img')
+        if (!img) return
+        gsap.from(img, {
+          scale: 1.06,
+          duration: 0.7,
+          ease: 'poster',
+          clearProps: 'transform',
+          scrollTrigger: { trigger: frame, start: 'top 92%', once: true },
         })
-
-      return () => offs.forEach((off) => off())
+      })
     },
     { scope: root },
   )
@@ -152,8 +135,8 @@ const Work = () => {
                 <img
                   src={p.image}
                   alt={p.title}
-                  loading={i === 0 ? 'eager' : 'lazy'}
-                  decoding="async"
+                  loading="eager"
+                  decoding="sync"
                 />
               </a>
             ) : (
@@ -161,8 +144,8 @@ const Work = () => {
                 <img
                   src={p.image}
                   alt={p.title}
-                  loading={i === 0 ? 'eager' : 'lazy'}
-                  decoding="async"
+                  loading="eager"
+                  decoding="sync"
                 />
               </div>
             )}

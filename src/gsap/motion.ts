@@ -74,13 +74,13 @@ export const staggerIndex = (i: number) => Math.min(i, S.cap)
    ------------------------------------------------------------------ */
 export const split = {
   /** Masthead & headings: the poster unit is the line. */
-  lines: { type: 'lines,words', mask: 'lines', autoSplit: true, aria: 'auto' },
+  lines: { type: 'lines,words', mask: 'lines', autoSplit: true, aria: 'none' },
   /** Body copy: words, opacity-only, so it reads as focus moving. */
-  words: { type: 'words', autoSplit: false, aria: 'auto' },
+  words: { type: 'words', autoSplit: false, aria: 'none' },
   /** Short mono labels: chars are already a discrete grid. Opacity only. */
-  chars: { type: 'chars', smartWrap: true, autoSplit: false, aria: 'auto' },
+  chars: { type: 'chars', smartWrap: true, autoSplit: false, aria: 'none' },
   /** Vertical labels: chars on a vertical axis, kerning impact is nil. */
-  vertical: { type: 'chars', smartWrap: true, autoSplit: false, aria: 'auto' },
+  vertical: { type: 'chars', smartWrap: true, autoSplit: false, aria: 'none' },
 } as const
 
 export { gsap, ScrollTrigger, SplitText, CustomEase, Flip, Observer, Physics2DPlugin, useGSAP }

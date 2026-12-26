@@ -135,10 +135,9 @@ const Preloader = ({ onComplete, onFail }: PreloaderProps) => {
 
           exit = gsap.timeline({ onComplete: done })
 
-          // Rails leave first, so only the word travels.
           exit.to(
             '.preloader__head, .preloader__foot, .preloader__readout, .preloader__meter',
-            { opacity: 0, duration: 0.25, ease: 'prod-exit' },
+            { opacity: 0, duration: 0.18, ease: 'prod-exit' },
             0,
           )
 
@@ -149,27 +148,21 @@ const Preloader = ({ onComplete, onFail }: PreloaderProps) => {
                 x,
                 y,
                 scale,
-                duration: 0.7,
+                duration: 0.42,
                 ease: 'settle',
                 transformOrigin: '50% 50%',
               },
-              0.05,
+              0.04,
             )
           }
 
-          // The sheet itself only fades after the word has landed. Both
-          // words are identical and aligned at that point, so the crossfade
-          // is invisible; what appears is everything around them.
           exit.to(
             el,
-            { opacity: 0, duration: 0.45, ease: 'power2.inOut' },
-            canFit ? 0.85 : 0.2,
+            { opacity: 0, duration: 0.25, ease: 'power2.inOut' },
+            canFit ? 0.48 : 0.15,
           )
         }
 
-        // The fit is only meaningful once the webfont is in; otherwise the
-        // probe measures the fallback face. Normally already resolved by
-        // the time the counter reaches 100.
         if (document.fonts?.status === 'loaded') {
           run()
           return
@@ -182,7 +175,7 @@ const Preloader = ({ onComplete, onFail }: PreloaderProps) => {
           run()
         }
         document.fonts?.ready.then(once)
-        window.setTimeout(once, 600)
+        window.setTimeout(once, 300)
       }
 
       // ---- 1. The plate builds, then the counter runs ----
@@ -192,37 +185,37 @@ const Preloader = ({ onComplete, onFail }: PreloaderProps) => {
         .fromTo(
           '.preloader__grid i',
           { scaleY: 0, transformOrigin: '50% 0%' },
-          { scaleY: 1, duration: 0.9, ease: 'settle', stagger: 0.05 },
+          { scaleY: 1, duration: 0.45, ease: 'settle', stagger: 0.03 },
           0,
         )
         .fromTo(
           '.preloader__char > span',
           { yPercent: 112 },
-          { yPercent: 0, duration: 0.8, ease: 'poster', stagger: 0.04 },
-          0.05,
+          { yPercent: 0, duration: 0.45, ease: 'poster', stagger: 0.02 },
+          0.02,
         )
         .fromTo(
           '.preloader__head, .preloader__foot',
-          { opacity: 0, y: 10 },
-          { opacity: 1, y: 0, duration: 0.5, ease: 'prod-std', stagger: 0.08 },
-          0.1,
+          { opacity: 0, y: 8 },
+          { opacity: 1, y: 0, duration: 0.3, ease: 'prod-std', stagger: 0.04 },
+          0.05,
         )
         .fromTo(
           '.preloader__readout',
           { opacity: 0 },
-          { opacity: 1, duration: 0.5, ease: 'prod-std' },
-          0.3,
+          { opacity: 1, duration: 0.3, ease: 'prod-std' },
+          0.12,
         )
         .to(
           proxy,
-          { v: 100, duration: 1.2, ease: 'power2.inOut', onUpdate: write },
-          0.3,
+          { v: 100, duration: 0.55, ease: 'power2.inOut', onUpdate: write },
+          0.12,
         )
         .fromTo(
           '.preloader__fill',
           { scaleX: 0, transformOrigin: '0 50%' },
-          { scaleX: 1, duration: 1.2, ease: 'power2.inOut' },
-          0.3,
+          { scaleX: 1, duration: 0.55, ease: 'power2.inOut' },
+          0.12,
         )
 
       return () => {

@@ -184,9 +184,9 @@ const Masthead = ({ onReady }: { onReady?: () => void }) => {
 
           <div className="colophon__mark">
             <span className="colophon__label" data-chars>Portfolio</span>
-            <p className="colophon__wordmark">
+            <span className="colophon__wordmark">
               Harshit<span>.</span>
-            </p>
+            </span>
           </div>
         </div>
       </div>
