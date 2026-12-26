@@ -121,7 +121,6 @@ const Masthead = ({ onReady }: { onReady?: () => void }) => {
             Hello, I am <em>Harshit Patel</em> — an aspiring cloud platform engineer focused on
             cloud infrastructure, distributed systems, and automated pipelines.
           </p>
-          <p className="masthead-status">Available for work</p>
         </div>
 
         <div className="masthead-stage">

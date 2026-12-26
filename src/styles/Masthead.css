@@ -56,29 +56,6 @@
   font-weight: 500;
 }
 
-.masthead-status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--f-data);
-  font-size: var(--step-xs);
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-mute);
-}
-.masthead-status::before {
-  content: '';
-  inline-size: 6px;
-  block-size: 6px;
-  background: var(--red);
-  animation: pulse 2s steps(1, end) infinite;
-}
-@keyframes pulse {
-  0%, 60% { opacity: 1; }
-  61%, 100% { opacity: 0.25; }
-}
-
 /* ---- The word ---- */
 .masthead-stage {
   position: relative;
