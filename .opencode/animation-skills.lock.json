@@ -1,0 +1,2032 @@
+{
+  "format": 1,
+  "installedOn": "2026-12-22",
+  "scope": "project",
+  "runtimeDependenciesInstalled": false,
+  "downloadedScriptsExecuted": false,
+  "adaptations": [
+    "cth9191/animate uses path-derived ID cth9191-animate to avoid Emil's animate ID; all upstream file contents are unchanged.",
+    "Artem's shared kit is retained at its original relative path.",
+    "Video toolchains and optional external skill dependencies are not provisioned."
+  ],
+  "repositories": [
+    {
+      "repository": "https://github.com/emilkowalski/skills",
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "skills": [
+        {
+          "id": "animate",
+          "sourceId": "animate",
+          "entry": ".opencode/skills/emil/animate/SKILL.md",
+          "source": "skills/animate/SKILL.md"
+        },
+        {
+          "id": "animate-expo",
+          "sourceId": "animate-expo",
+          "entry": ".opencode/skills/emil/animate-expo/SKILL.md",
+          "source": "skills/animate-expo/SKILL.md"
+        },
+        {
+          "id": "animation-performance",
+          "sourceId": "animation-performance",
+          "entry": ".opencode/skills/emil/animation-performance/SKILL.md",
+          "source": "skills/animation-performance/SKILL.md"
+        },
+        {
+          "id": "animation-vocabulary",
+          "sourceId": "animation-vocabulary",
+          "entry": ".opencode/skills/emil/animation-vocabulary/SKILL.md",
+          "source": "skills/animation-vocabulary/SKILL.md"
+        },
+        {
+          "id": "apple-design",
+          "sourceId": "apple-design",
+          "entry": ".opencode/skills/emil/apple-design/SKILL.md",
+          "source": "skills/apple-design/SKILL.md"
+        },
+        {
+          "id": "ask-emil",
+          "sourceId": "ask-emil",
+          "entry": ".opencode/skills/emil/ask-emil/SKILL.md",
+          "source": "skills/ask-emil/SKILL.md"
+        },
+        {
+          "id": "ask-sonner",
+          "sourceId": "ask-sonner",
+          "entry": ".opencode/skills/emil/ask-sonner/SKILL.md",
+          "source": "skills/ask-sonner/SKILL.md"
+        },
+        {
+          "id": "break-ui",
+          "sourceId": "break-ui",
+          "entry": ".opencode/skills/emil/break-ui/SKILL.md",
+          "source": "skills/break-ui/SKILL.md"
+        },
+        {
+          "id": "choreograph",
+          "sourceId": "choreograph",
+          "entry": ".opencode/skills/emil/choreograph/SKILL.md",
+          "source": "skills/choreograph/SKILL.md"
+        },
+        {
+          "id": "emil-design-eng",
+          "sourceId": "emil-design-eng",
+          "entry": ".opencode/skills/emil/emil-design-eng/SKILL.md",
+          "source": "skills/emil-design-eng/SKILL.md"
+        },
+        {
+          "id": "find-animation-opportunities",
+          "sourceId": "find-animation-opportunities",
+          "entry": ".opencode/skills/emil/find-animation-opportunities/SKILL.md",
+          "source": "skills/find-animation-opportunities/SKILL.md"
+        },
+        {
+          "id": "fix-layout-shift",
+          "sourceId": "fix-layout-shift",
+          "entry": ".opencode/skills/emil/fix-layout-shift/SKILL.md",
+          "source": "skills/fix-layout-shift/SKILL.md"
+        },
+        {
+          "id": "gestures",
+          "sourceId": "gestures",
+          "entry": ".opencode/skills/emil/gestures/SKILL.md",
+          "source": "skills/gestures/SKILL.md"
+        },
+        {
+          "id": "improve-animations",
+          "sourceId": "improve-animations",
+          "entry": ".opencode/skills/emil/improve-animations/SKILL.md",
+          "source": "skills/improve-animations/SKILL.md"
+        },
+        {
+          "id": "interrupt-ui",
+          "sourceId": "interrupt-ui",
+          "entry": ".opencode/skills/emil/interrupt-ui/SKILL.md",
+          "source": "skills/interrupt-ui/SKILL.md"
+        },
+        {
+          "id": "learn-taste",
+          "sourceId": "learn-taste",
+          "entry": ".opencode/skills/emil/learn-taste/SKILL.md",
+          "source": "skills/learn-taste/SKILL.md"
+        },
+        {
+          "id": "mobile-native",
+          "sourceId": "mobile-native",
+          "entry": ".opencode/skills/emil/mobile-native/SKILL.md",
+          "source": "skills/mobile-native/SKILL.md"
+        },
+        {
+          "id": "pick-ui-library",
+          "sourceId": "pick-ui-library",
+          "entry": ".opencode/skills/emil/pick-ui-library/SKILL.md",
+          "source": "skills/pick-ui-library/SKILL.md"
+        },
+        {
+          "id": "prototype",
+          "sourceId": "prototype",
+          "entry": ".opencode/skills/emil/prototype/SKILL.md",
+          "source": "skills/prototype/SKILL.md"
+        },
+        {
+          "id": "remove-animations",
+          "sourceId": "remove-animations",
+          "entry": ".opencode/skills/emil/remove-animations/SKILL.md",
+          "source": "skills/remove-animations/SKILL.md"
+        },
+        {
+          "id": "review-animations",
+          "sourceId": "review-animations",
+          "entry": ".opencode/skills/emil/review-animations/SKILL.md",
+          "source": "skills/review-animations/SKILL.md"
+        },
+        {
+          "id": "ui-research",
+          "sourceId": "ui-research",
+          "entry": ".opencode/skills/emil/ui-research/SKILL.md",
+          "source": "skills/ui-research/SKILL.md"
+        },
+        {
+          "id": "write-swift",
+          "sourceId": "write-swift",
+          "entry": ".opencode/skills/emil/write-swift/SKILL.md",
+          "source": "skills/write-swift/SKILL.md"
+        }
+      ],
+      "files": [
+        {
+          "source": "LICENSE",
+          "installed": ".opencode/skills/emil/LICENSE",
+          "sha256": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b"
+        },
+        {
+          "source": "skills/animate-expo/RECIPES.md",
+          "installed": ".opencode/skills/emil/animate-expo/RECIPES.md",
+          "sha256": "31373774c7eef1d3d9f366b638fa2b722f9c730a98e292cda1aa7df2c2b39a56"
+        },
+        {
+          "source": "skills/animate-expo/SKILL.md",
+          "installed": ".opencode/skills/emil/animate-expo/SKILL.md",
+          "sha256": "3abfc71f1594215e65bee5affae5838869e2bd466c9ecf605e06771ba308c1d7"
+        },
+        {
+          "source": "skills/animate/RECIPES.md",
+          "installed": ".opencode/skills/emil/animate/RECIPES.md",
+          "sha256": "129cddcba35dedacd307ef2de7f2c71e6d23efd9c1756dde44168241207581f9"
+        },
+        {
+          "source": "skills/animate/SKILL.md",
+          "installed": ".opencode/skills/emil/animate/SKILL.md",
+          "sha256": "939215f29270167564e16538112ab4c4a344427665afe4c8d30cbf5b1d7c5e79"
+        },
+        {
+          "source": "skills/animation-performance/SKILL.md",
+          "installed": ".opencode/skills/emil/animation-performance/SKILL.md",
+          "sha256": "dbe7b3e2291ca5aeab851f846d5de8a10792e8f191f77c64e9b2c957c529fea0"
+        },
+        {
+          "source": "skills/animation-vocabulary/SKILL.md",
+          "installed": ".opencode/skills/emil/animation-vocabulary/SKILL.md",
+          "sha256": "223da1a4a53b65ee3ef4d070ee733c807a00040c35708f3e0252fdf2f5cfad64"
+        },
+        {
+          "source": "skills/apple-design/SKILL.md",
+          "installed": ".opencode/skills/emil/apple-design/SKILL.md",
+          "sha256": "9f2bcfe67110632119406acc2582a13a7c3d5e04f92cb71f6c67edac2bae7ed1"
+        },
+        {
+          "source": "skills/ask-emil/SKILL.md",
+          "installed": ".opencode/skills/emil/ask-emil/SKILL.md",
+          "sha256": "ebdf5e00f2b9f2c22fab4838918479ccda16168f3974c0cf39e1e6f24fb7e062"
+        },
+        {
+          "source": "skills/ask-sonner/API.md",
+          "installed": ".opencode/skills/emil/ask-sonner/API.md",
+          "sha256": "0e0c44a4a28c5f2ceaefc5fb215bf75febe29166066dd502fc7a47ef390c0593"
+        },
+        {
+          "source": "skills/ask-sonner/SKILL.md",
+          "installed": ".opencode/skills/emil/ask-sonner/SKILL.md",
+          "sha256": "3663d2c7c47eb51c324cc95e5e842a26d954b8cf646f373afabb6f87cb3abcfb"
+        },
+        {
+          "source": "skills/break-ui/CATALOG.md",
+          "installed": ".opencode/skills/emil/break-ui/CATALOG.md",
+          "sha256": "c1781f8966a05438e8923b589db5818fe78686ac9f6a01cda470466394da17bf"
+        },
+        {
+          "source": "skills/break-ui/SKILL.md",
+          "installed": ".opencode/skills/emil/break-ui/SKILL.md",
+          "sha256": "350dec2a6b65dfa36d247e2d7091cb8a9fd121254b0a9a6f11f54c04f3de0683"
+        },
+        {
+          "source": "skills/choreograph/RECIPES.md",
+          "installed": ".opencode/skills/emil/choreograph/RECIPES.md",
+          "sha256": "c256ff760f42d905b19f97becd2c0caaf40a95b41b49770c973281374c9600cf"
+        },
+        {
+          "source": "skills/choreograph/SKILL.md",
+          "installed": ".opencode/skills/emil/choreograph/SKILL.md",
+          "sha256": "3e59090b754b2782e4a12d1f592f972b631d2c7718934e9b5ae27bb3a0276072"
+        },
+        {
+          "source": "skills/emil-design-eng/SKILL.md",
+          "installed": ".opencode/skills/emil/emil-design-eng/SKILL.md",
+          "sha256": "4227d85116f3aedbfaf59bead116ce21dbb7071d5134551ae8cca5dc2a52c6a8"
+        },
+        {
+          "source": "skills/find-animation-opportunities/SKILL.md",
+          "installed": ".opencode/skills/emil/find-animation-opportunities/SKILL.md",
+          "sha256": "ad03701cf21e0400f6f207ba30e4deed5258a77fb5f649e41bded6efdcdad3d4"
+        },
+        {
+          "source": "skills/fix-layout-shift/CATALOG.md",
+          "installed": ".opencode/skills/emil/fix-layout-shift/CATALOG.md",
+          "sha256": "f283431a0660940023155c79b1d09257567083a3ad64cc8be68e98d2972ffd05"
+        },
+        {
+          "source": "skills/fix-layout-shift/SKILL.md",
+          "installed": ".opencode/skills/emil/fix-layout-shift/SKILL.md",
+          "sha256": "b94972d62d55869c9ca6c69bcc24f5f00f5d8bd21051f6f76fab54cf46c39d87"
+        },
+        {
+          "source": "skills/gestures/SKILL.md",
+          "installed": ".opencode/skills/emil/gestures/SKILL.md",
+          "sha256": "7fc38441b4ee9b1cb23c19f57ea879c26c043a247d289979ac91368b1787a6ea"
+        },
+        {
+          "source": "skills/improve-animations/AUDIT.md",
+          "installed": ".opencode/skills/emil/improve-animations/AUDIT.md",
+          "sha256": "90312d201cd8ce7dc8add4147570cd47cdb6c901e9980951d9f7b4851b738524"
+        },
+        {
+          "source": "skills/improve-animations/PLAN-TEMPLATE.md",
+          "installed": ".opencode/skills/emil/improve-animations/PLAN-TEMPLATE.md",
+          "sha256": "971f98370af32932e93fac489e0b7a504dc7a95b82280c70c8327d7108485fbf"
+        },
+        {
+          "source": "skills/improve-animations/SKILL.md",
+          "installed": ".opencode/skills/emil/improve-animations/SKILL.md",
+          "sha256": "d85710d9046371d32fe11f7694ddea7f28d3af92bccf50dd0bb13f11626befb4"
+        },
+        {
+          "source": "skills/interrupt-ui/SKILL.md",
+          "installed": ".opencode/skills/emil/interrupt-ui/SKILL.md",
+          "sha256": "b59edeb59f36e892500a279f3cc51f5b5ef4ed227ebfc3e63b223ac97eecc906"
+        },
+        {
+          "source": "skills/learn-taste/SKILL.md",
+          "installed": ".opencode/skills/emil/learn-taste/SKILL.md",
+          "sha256": "adb601981b0b5da94fddff3138d8d3b65ba704a3c6f4a7058ac7c63aab32f1fd"
+        },
+        {
+          "source": "skills/mobile-native/SKILL.md",
+          "installed": ".opencode/skills/emil/mobile-native/SKILL.md",
+          "sha256": "153a52f33f1dbe992404a05139616fb9e1c227fee4e81d5a0513780a5caf0331"
+        },
+        {
+          "source": "skills/pick-ui-library/SKILL.md",
+          "installed": ".opencode/skills/emil/pick-ui-library/SKILL.md",
+          "sha256": "6a563113a951c2b06a2c67065070abab88e5ddc75ee1b44b75dec525c31308fc"
+        },
+        {
+          "source": "skills/prototype/PICKER.md",
+          "installed": ".opencode/skills/emil/prototype/PICKER.md",
+          "sha256": "6c1d7a8d1f34dbc83a2e2068cd49f42107f1d02fb4e80369bb4e978d1e026b8d"
+        },
+        {
+          "source": "skills/prototype/SKILL.md",
+          "installed": ".opencode/skills/emil/prototype/SKILL.md",
+          "sha256": "2b70c6a84f7dea0edee9be47987684437ebc7aa7d999c0b889b146318bd549b4"
+        },
+        {
+          "source": "skills/remove-animations/SKILL.md",
+          "installed": ".opencode/skills/emil/remove-animations/SKILL.md",
+          "sha256": "92604ae1de1f390253b9ddf8287e761df2408d66b458cae3d7a1ecf7a6816792"
+        },
+        {
+          "source": "skills/review-animations/SKILL.md",
+          "installed": ".opencode/skills/emil/review-animations/SKILL.md",
+          "sha256": "1b883627bc5b1fc7ed0b37dd5277ca37195b678e0474429af91129a179235d2f"
+        },
+        {
+          "source": "skills/review-animations/STANDARDS.md",
+          "installed": ".opencode/skills/emil/review-animations/STANDARDS.md",
+          "sha256": "2d2c28e9fe98dd55a879bafa1684827c812eb31f6b63fe578141d3978ddc664e"
+        },
+        {
+          "source": "skills/ui-research/SKILL.md",
+          "installed": ".opencode/skills/emil/ui-research/SKILL.md",
+          "sha256": "1b1694284005af7a90751904d1e2710964b83d8694d67c64b89e5eb13499bb89"
+        },
+        {
+          "source": "skills/write-swift/SKILL.md",
+          "installed": ".opencode/skills/emil/write-swift/SKILL.md",
+          "sha256": "92a6b1b66e42e1e9b7c5816d79e48c8fc5636ba25663b5917b0c1abf167f50bf"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/greensock/gsap-skills",
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "skills": [
+        {
+          "id": "gsap-core",
+          "sourceId": "gsap-core",
+          "entry": ".opencode/skills/greensock/gsap-core/SKILL.md",
+          "source": "skills/gsap-core/SKILL.md"
+        },
+        {
+          "id": "gsap-frameworks",
+          "sourceId": "gsap-frameworks",
+          "entry": ".opencode/skills/greensock/gsap-frameworks/SKILL.md",
+          "source": "skills/gsap-frameworks/SKILL.md"
+        },
+        {
+          "id": "gsap-performance",
+          "sourceId": "gsap-performance",
+          "entry": ".opencode/skills/greensock/gsap-performance/SKILL.md",
+          "source": "skills/gsap-performance/SKILL.md"
+        },
+        {
+          "id": "gsap-plugins",
+          "sourceId": "gsap-plugins",
+          "entry": ".opencode/skills/greensock/gsap-plugins/SKILL.md",
+          "source": "skills/gsap-plugins/SKILL.md"
+        },
+        {
+          "id": "gsap-react",
+          "sourceId": "gsap-react",
+          "entry": ".opencode/skills/greensock/gsap-react/SKILL.md",
+          "source": "skills/gsap-react/SKILL.md"
+        },
+        {
+          "id": "gsap-scrolltrigger",
+          "sourceId": "gsap-scrolltrigger",
+          "entry": ".opencode/skills/greensock/gsap-scrolltrigger/SKILL.md",
+          "source": "skills/gsap-scrolltrigger/SKILL.md"
+        },
+        {
+          "id": "gsap-timeline",
+          "sourceId": "gsap-timeline",
+          "entry": ".opencode/skills/greensock/gsap-timeline/SKILL.md",
+          "source": "skills/gsap-timeline/SKILL.md"
+        },
+        {
+          "id": "gsap-utils",
+          "sourceId": "gsap-utils",
+          "entry": ".opencode/skills/greensock/gsap-utils/SKILL.md",
+          "source": "skills/gsap-utils/SKILL.md"
+        }
+      ],
+      "files": [
+        {
+          "source": "LICENSE",
+          "installed": ".opencode/skills/greensock/LICENSE",
+          "sha256": "51b04b06556662dd817e8f4aa6d06bc7139dc73739e1319a7233cfde3e147b90"
+        },
+        {
+          "source": "skills/gsap-core/SKILL.md",
+          "installed": ".opencode/skills/greensock/gsap-core/SKILL.md",
+          "sha256": "3887b47e050ab5afbe2a9a820f23d39fa02ab785e06a343be44c6f91d84d12b3"
+        },
+        {
+          "source": "skills/gsap-frameworks/SKILL.md",
+          "installed": ".opencode/skills/greensock/gsap-frameworks/SKILL.md",
+          "sha256": "842d9d3659ec3ddc8abbdc524708f8facf81f468ac25d0577f48c759c4fa31e6"
+        },
+        {
+          "source": "skills/gsap-performance/SKILL.md",
+          "installed": ".opencode/skills/greensock/gsap-performance/SKILL.md",
+          "sha256": "cb5408d6fba707aabcbfe3320317a14c1f8fca6070074e5261047930f50d441e"
+        },
+        {
+          "source": "skills/gsap-plugins/SKILL.md",
+          "installed": ".opencode/skills/greensock/gsap-plugins/SKILL.md",
+          "sha256": "5838b856c74c07fbc9fa99b6dfd1eee34ea554c3e530c30e0d58014b707d70a4"
+        },
+        {
+          "source": "skills/gsap-react/SKILL.md",
+          "installed": ".opencode/skills/greensock/gsap-react/SKILL.md",
+          "sha256": "88e2a5312b45e8cc7b3c496637ff5bc9af2ae9c925b555c8b235b34cbc989d74"
+        },
+        {
+          "source": "skills/gsap-scrolltrigger/SKILL.md",
+          "installed": ".opencode/skills/greensock/gsap-scrolltrigger/SKILL.md",
+          "sha256": "9351b6666a4749c0740406ea363aaccb99a087ff45cc5e8b99a0f367facf3ef4"
+        },
+        {
+          "source": "skills/gsap-timeline/SKILL.md",
+          "installed": ".opencode/skills/greensock/gsap-timeline/SKILL.md",
+          "sha256": "1a8b0f39cc4be3ed3d834b89672e4ae2f151b901dc3450bebf10bbc45379fe02"
+        },
+        {
+          "source": "skills/gsap-utils/SKILL.md",
+          "installed": ".opencode/skills/greensock/gsap-utils/SKILL.md",
+          "sha256": "1927bcc4ea95b38203404ad5ea1d060b15c4a886c65ae53e885ff1793aabe0ba"
+        },
+        {
+          "source": "skills/llms.txt",
+          "installed": ".opencode/skills/greensock/llms.txt",
+          "sha256": "32dab4bde09bc822ac17ebc49ee2ff87ca8c304a1c6e0509aadde7223f78b42f"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/iart-ai/motion-skills",
+      "commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "skills": [
+        {
+          "id": "animated-infographic",
+          "sourceId": "animated-infographic",
+          "entry": ".opencode/skills/iart/animated-infographic/SKILL.md",
+          "source": "skills/animated-infographic/SKILL.md"
+        },
+        {
+          "id": "animation-principles",
+          "sourceId": "animation-principles",
+          "entry": ".opencode/skills/iart/animation-principles/SKILL.md",
+          "source": "skills/animation-principles/SKILL.md"
+        },
+        {
+          "id": "chart-animation",
+          "sourceId": "chart-animation",
+          "entry": ".opencode/skills/iart/chart-animation/SKILL.md",
+          "source": "skills/chart-animation/SKILL.md"
+        },
+        {
+          "id": "explainer-video",
+          "sourceId": "explainer-video",
+          "entry": ".opencode/skills/iart/explainer-video/SKILL.md",
+          "source": "skills/explainer-video/SKILL.md"
+        },
+        {
+          "id": "javascript-animation",
+          "sourceId": "javascript-animation",
+          "entry": ".opencode/skills/iart/javascript-animation/SKILL.md",
+          "source": "skills/javascript-animation/SKILL.md"
+        },
+        {
+          "id": "lower-thirds",
+          "sourceId": "lower-thirds",
+          "entry": ".opencode/skills/iart/lower-thirds/SKILL.md",
+          "source": "skills/lower-thirds/SKILL.md"
+        },
+        {
+          "id": "motion-art-direction",
+          "sourceId": "motion-art-direction",
+          "entry": ".opencode/skills/iart/motion-art-direction/SKILL.md",
+          "source": "skills/motion-art-direction/SKILL.md"
+        },
+        {
+          "id": "remotion-video",
+          "sourceId": "remotion-video",
+          "entry": ".opencode/skills/iart/remotion-video/SKILL.md",
+          "source": "skills/remotion-video/SKILL.md"
+        },
+        {
+          "id": "repo-launch-video",
+          "sourceId": "repo-launch-video",
+          "entry": ".opencode/skills/iart/repo-launch-video/SKILL.md",
+          "source": "skills/repo-launch-video/SKILL.md"
+        },
+        {
+          "id": "talking-head-b-roll",
+          "sourceId": "talking-head-b-roll",
+          "entry": ".opencode/skills/iart/talking-head-b-roll/SKILL.md",
+          "source": "skills/talking-head-b-roll/SKILL.md"
+        }
+      ],
+      "files": [
+        {
+          "source": "LICENSE",
+          "installed": ".opencode/skills/iart/LICENSE",
+          "sha256": "33d6cd35a20903b5e968a76a1e584a7aeae2c83e3e58ea58ecc50b889b83e668"
+        },
+        {
+          "source": "skills/animated-infographic/README.md",
+          "installed": ".opencode/skills/iart/animated-infographic/README.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "source": "skills/animated-infographic/SKILL.md",
+          "installed": ".opencode/skills/iart/animated-infographic/SKILL.md",
+          "sha256": "154afc178c2ecdcb7f4359cea2a06b8f48615347328b909ed117bbe4c1f0e17b"
+        },
+        {
+          "source": "skills/animated-infographic/references/sequenced-infographic.md",
+          "installed": ".opencode/skills/iart/animated-infographic/references/sequenced-infographic.md",
+          "sha256": "557818b9cdc54ded36a0d29a5c9befda2dd834728526a453010675e87533e7b1"
+        },
+        {
+          "source": "skills/animated-infographic/scripts/README.md",
+          "installed": ".opencode/skills/iart/animated-infographic/scripts/README.md",
+          "sha256": "8f1bb92dfb6c741e74e1b7949a8230b824388bd311ccc47401a24245b0f6d17e"
+        },
+        {
+          "source": "skills/animated-infographic/scripts/contact-sheet.sh",
+          "installed": ".opencode/skills/iart/animated-infographic/scripts/contact-sheet.sh",
+          "sha256": "a3873536da80dbb6724c2a3d462bd60a2ddc03e22dabce73bb0d0f70d4d1a361"
+        },
+        {
+          "source": "skills/animated-infographic/scripts/probe-mp4.sh",
+          "installed": ".opencode/skills/iart/animated-infographic/scripts/probe-mp4.sh",
+          "sha256": "3a1bb8c5d017599e52f4bb49822259257266899ee46028663ba416acccc19e6a"
+        },
+        {
+          "source": "skills/animated-infographic/scripts/seek-shot.sh",
+          "installed": ".opencode/skills/iart/animated-infographic/scripts/seek-shot.sh",
+          "sha256": "4f02b7350669049b2f38c3761e395814be6262d6a12d7fb0a14504af51c9ba7b"
+        },
+        {
+          "source": "skills/animation-principles/README.md",
+          "installed": ".opencode/skills/iart/animation-principles/README.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "source": "skills/animation-principles/SKILL.md",
+          "installed": ".opencode/skills/iart/animation-principles/SKILL.md",
+          "sha256": "21637766f8ae115f427ab086ec903106b3dfa5eac7fdf05d9926e4b557bff892"
+        },
+        {
+          "source": "skills/animation-principles/references/easing-curves.md",
+          "installed": ".opencode/skills/iart/animation-principles/references/easing-curves.md",
+          "sha256": "0eb670fbd2b456f0bc90d52a2ba7365452b3061857cd52dc6ab579422d21b11b"
+        },
+        {
+          "source": "skills/animation-principles/references/easing-graph-editor.md",
+          "installed": ".opencode/skills/iart/animation-principles/references/easing-graph-editor.md",
+          "sha256": "97f8cb0a5488a449850dda02bc6aff9327a97273ac39ca46d7e275673405184d"
+        },
+        {
+          "source": "skills/animation-principles/references/twelve-principles.md",
+          "installed": ".opencode/skills/iart/animation-principles/references/twelve-principles.md",
+          "sha256": "99d8a2133123238e7f483a9c95b0d6c744d863a9f60c0870305a63ad3b1f1459"
+        },
+        {
+          "source": "skills/animation-principles/scripts/README.md",
+          "installed": ".opencode/skills/iart/animation-principles/scripts/README.md",
+          "sha256": "8f1bb92dfb6c741e74e1b7949a8230b824388bd311ccc47401a24245b0f6d17e"
+        },
+        {
+          "source": "skills/animation-principles/scripts/contact-sheet.sh",
+          "installed": ".opencode/skills/iart/animation-principles/scripts/contact-sheet.sh",
+          "sha256": "a3873536da80dbb6724c2a3d462bd60a2ddc03e22dabce73bb0d0f70d4d1a361"
+        },
+        {
+          "source": "skills/animation-principles/scripts/probe-mp4.sh",
+          "installed": ".opencode/skills/iart/animation-principles/scripts/probe-mp4.sh",
+          "sha256": "3a1bb8c5d017599e52f4bb49822259257266899ee46028663ba416acccc19e6a"
+        },
+        {
+          "source": "skills/animation-principles/scripts/seek-shot.sh",
+          "installed": ".opencode/skills/iart/animation-principles/scripts/seek-shot.sh",
+          "sha256": "4f02b7350669049b2f38c3761e395814be6262d6a12d7fb0a14504af51c9ba7b"
+        },
+        {
+          "source": "skills/chart-animation/README.md",
+          "installed": ".opencode/skills/iart/chart-animation/README.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "source": "skills/chart-animation/SKILL.md",
+          "installed": ".opencode/skills/iart/chart-animation/SKILL.md",
+          "sha256": "57c780d5be047db805234440e364f2b98dfcf3cd1259a69ec444f56fd780d0fc"
+        },
+        {
+          "source": "skills/chart-animation/references/bar-chart-race.md",
+          "installed": ".opencode/skills/iart/chart-animation/references/bar-chart-race.md",
+          "sha256": "e04d4f682f7c9a31f2b19c370a52aeaffce7083f47ad8d7f73a2adb060cc96a6"
+        },
+        {
+          "source": "skills/chart-animation/references/data-pipeline.md",
+          "installed": ".opencode/skills/iart/chart-animation/references/data-pipeline.md",
+          "sha256": "334f87676982f7d76004d8a2a9a50cb29c09981f896f53c407adc7ff0e25edba"
+        },
+        {
+          "source": "skills/chart-animation/scripts/README.md",
+          "installed": ".opencode/skills/iart/chart-animation/scripts/README.md",
+          "sha256": "8f1bb92dfb6c741e74e1b7949a8230b824388bd311ccc47401a24245b0f6d17e"
+        },
+        {
+          "source": "skills/chart-animation/scripts/contact-sheet.sh",
+          "installed": ".opencode/skills/iart/chart-animation/scripts/contact-sheet.sh",
+          "sha256": "a3873536da80dbb6724c2a3d462bd60a2ddc03e22dabce73bb0d0f70d4d1a361"
+        },
+        {
+          "source": "skills/chart-animation/scripts/probe-mp4.sh",
+          "installed": ".opencode/skills/iart/chart-animation/scripts/probe-mp4.sh",
+          "sha256": "3a1bb8c5d017599e52f4bb49822259257266899ee46028663ba416acccc19e6a"
+        },
+        {
+          "source": "skills/chart-animation/scripts/seek-shot.sh",
+          "installed": ".opencode/skills/iart/chart-animation/scripts/seek-shot.sh",
+          "sha256": "4f02b7350669049b2f38c3761e395814be6262d6a12d7fb0a14504af51c9ba7b"
+        },
+        {
+          "source": "skills/explainer-video/README.md",
+          "installed": ".opencode/skills/iart/explainer-video/README.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "source": "skills/explainer-video/SKILL.md",
+          "installed": ".opencode/skills/iart/explainer-video/SKILL.md",
+          "sha256": "7f437af294cee889046f30482c688cdad5cd339dd0dbb262bfd5e5396594484a"
+        },
+        {
+          "source": "skills/explainer-video/references/script-to-screen-workflow.md",
+          "installed": ".opencode/skills/iart/explainer-video/references/script-to-screen-workflow.md",
+          "sha256": "becbb2eb2eac62d900c6e03517393daec318ba47906ff5265afd34934b602555"
+        },
+        {
+          "source": "skills/explainer-video/scripts/README.md",
+          "installed": ".opencode/skills/iart/explainer-video/scripts/README.md",
+          "sha256": "8f1bb92dfb6c741e74e1b7949a8230b824388bd311ccc47401a24245b0f6d17e"
+        },
+        {
+          "source": "skills/explainer-video/scripts/contact-sheet.sh",
+          "installed": ".opencode/skills/iart/explainer-video/scripts/contact-sheet.sh",
+          "sha256": "a3873536da80dbb6724c2a3d462bd60a2ddc03e22dabce73bb0d0f70d4d1a361"
+        },
+        {
+          "source": "skills/explainer-video/scripts/probe-mp4.sh",
+          "installed": ".opencode/skills/iart/explainer-video/scripts/probe-mp4.sh",
+          "sha256": "3a1bb8c5d017599e52f4bb49822259257266899ee46028663ba416acccc19e6a"
+        },
+        {
+          "source": "skills/explainer-video/scripts/seek-shot.sh",
+          "installed": ".opencode/skills/iart/explainer-video/scripts/seek-shot.sh",
+          "sha256": "4f02b7350669049b2f38c3761e395814be6262d6a12d7fb0a14504af51c9ba7b"
+        },
+        {
+          "source": "skills/javascript-animation/SKILL.md",
+          "installed": ".opencode/skills/iart/javascript-animation/SKILL.md",
+          "sha256": "38703c26f3820f03a1b5dbad373fac489d8d1fb8edcd590864c1de4ad1fb9c92"
+        },
+        {
+          "source": "skills/javascript-animation/references/character.md",
+          "installed": ".opencode/skills/iart/javascript-animation/references/character.md",
+          "sha256": "104b192db67fe290d33c30ab06066907f10068dace3cf49ee6461c1d3ac188e4"
+        },
+        {
+          "source": "skills/javascript-animation/references/forms.md",
+          "installed": ".opencode/skills/iart/javascript-animation/references/forms.md",
+          "sha256": "6a5c2e0cbc0eff6f93227dfb3a6f0a42f6f1d1afd737e5b3c896697c41dc40d0"
+        },
+        {
+          "source": "skills/javascript-animation/references/qc.md",
+          "installed": ".opencode/skills/iart/javascript-animation/references/qc.md",
+          "sha256": "704b6b603123d99072fa727f56f0cb505e010f4e3fcc594bae6bf1fe2661486d"
+        },
+        {
+          "source": "skills/javascript-animation/references/storyboard.md",
+          "installed": ".opencode/skills/iart/javascript-animation/references/storyboard.md",
+          "sha256": "284f415577ca6b77886e33f8515445e52b16b851cb9411870bca6c0cd10355d0"
+        },
+        {
+          "source": "skills/javascript-animation/references/techniques.md",
+          "installed": ".opencode/skills/iart/javascript-animation/references/techniques.md",
+          "sha256": "1238fb0036ebe6d6269654507b474b5e13f60e3d0003bcda7bc4f11a90d4cbd5"
+        },
+        {
+          "source": "skills/javascript-animation/scripts/asset-audit.mjs",
+          "installed": ".opencode/skills/iart/javascript-animation/scripts/asset-audit.mjs",
+          "sha256": "f57ed9080be1b524f2884b7614aa5bc88aed26d0b09b7cccaa1a6afd05d83735"
+        },
+        {
+          "source": "skills/javascript-animation/scripts/layout-check.mjs",
+          "installed": ".opencode/skills/iart/javascript-animation/scripts/layout-check.mjs",
+          "sha256": "15f75673fa929a42a8c1b836ba29abb48c9e7fefbcdf13d3baeaf7ca6638eb90"
+        },
+        {
+          "source": "skills/javascript-animation/scripts/render.mjs",
+          "installed": ".opencode/skills/iart/javascript-animation/scripts/render.mjs",
+          "sha256": "92fb9ca8094ba997dd5049cd8cac8f8370e4ea38d3a5e9e28ef8549b82d197e0"
+        },
+        {
+          "source": "skills/javascript-animation/templates/starter.html",
+          "installed": ".opencode/skills/iart/javascript-animation/templates/starter.html",
+          "sha256": "efe35c48e61b2097a4ee4c167d64479aa374edc131ae6edf33116d9f42ad16e8"
+        },
+        {
+          "source": "skills/lower-thirds/SKILL.md",
+          "installed": ".opencode/skills/iart/lower-thirds/SKILL.md",
+          "sha256": "754a558116f15eabd639977a3c44c4b1ceb80fcd99c96c30806a19c800e9fa36"
+        },
+        {
+          "source": "skills/lower-thirds/references/delivery.md",
+          "installed": ".opencode/skills/iart/lower-thirds/references/delivery.md",
+          "sha256": "5e524db1dc9945d281167f23604553118a3f650978a6dba9a023eb6942563255"
+        },
+        {
+          "source": "skills/lower-thirds/scripts/render.mjs",
+          "installed": ".opencode/skills/iart/lower-thirds/scripts/render.mjs",
+          "sha256": "1870c7b5b32e2cd4a4addd36e6d55909ea0edd5885a93d57b1a0f262cb6d100f"
+        },
+        {
+          "source": "skills/lower-thirds/templates/lower-third.html",
+          "installed": ".opencode/skills/iart/lower-thirds/templates/lower-third.html",
+          "sha256": "af273b067de553c70314bb325ba9ad2fb89b7b1e635a2078a6981fbc913ddc75"
+        },
+        {
+          "source": "skills/motion-art-direction/README.md",
+          "installed": ".opencode/skills/iart/motion-art-direction/README.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "source": "skills/motion-art-direction/SKILL.md",
+          "installed": ".opencode/skills/iart/motion-art-direction/SKILL.md",
+          "sha256": "0337edf7c93b8e130bd7658e3d43f546c46f333cacbb2bb970613d65d340c5de"
+        },
+        {
+          "source": "skills/motion-art-direction/references/direction-playbook.md",
+          "installed": ".opencode/skills/iart/motion-art-direction/references/direction-playbook.md",
+          "sha256": "e6a8df5b34fc70ae67f8940e28629fb40acc05baba911a0db8fbc2ffbf75099b"
+        },
+        {
+          "source": "skills/motion-art-direction/scripts/README.md",
+          "installed": ".opencode/skills/iart/motion-art-direction/scripts/README.md",
+          "sha256": "8f1bb92dfb6c741e74e1b7949a8230b824388bd311ccc47401a24245b0f6d17e"
+        },
+        {
+          "source": "skills/motion-art-direction/scripts/contact-sheet.sh",
+          "installed": ".opencode/skills/iart/motion-art-direction/scripts/contact-sheet.sh",
+          "sha256": "a3873536da80dbb6724c2a3d462bd60a2ddc03e22dabce73bb0d0f70d4d1a361"
+        },
+        {
+          "source": "skills/motion-art-direction/scripts/probe-mp4.sh",
+          "installed": ".opencode/skills/iart/motion-art-direction/scripts/probe-mp4.sh",
+          "sha256": "3a1bb8c5d017599e52f4bb49822259257266899ee46028663ba416acccc19e6a"
+        },
+        {
+          "source": "skills/motion-art-direction/scripts/seek-shot.sh",
+          "installed": ".opencode/skills/iart/motion-art-direction/scripts/seek-shot.sh",
+          "sha256": "4f02b7350669049b2f38c3761e395814be6262d6a12d7fb0a14504af51c9ba7b"
+        },
+        {
+          "source": "skills/remotion-video/README.md",
+          "installed": ".opencode/skills/iart/remotion-video/README.md",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "source": "skills/remotion-video/SKILL.md",
+          "installed": ".opencode/skills/iart/remotion-video/SKILL.md",
+          "sha256": "38bb92129bd39024bf61e7a0293f40eb141cbbd662c409888e1c5b710597172d"
+        },
+        {
+          "source": "skills/remotion-video/references/api-and-patterns.md",
+          "installed": ".opencode/skills/iart/remotion-video/references/api-and-patterns.md",
+          "sha256": "e65e976bdd1988c4b03480566ce7ef9459b85bd15e62b0f39b77fb0389eab3ad"
+        },
+        {
+          "source": "skills/remotion-video/scripts/README.md",
+          "installed": ".opencode/skills/iart/remotion-video/scripts/README.md",
+          "sha256": "8f1bb92dfb6c741e74e1b7949a8230b824388bd311ccc47401a24245b0f6d17e"
+        },
+        {
+          "source": "skills/remotion-video/scripts/contact-sheet.sh",
+          "installed": ".opencode/skills/iart/remotion-video/scripts/contact-sheet.sh",
+          "sha256": "a3873536da80dbb6724c2a3d462bd60a2ddc03e22dabce73bb0d0f70d4d1a361"
+        },
+        {
+          "source": "skills/remotion-video/scripts/probe-mp4.sh",
+          "installed": ".opencode/skills/iart/remotion-video/scripts/probe-mp4.sh",
+          "sha256": "3a1bb8c5d017599e52f4bb49822259257266899ee46028663ba416acccc19e6a"
+        },
+        {
+          "source": "skills/remotion-video/scripts/seek-shot.sh",
+          "installed": ".opencode/skills/iart/remotion-video/scripts/seek-shot.sh",
+          "sha256": "4f02b7350669049b2f38c3761e395814be6262d6a12d7fb0a14504af51c9ba7b"
+        },
+        {
+          "source": "skills/repo-launch-video/SKILL.md",
+          "installed": ".opencode/skills/iart/repo-launch-video/SKILL.md",
+          "sha256": "b1f9eddf3bba74013759ec5be4945605b8b6d364086f803b31ffe5e0cf06eb09"
+        },
+        {
+          "source": "skills/repo-launch-video/scripts/README.md",
+          "installed": ".opencode/skills/iart/repo-launch-video/scripts/README.md",
+          "sha256": "8f1bb92dfb6c741e74e1b7949a8230b824388bd311ccc47401a24245b0f6d17e"
+        },
+        {
+          "source": "skills/repo-launch-video/scripts/contact-sheet.sh",
+          "installed": ".opencode/skills/iart/repo-launch-video/scripts/contact-sheet.sh",
+          "sha256": "a3873536da80dbb6724c2a3d462bd60a2ddc03e22dabce73bb0d0f70d4d1a361"
+        },
+        {
+          "source": "skills/repo-launch-video/scripts/probe-mp4.sh",
+          "installed": ".opencode/skills/iart/repo-launch-video/scripts/probe-mp4.sh",
+          "sha256": "3a1bb8c5d017599e52f4bb49822259257266899ee46028663ba416acccc19e6a"
+        },
+        {
+          "source": "skills/repo-launch-video/scripts/seek-shot.sh",
+          "installed": ".opencode/skills/iart/repo-launch-video/scripts/seek-shot.sh",
+          "sha256": "4f02b7350669049b2f38c3761e395814be6262d6a12d7fb0a14504af51c9ba7b"
+        },
+        {
+          "source": "skills/talking-head-b-roll/SKILL.md",
+          "installed": ".opencode/skills/iart/talking-head-b-roll/SKILL.md",
+          "sha256": "6b300bc9c8b6d1bfebc23571b1fa3186187c07fbb085399323ecf0bdebbe7b88"
+        },
+        {
+          "source": "skills/talking-head-b-roll/scripts/compare-timing.py",
+          "installed": ".opencode/skills/iart/talking-head-b-roll/scripts/compare-timing.py",
+          "sha256": "6d5ba01a86bb988eaddac6ed8bd9e2acbb1deaf16abe84de890e6e4fd8c592e9"
+        },
+        {
+          "source": "skills/talking-head-b-roll/scripts/render.mjs",
+          "installed": ".opencode/skills/iart/talking-head-b-roll/scripts/render.mjs",
+          "sha256": "6b396f34978b2edf0af235048759215f893f493e8006c56bc4461f6794a9a4d9"
+        },
+        {
+          "source": "skills/talking-head-b-roll/scripts/timing.test.mjs",
+          "installed": ".opencode/skills/iart/talking-head-b-roll/scripts/timing.test.mjs",
+          "sha256": "429d8d70fe7bb2b831398cc02404c9d9912ab5f97095b9c10e8b8ee255db7e9f"
+        },
+        {
+          "source": "skills/talking-head-b-roll/scripts/transcribe.mjs",
+          "installed": ".opencode/skills/iart/talking-head-b-roll/scripts/transcribe.mjs",
+          "sha256": "17d1855b5996fcbf002aaf27cf498e6dd14f36cf9314ec35675670538e5f8820"
+        },
+        {
+          "source": "skills/talking-head-b-roll/templates/b-roll.html",
+          "installed": ".opencode/skills/iart/talking-head-b-roll/templates/b-roll.html",
+          "sha256": "c1d64916977ae80d59dd4ec48ded722af3e4d7bae6f2d9959f64b479224a6cd9"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/cth9191/animate",
+      "commit": "7e5eb56feb2dd573f890e1b7b34748af43d58263",
+      "skills": [
+        {
+          "id": "cth9191-animate",
+          "sourceId": "animate",
+          "entry": ".opencode/skills/cth9191-animate/SKILL.md",
+          "source": "plugins/animate/skills/animate/SKILL.md"
+        }
+      ],
+      "files": [
+        {
+          "source": "LICENSE",
+          "installed": ".opencode/skills/cth9191-animate/LICENSE",
+          "sha256": "fe0cbecb2244c397885aae6962df8a0b7d43805d663ee9cda344d05b87bd8625"
+        },
+        {
+          "source": "plugins/animate/skills/animate/SKILL.md",
+          "installed": ".opencode/skills/cth9191-animate/SKILL.md",
+          "sha256": "1208ee4ab2458a4831a9816950cdba25d3869cbbd6a795c4fded995f88bc0761"
+        },
+        {
+          "source": "plugins/animate/skills/animate/craft.md",
+          "installed": ".opencode/skills/cth9191-animate/craft.md",
+          "sha256": "7bf4ec7fc81316a5d7d7fb67d8dc025118dc38ae6eaadc57df8fd411bcffe27e"
+        },
+        {
+          "source": "plugins/animate/skills/animate/examples/history-of-ai/brief.md",
+          "installed": ".opencode/skills/cth9191-animate/examples/history-of-ai/brief.md",
+          "sha256": "c4f2b3d295aeed783fd753884fa0931cf53916d9a77a1fb358145759aeae271a"
+        },
+        {
+          "source": "plugins/animate/skills/animate/examples/history-of-ai/piece.json",
+          "installed": ".opencode/skills/cth9191-animate/examples/history-of-ai/piece.json",
+          "sha256": "9ae0bdce90e1c310022c24d3014ed7aaee2e1cf8a6ab7e6a2c5201d3370ebdc2"
+        },
+        {
+          "source": "plugins/animate/skills/animate/examples/history-of-ai/src/bridges.js",
+          "installed": ".opencode/skills/cth9191-animate/examples/history-of-ai/src/bridges.js",
+          "sha256": "157bafdd047fbc57630c6115542be693e76b6617706b873f0f9358c842a1cb8c"
+        },
+        {
+          "source": "plugins/animate/skills/animate/examples/history-of-ai/src/head.html",
+          "installed": ".opencode/skills/cth9191-animate/examples/history-of-ai/src/head.html",
+          "sha256": "fe07e4b3733782e16edefb96ecea4543c2255ea3d7c88e5de28a25a151edc1ba"
+        },
+        {
+          "source": "plugins/animate/skills/animate/examples/history-of-ai/src/scenes.js",
+          "installed": ".opencode/skills/cth9191-animate/examples/history-of-ai/src/scenes.js",
+          "sha256": "fee87f87f0d38277d039b4c35aaf8345a98d9215fc91de81a199d72d716dea96"
+        },
+        {
+          "source": "plugins/animate/skills/animate/examples/history-of-ai/src/score.js",
+          "installed": ".opencode/skills/cth9191-animate/examples/history-of-ai/src/score.js",
+          "sha256": "13dd29680a040b5eb18b3a4077a1e82d70fc0363cb8c28eaf3133b5b860ebf24"
+        },
+        {
+          "source": "plugins/animate/skills/animate/grammar/FORMATS.md",
+          "installed": ".opencode/skills/cth9191-animate/grammar/FORMATS.md",
+          "sha256": "a4d028dfe78e1dda89b9508a156c65582461379256ca959e277b58522f7bf328"
+        },
+        {
+          "source": "plugins/animate/skills/animate/grammar/FRAME.md",
+          "installed": ".opencode/skills/cth9191-animate/grammar/FRAME.md",
+          "sha256": "54f27f1cc5b61b2c97210b75f059d523b5cfb35ce90ab09f70857a9d96577665"
+        },
+        {
+          "source": "plugins/animate/skills/animate/grammar/STORY.md",
+          "installed": ".opencode/skills/cth9191-animate/grammar/STORY.md",
+          "sha256": "33f8fa0d2f6da78e9df1825ecabc7186f5a01f676328c165bbfe1cacb3646772"
+        },
+        {
+          "source": "plugins/animate/skills/animate/intake.md",
+          "installed": ".opencode/skills/cth9191-animate/intake.md",
+          "sha256": "a5408cce5e2117c899fef6b329e670d060d72f844c81883333d96fa9ca6917c7"
+        },
+        {
+          "source": "plugins/animate/skills/animate/kit/board.js",
+          "installed": ".opencode/skills/cth9191-animate/kit/board.js",
+          "sha256": "b4245796208eba9d44dbdccae9af70d4857741631d6f0aeaef4ffb0674fb266b"
+        },
+        {
+          "source": "plugins/animate/skills/animate/kit/core.js",
+          "installed": ".opencode/skills/cth9191-animate/kit/core.js",
+          "sha256": "d791e21cdc1396d20bd7f1507a34693c64be9220a0d996cc4688149554967fc9"
+        },
+        {
+          "source": "plugins/animate/skills/animate/kit/morph.js",
+          "installed": ".opencode/skills/cth9191-animate/kit/morph.js",
+          "sha256": "08d1427f6b2044dedcca4487d92cc6f67a176834b6e9d020aca146ef1813209d"
+        },
+        {
+          "source": "plugins/animate/skills/animate/kit/score-head.js",
+          "installed": ".opencode/skills/cth9191-animate/kit/score-head.js",
+          "sha256": "2dc73db24872366c7225f734761629712ab354edf5af5c1e8302e7fed47a0262"
+        },
+        {
+          "source": "plugins/animate/skills/animate/kit/score-tail.js",
+          "installed": ".opencode/skills/cth9191-animate/kit/score-tail.js",
+          "sha256": "554c065624508bf23fcc0a55581c1ebf3a92df461b72a8ed115dd1defbca9f3e"
+        },
+        {
+          "source": "plugins/animate/skills/animate/new-style.md",
+          "installed": ".opencode/skills/cth9191-animate/new-style.md",
+          "sha256": "4ef30cf187ff1b1b3f501670b663396c44ce283d026e1cea76ef44899d9f2d2c"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/README.md",
+          "installed": ".opencode/skills/cth9191-animate/styles/README.md",
+          "sha256": "4211463f82c631d859ca304dc9c0d325835ba5ba479b761d6f02f03421142fb5"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/crosshatch/STYLE.md",
+          "installed": ".opencode/skills/cth9191-animate/styles/crosshatch/STYLE.md",
+          "sha256": "97a3cdfd418e9de66914708e9fd9b03cb20acb1b8ac0f327e46830f9b3937a82"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/crosshatch/demo/piece.json",
+          "installed": ".opencode/skills/cth9191-animate/styles/crosshatch/demo/piece.json",
+          "sha256": "c21ae6c28b72374a9020d906297f4dbbc3be105f286f87f18fe894f3849e5c63"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/crosshatch/demo/src/bridges.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/crosshatch/demo/src/bridges.js",
+          "sha256": "1cc6db03d883f917074f859eeedbb0fa76d9d3e3429c1d8b80b4dbddeb52f423"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/crosshatch/demo/src/head.html",
+          "installed": ".opencode/skills/cth9191-animate/styles/crosshatch/demo/src/head.html",
+          "sha256": "e514511bc44ea4e19e0845899a1129fe37e209d02aca8e26eddd63b9ddac010a"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/crosshatch/demo/src/scenes.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/crosshatch/demo/src/scenes.js",
+          "sha256": "98ec5309ab5b44ba31e503ccbe27d5960985f41d67db915e78ea0377646a199a"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/crosshatch/demo/src/score.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/crosshatch/demo/src/score.js",
+          "sha256": "b03ca36aa207cfbe330c1d1f2fea3b8c0bcc1c013a5ac62f93a3b780dec45ee7"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/crosshatch/kit.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/crosshatch/kit.js",
+          "sha256": "a8c051c840e5a12c94984d37a9fa5db6be40938853197237d7f740312121822a"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/crosshatch/sample.png",
+          "installed": ".opencode/skills/cth9191-animate/styles/crosshatch/sample.png",
+          "sha256": "6a6c8445cc58eeeef43a88bef6631ef294fe935927c39e7b14b9ed72f56a42d0"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/cut-paper/STYLE.md",
+          "installed": ".opencode/skills/cth9191-animate/styles/cut-paper/STYLE.md",
+          "sha256": "84a706921678d0288be4500efd5ca8170427333a4849b4848bf75ebad7603a6a"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/cut-paper/demo/piece.json",
+          "installed": ".opencode/skills/cth9191-animate/styles/cut-paper/demo/piece.json",
+          "sha256": "498b17360f27fd65a5cddd6513584c8f3e5e91a18a758f4d6f26eb6a7d9a3a3d"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/cut-paper/demo/src/bridges.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/cut-paper/demo/src/bridges.js",
+          "sha256": "5b3ee1d625c8f165b069380bc5a32fef8a00b93783f881be37f97b4d31c0486a"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/cut-paper/demo/src/head.html",
+          "installed": ".opencode/skills/cth9191-animate/styles/cut-paper/demo/src/head.html",
+          "sha256": "2daa7df2a77528855a1bda2e9d3eb28066538cc55fd11cad6e5eb29e0d6b637f"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/cut-paper/demo/src/scenes.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/cut-paper/demo/src/scenes.js",
+          "sha256": "17b3b6b938fc9d87cee6f558a8835f01bdefc17512d69b1e0d64e974fab9c831"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/cut-paper/demo/src/score.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/cut-paper/demo/src/score.js",
+          "sha256": "5d2ef0d070179a0d72d1a16793179d920090e16f6d2e4ddd4584e62b18ee6454"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/cut-paper/kit.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/cut-paper/kit.js",
+          "sha256": "f5791c4b6481407d4eba0eab69eca35d227481816b384967f6adf86c1ccd1a1e"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/cut-paper/sample.png",
+          "installed": ".opencode/skills/cth9191-animate/styles/cut-paper/sample.png",
+          "sha256": "378e45dadf1a42b9a6e96b6eddc7452ed1239f4da58aa77453c73ebd1ef45f4f"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/isometric/STYLE.md",
+          "installed": ".opencode/skills/cth9191-animate/styles/isometric/STYLE.md",
+          "sha256": "ce4d7cfdb19620abf0dd63da2f7ff88c89987042da4950d87403189f4c411095"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/isometric/demo-dark/dark.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/isometric/demo-dark/dark.js",
+          "sha256": "b5e3027340ffbd34d908c086afad8941d8b9fa62513a9be032e1a3e2d7456c77"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/isometric/demo-dark/piece.json",
+          "installed": ".opencode/skills/cth9191-animate/styles/isometric/demo-dark/piece.json",
+          "sha256": "daaa90deabc1ed2e1d0dfeb857ec41ab970dc503e331e2e0a19203d7e61592e7"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/isometric/demo/piece.json",
+          "installed": ".opencode/skills/cth9191-animate/styles/isometric/demo/piece.json",
+          "sha256": "32af19a37f7a93902f8cfbbdcb789f3158f1a274e8e2641784f3b9f741f272af"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/isometric/demo/src/bridges.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/isometric/demo/src/bridges.js",
+          "sha256": "a05964cb61d668491cd1f7152c3ab29df31b519d88578752e90585b8db7107df"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/isometric/demo/src/head.html",
+          "installed": ".opencode/skills/cth9191-animate/styles/isometric/demo/src/head.html",
+          "sha256": "1ef884579bd8366cdeb36e0dbdead04433aba1d5a67a36d6fa2dc00863c08fe3"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/isometric/demo/src/scenes.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/isometric/demo/src/scenes.js",
+          "sha256": "96aeb3f37611c1db78b6eda8064a5a20018224d7a53d105d3d1b9895668604a4"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/isometric/demo/src/score.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/isometric/demo/src/score.js",
+          "sha256": "30b29803a36fedde86046c7b026ea20167f438349c54f6d1eb60a68bccd358f4"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/isometric/kit.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/isometric/kit.js",
+          "sha256": "80de9daeec940abd0eb25a9fb865df328b477a41301099b6a61e50a5a4f7f37e"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/isometric/sample.png",
+          "installed": ".opencode/skills/cth9191-animate/styles/isometric/sample.png",
+          "sha256": "98f67dd5780a43c4e409b2fbe0062028013f252e22065dcc865b871e52ea02a4"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/math/STYLE.md",
+          "installed": ".opencode/skills/cth9191-animate/styles/math/STYLE.md",
+          "sha256": "28814f02d829e504ceb9bdfcfad123067b764fcba05588a10bc3215d6ca11ba2"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/math/demo/piece.json",
+          "installed": ".opencode/skills/cth9191-animate/styles/math/demo/piece.json",
+          "sha256": "941241e609880880383086637b704e7a1cd94387f064beea39299aaebc1daec7"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/math/demo/src/bridges.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/math/demo/src/bridges.js",
+          "sha256": "8c0dac6b99175c84462edffa9150c34840abca43cb27a62603eb4d392789ba10"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/math/demo/src/head.html",
+          "installed": ".opencode/skills/cth9191-animate/styles/math/demo/src/head.html",
+          "sha256": "b8435007c3b9217d622f0969604bb31d7b18bca7130163ff0393d50fbe068739"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/math/demo/src/scenes.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/math/demo/src/scenes.js",
+          "sha256": "1be3ad658cc47827ae4f886d506b76551b51bcb96deb6d2be470b7cde8301034"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/math/demo/src/score.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/math/demo/src/score.js",
+          "sha256": "18949ceb8efb7a2f1bb3f2d954241648968e05159fae2a4060b800b481929b62"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/math/kit.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/math/kit.js",
+          "sha256": "314522b839515ef2ef4f98d4576a85acf12a9e954b73b9cd73a5a0341f14860e"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/math/sample.png",
+          "installed": ".opencode/skills/cth9191-animate/styles/math/sample.png",
+          "sha256": "133d4f1ff778fcb7fd70d3e9b48a14f94b3b5f4e96f77bf40883c475ee86443a"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/pixel/STYLE.md",
+          "installed": ".opencode/skills/cth9191-animate/styles/pixel/STYLE.md",
+          "sha256": "58712dbbb7628e486d943fcb4ce6a89abd5de0e545e123e5483abeaf792395ca"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/pixel/demo/piece.json",
+          "installed": ".opencode/skills/cth9191-animate/styles/pixel/demo/piece.json",
+          "sha256": "ac47a6cdd3ae71ce76d7df737d7ee5f1d4d9b15b0591498184923a9c0a2b1c9e"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/pixel/demo/src/bridges.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/pixel/demo/src/bridges.js",
+          "sha256": "7368810fe8c7f14bd5f10a2f803bbd3a67bc723fc36bf54a650d04030b9dfb95"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/pixel/demo/src/head.html",
+          "installed": ".opencode/skills/cth9191-animate/styles/pixel/demo/src/head.html",
+          "sha256": "34cc43e5f0844628c7a19d3f7f665ce1c6feb93b5d826f360d42d6802b5d2b75"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/pixel/demo/src/scenes.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/pixel/demo/src/scenes.js",
+          "sha256": "e262ff298cae03bb706a017959fe1aa75ef8ae2eda168adb07927c8c14d196e9"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/pixel/demo/src/score.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/pixel/demo/src/score.js",
+          "sha256": "c090864e79a91425e0ecefb71b86161a89f1257d3b34068f451e91ef9ab3c3c5"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/pixel/kit.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/pixel/kit.js",
+          "sha256": "f5578749601de7b76c0572e65607d04e9233a7ae99ccd34d438d6dfd6b8806e2"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/pixel/sample.png",
+          "installed": ".opencode/skills/cth9191-animate/styles/pixel/sample.png",
+          "sha256": "78db9a4fadc0b89496305a0c91011759e68ad67b2e2aff0f1dd50a1576f5f1f9"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/riso/STYLE.md",
+          "installed": ".opencode/skills/cth9191-animate/styles/riso/STYLE.md",
+          "sha256": "89eaf579f69496e979e1b985a37fa9f52e0932a874b27cdc0cebec5d787947fe"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/riso/demo/piece.json",
+          "installed": ".opencode/skills/cth9191-animate/styles/riso/demo/piece.json",
+          "sha256": "1aea3bee103a28d182a113e039b66014797ea93c6a3418ce63acbcbb663c123a"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/riso/demo/src/bridges.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/riso/demo/src/bridges.js",
+          "sha256": "4551788f7c5d3c1a82da4a8fe904ec3bf6d6df96fbb368f7418ce0c0f34661f7"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/riso/demo/src/head.html",
+          "installed": ".opencode/skills/cth9191-animate/styles/riso/demo/src/head.html",
+          "sha256": "cc99611f91cfd8593a31cd224f748748a89cd827d8b25bb920a3d404b64f1473"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/riso/demo/src/scenes.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/riso/demo/src/scenes.js",
+          "sha256": "086510b88e417fc6a77fb8dd807956bd7424f3965bf3e376d89314afb80851ac"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/riso/demo/src/score.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/riso/demo/src/score.js",
+          "sha256": "8d254e04be626b5f5db548d011be43045c7f755bd3a9dd1f4687d7b247de45dc"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/riso/kit.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/riso/kit.js",
+          "sha256": "0786f5db98abb592bcb1249b3558a6ff69d1a41afa4005f7b4d185758744791b"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/riso/sample.png",
+          "installed": ".opencode/skills/cth9191-animate/styles/riso/sample.png",
+          "sha256": "288b1932f09e5a57e4d5a1dd1159d62987dc1aa440507b064d344efae273e20c"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/sketchbook/STYLE.md",
+          "installed": ".opencode/skills/cth9191-animate/styles/sketchbook/STYLE.md",
+          "sha256": "3398e03719b6deb2ff68f6f1be52a47e370f1389f8b67be74af0887ad4ac9d5c"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/sketchbook/demo/piece.json",
+          "installed": ".opencode/skills/cth9191-animate/styles/sketchbook/demo/piece.json",
+          "sha256": "c7b45b1673ecc228c16dd6d0f448a21c795c36737abdbc5463be269c778a9741"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/sketchbook/demo/src/bridges.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/sketchbook/demo/src/bridges.js",
+          "sha256": "7924370bde0b4a3a08ccda806cfb686a2805146ca4d06abb849504179b381f29"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/sketchbook/demo/src/head.html",
+          "installed": ".opencode/skills/cth9191-animate/styles/sketchbook/demo/src/head.html",
+          "sha256": "769371c3cc878c5730234e7ef073cf176ba67575b6afb4145bc547f1dc05536b"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/sketchbook/demo/src/scenes.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/sketchbook/demo/src/scenes.js",
+          "sha256": "2d671dc247896a4f10c0bf88de32995b5da52fce12d42741d0d72abf42a35f0c"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/sketchbook/demo/src/score.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/sketchbook/demo/src/score.js",
+          "sha256": "2fd3653e0015b388999fb13169df18eae15cfc4cd2022f0944c6d245a3ea22c6"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/sketchbook/kit.js",
+          "installed": ".opencode/skills/cth9191-animate/styles/sketchbook/kit.js",
+          "sha256": "02ff4694da28f267920ddd5d2b01a9d9314c0fd33d0af679b2a8a1e99c86aca3"
+        },
+        {
+          "source": "plugins/animate/skills/animate/styles/sketchbook/sample.png",
+          "installed": ".opencode/skills/cth9191-animate/styles/sketchbook/sample.png",
+          "sha256": "9aec4681282a744c8b09a17404bced48c0416d3f1888ff85721a42cf32c4f553"
+        },
+        {
+          "source": "plugins/animate/skills/animate/templates/beat-cut/piece.json",
+          "installed": ".opencode/skills/cth9191-animate/templates/beat-cut/piece.json",
+          "sha256": "392e33a9aaeec8180c40aeb421d001f8a39a2853eba8adbabc840133d82fe437"
+        },
+        {
+          "source": "plugins/animate/skills/animate/templates/beat-cut/src/bridges.js",
+          "installed": ".opencode/skills/cth9191-animate/templates/beat-cut/src/bridges.js",
+          "sha256": "50d0853f4f79968f1621adc1267baea70aeb461663d762fa05ac0070def89f56"
+        },
+        {
+          "source": "plugins/animate/skills/animate/templates/beat-cut/src/head.html",
+          "installed": ".opencode/skills/cth9191-animate/templates/beat-cut/src/head.html",
+          "sha256": "37952dc2395377e210ce91047343b3c5fa796df1b931c0e3d040ef4b176995ef"
+        },
+        {
+          "source": "plugins/animate/skills/animate/templates/beat-cut/src/scenes.js",
+          "installed": ".opencode/skills/cth9191-animate/templates/beat-cut/src/scenes.js",
+          "sha256": "cc5e8b8b3296d59867a885434059955a5f971949f3f7a3b916b0da5bcda3bf51"
+        },
+        {
+          "source": "plugins/animate/skills/animate/templates/beat-cut/src/score.js",
+          "installed": ".opencode/skills/cth9191-animate/templates/beat-cut/src/score.js",
+          "sha256": "1f88298b86e8ed28e42a69486c5f4c304b3197e613e5e0842818d1f49b946284"
+        },
+        {
+          "source": "plugins/animate/skills/animate/templates/piece/LOG.md",
+          "installed": ".opencode/skills/cth9191-animate/templates/piece/LOG.md",
+          "sha256": "5aa996b921cc77c336bdab5bb9d58a6478c8df4e161d4e740f47bd56fec12985"
+        },
+        {
+          "source": "plugins/animate/skills/animate/templates/piece/brief.md",
+          "installed": ".opencode/skills/cth9191-animate/templates/piece/brief.md",
+          "sha256": "4c2a0fa85716b8ad56b178c5f98d03fd1227284973482507bcf270243a54d26f"
+        },
+        {
+          "source": "plugins/animate/skills/animate/templates/piece/piece.json",
+          "installed": ".opencode/skills/cth9191-animate/templates/piece/piece.json",
+          "sha256": "4f763beaf3deb651b79bc71cfc18ee966c4bb72ea7a8b4aea8dac7f9bf6a9fc2"
+        },
+        {
+          "source": "plugins/animate/skills/animate/templates/piece/src/bridges.js",
+          "installed": ".opencode/skills/cth9191-animate/templates/piece/src/bridges.js",
+          "sha256": "0c958e758d88e9cbee315e26d208a203ec2bcf2c0f97b3fd2c93e1e9c2b2383b"
+        },
+        {
+          "source": "plugins/animate/skills/animate/templates/piece/src/head.html",
+          "installed": ".opencode/skills/cth9191-animate/templates/piece/src/head.html",
+          "sha256": "787f874220e936456626cf38bec78073c53ecbb47551d64c002c5e4ce9bc6cd6"
+        },
+        {
+          "source": "plugins/animate/skills/animate/templates/piece/src/scenes.js",
+          "installed": ".opencode/skills/cth9191-animate/templates/piece/src/scenes.js",
+          "sha256": "540ead100c55ce17a8a99209c6149084a8ef0dc291b72b59b32e02bc88c19549"
+        },
+        {
+          "source": "plugins/animate/skills/animate/templates/piece/src/score.js",
+          "installed": ".opencode/skills/cth9191-animate/templates/piece/src/score.js",
+          "sha256": "5d2ef0d070179a0d72d1a16793179d920090e16f6d2e4ddd4584e62b18ee6454"
+        },
+        {
+          "source": "plugins/animate/skills/animate/templates/style/kit.js",
+          "installed": ".opencode/skills/cth9191-animate/templates/style/kit.js",
+          "sha256": "d350c393801d5f8a114393a9427f9d4871c97a9b3e7019d3294edead97f86a77"
+        },
+        {
+          "source": "plugins/animate/skills/animate/tools/beats.mjs",
+          "installed": ".opencode/skills/cth9191-animate/tools/beats.mjs",
+          "sha256": "97ccfe3ab2547241d1facc90b43703a643a35cb9c89467c04984f55ff4b5582e"
+        },
+        {
+          "source": "plugins/animate/skills/animate/tools/build.mjs",
+          "installed": ".opencode/skills/cth9191-animate/tools/build.mjs",
+          "sha256": "2209a54a41add2e4da103a0056fd60c994e07f06b2586eca901e0d051cfae202"
+        },
+        {
+          "source": "plugins/animate/skills/animate/tools/capture.mjs",
+          "installed": ".opencode/skills/cth9191-animate/tools/capture.mjs",
+          "sha256": "801db97ec5f6c94e2988a05fa6e625f71d7cadd5eb28761745ea0fa4cf8bb3e1"
+        },
+        {
+          "source": "plugins/animate/skills/animate/tools/compare.mjs",
+          "installed": ".opencode/skills/cth9191-animate/tools/compare.mjs",
+          "sha256": "2eaef479fd44f78ab75e29c9b2f01ea8861909e6b8294559d9b31c5d485f7e1a"
+        },
+        {
+          "source": "plugins/animate/skills/animate/tools/export.mjs",
+          "installed": ".opencode/skills/cth9191-animate/tools/export.mjs",
+          "sha256": "addf2fbe8a6c4ea1bb76544b76b824b4706fcbc04e1e5c251392d03c9f5a2e23"
+        },
+        {
+          "source": "plugins/animate/skills/animate/tools/framehash.mjs",
+          "installed": ".opencode/skills/cth9191-animate/tools/framehash.mjs",
+          "sha256": "ab2a2d1806ef115be08c7721ab0816eb2ea880fd2c5630bdfb1acf6ceb0f49ba"
+        },
+        {
+          "source": "plugins/animate/skills/animate/tools/gallery.mjs",
+          "installed": ".opencode/skills/cth9191-animate/tools/gallery.mjs",
+          "sha256": "620884b520b56be4e292b188949d4d99ddcdeda295d1af02091d69bb405ca293"
+        },
+        {
+          "source": "plugins/animate/skills/animate/tools/gpu.mjs",
+          "installed": ".opencode/skills/cth9191-animate/tools/gpu.mjs",
+          "sha256": "2ca101f6951be4a34519271d1c6166d9e55f385413b62d97e25782af3e73d280"
+        },
+        {
+          "source": "plugins/animate/skills/animate/tools/measure/refs.mjs",
+          "installed": ".opencode/skills/cth9191-animate/tools/measure/refs.mjs",
+          "sha256": "1ab59c2c2b3c10a014f178550826cc9348f8fa6b3b98f1e0137d7104beb1954e"
+        },
+        {
+          "source": "plugins/animate/skills/animate/tools/measure/shotlog.py",
+          "installed": ".opencode/skills/cth9191-animate/tools/measure/shotlog.py",
+          "sha256": "44d4cd254fcaed03f433389208a9aeecfdcc0d185ef0d2fa02456d21843be286"
+        },
+        {
+          "source": "plugins/animate/skills/animate/tools/review.mjs",
+          "installed": ".opencode/skills/cth9191-animate/tools/review.mjs",
+          "sha256": "7e03d692cc647562c03bed715b06e6ec8a7661e74fc5f392a269b04774b2c6ee"
+        },
+        {
+          "source": "plugins/animate/skills/animate/tools/still.mjs",
+          "installed": ".opencode/skills/cth9191-animate/tools/still.mjs",
+          "sha256": "801a6db91d4a1aff99fd1aac7ff94e7c03b7a5f0aa114f719ea1bd7eac879b64"
+        },
+        {
+          "source": "plugins/animate/skills/animate/tools/storyboard.mjs",
+          "installed": ".opencode/skills/cth9191-animate/tools/storyboard.mjs",
+          "sha256": "c8998cd90250c8aac67b5ba58a4ec124b494de61ae3d1273012b552a74875ed9"
+        },
+        {
+          "source": "plugins/animate/skills/animate/tools/textcheck.mjs",
+          "installed": ".opencode/skills/cth9191-animate/tools/textcheck.mjs",
+          "sha256": "2462f31603f72f10e885bc921f11806f35bbf3bdebc12706fcd1f99f289ed991"
+        },
+        {
+          "source": "plugins/animate/skills/animate/tools/tile.mjs",
+          "installed": ".opencode/skills/cth9191-animate/tools/tile.mjs",
+          "sha256": "a9e4bc642db7ba2ad48ab4a62583a12539d2450ade6fcfcc615dfb317038c5e9"
+        },
+        {
+          "source": "plugins/animate/skills/animate/tools/voice.mjs",
+          "installed": ".opencode/skills/cth9191-animate/tools/voice.mjs",
+          "sha256": "123159fdaf3bc587addab6e0166718b90388c71dfa9f1e0c31ecada465b3e81a"
+        },
+        {
+          "source": "plugins/animate/skills/animate/tools/voice_words.py",
+          "installed": ".opencode/skills/cth9191-animate/tools/voice_words.py",
+          "sha256": "e24bdae8ab3432910c932b2ea50c467f1a641f03f832aa7106e8ddbb94747808"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/artemnovitckii/claude-animation-skills",
+      "commit": "e225238a715e5533c0c8f1579eb159a2b849760a",
+      "skills": [
+        {
+          "id": "anthropic",
+          "sourceId": "anthropic",
+          "entry": ".opencode/skills/artem-animation/skills/anthropic/SKILL.md",
+          "source": "skills/anthropic/SKILL.md"
+        },
+        {
+          "id": "breakdown",
+          "sourceId": "breakdown",
+          "entry": ".opencode/skills/artem-animation/skills/breakdown/SKILL.md",
+          "source": "skills/breakdown/SKILL.md"
+        },
+        {
+          "id": "dan-koe",
+          "sourceId": "dan-koe",
+          "entry": ".opencode/skills/artem-animation/skills/dan-koe/SKILL.md",
+          "source": "skills/dan-koe/SKILL.md"
+        },
+        {
+          "id": "graph",
+          "sourceId": "graph",
+          "entry": ".opencode/skills/artem-animation/skills/graph/SKILL.md",
+          "source": "skills/graph/SKILL.md"
+        },
+        {
+          "id": "kurzgesagt",
+          "sourceId": "kurzgesagt",
+          "entry": ".opencode/skills/artem-animation/skills/kurzgesagt/SKILL.md",
+          "source": "skills/kurzgesagt/SKILL.md"
+        },
+        {
+          "id": "low-poly",
+          "sourceId": "low-poly",
+          "entry": ".opencode/skills/artem-animation/skills/low-poly/SKILL.md",
+          "source": "skills/low-poly/SKILL.md"
+        },
+        {
+          "id": "map-route",
+          "sourceId": "map-route",
+          "entry": ".opencode/skills/artem-animation/skills/map-route/SKILL.md",
+          "source": "skills/map-route/SKILL.md"
+        },
+        {
+          "id": "minecraft",
+          "sourceId": "minecraft",
+          "entry": ".opencode/skills/artem-animation/skills/minecraft/SKILL.md",
+          "source": "skills/minecraft/SKILL.md"
+        },
+        {
+          "id": "minimalistic-graphics",
+          "sourceId": "minimalistic-graphics",
+          "entry": ".opencode/skills/artem-animation/skills/minimalistic-graphics/SKILL.md",
+          "source": "skills/minimalistic-graphics/SKILL.md"
+        },
+        {
+          "id": "ps2",
+          "sourceId": "ps2",
+          "entry": ".opencode/skills/artem-animation/skills/ps2/SKILL.md",
+          "source": "skills/ps2/SKILL.md"
+        },
+        {
+          "id": "roblox",
+          "sourceId": "roblox",
+          "entry": ".opencode/skills/artem-animation/skills/roblox/SKILL.md",
+          "source": "skills/roblox/SKILL.md"
+        },
+        {
+          "id": "sims",
+          "sourceId": "sims",
+          "entry": ".opencode/skills/artem-animation/skills/sims/SKILL.md",
+          "source": "skills/sims/SKILL.md"
+        },
+        {
+          "id": "stick-figure",
+          "sourceId": "stick-figure",
+          "entry": ".opencode/skills/artem-animation/skills/stick-figure/SKILL.md",
+          "source": "skills/stick-figure/SKILL.md"
+        },
+        {
+          "id": "vox",
+          "sourceId": "vox",
+          "entry": ".opencode/skills/artem-animation/skills/vox/SKILL.md",
+          "source": "skills/vox/SKILL.md"
+        },
+        {
+          "id": "zach-3d-films",
+          "sourceId": "zach-3d-films",
+          "entry": ".opencode/skills/artem-animation/skills/zach-3d-films/SKILL.md",
+          "source": "skills/zach-3d-films/SKILL.md"
+        },
+        {
+          "id": "zach-d-films",
+          "sourceId": "zach-d-films",
+          "entry": ".opencode/skills/artem-animation/skills/zach-d-films/SKILL.md",
+          "source": "skills/zach-d-films/SKILL.md"
+        }
+      ],
+      "files": [
+        {
+          "source": "LICENSE",
+          "installed": ".opencode/skills/artem-animation/LICENSE",
+          "sha256": "657b29541a91fe86079cfab018559d1c0bf6595ec30a5383f877f034928b21f7"
+        },
+        {
+          "source": "kit/anim.py",
+          "installed": ".opencode/skills/artem-animation/kit/anim.py",
+          "sha256": "dc134fa57754fe4c378c6b0ae3c2c6c801b69839cd7a45632860d4889d7df16d"
+        },
+        {
+          "source": "kit/fonts/Newsreader-500-normal.woff2",
+          "installed": ".opencode/skills/artem-animation/kit/fonts/Newsreader-500-normal.woff2",
+          "sha256": "7ea5caf1a1a1e59245556539d018719d9c9ad4cdf1e103d2a23f82793a9fbb19"
+        },
+        {
+          "source": "kit/fonts/OFL-archivoblack.txt",
+          "installed": ".opencode/skills/artem-animation/kit/fonts/OFL-archivoblack.txt",
+          "sha256": "0fb26ab89765e07fe128bb3d8edc0b843fc658a50742f904f8e55777944569f5"
+        },
+        {
+          "source": "kit/fonts/OFL-inter.txt",
+          "installed": ".opencode/skills/artem-animation/kit/fonts/OFL-inter.txt",
+          "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+        },
+        {
+          "source": "kit/fonts/OFL-intertight.txt",
+          "installed": ".opencode/skills/artem-animation/kit/fonts/OFL-intertight.txt",
+          "sha256": "4fde1e56a50d4632cffcee7df85585274c60765ff893abe6f49da0ca9ab675b8"
+        },
+        {
+          "source": "kit/fonts/OFL-jetbrainsmono.txt",
+          "installed": ".opencode/skills/artem-animation/kit/fonts/OFL-jetbrainsmono.txt",
+          "sha256": "30f0c136e3c88e422d0791acd97238870f9054a9729bc34cf2ff0d4ed8cac4ad"
+        },
+        {
+          "source": "kit/fonts/OFL-montserrat.txt",
+          "installed": ".opencode/skills/artem-animation/kit/fonts/OFL-montserrat.txt",
+          "sha256": "aa47a9d33a0ed60dbc443e33c3506a511fde7191a8351ad1685258f8e879bd27"
+        },
+        {
+          "source": "kit/fonts/OFL-newsreader.txt",
+          "installed": ".opencode/skills/artem-animation/kit/fonts/OFL-newsreader.txt",
+          "sha256": "dc023d82fcc22d58a9d175ca5a3c785f2fac433befe33068b23110233bec44a9"
+        },
+        {
+          "source": "kit/fonts/OFL-pixelifysans.txt",
+          "installed": ".opencode/skills/artem-animation/kit/fonts/OFL-pixelifysans.txt",
+          "sha256": "921ba087e40693958a9b2519d489b8872a894a6f5b1a9bfae37639146c1effe9"
+        },
+        {
+          "source": "kit/fonts/OFL-poppins.txt",
+          "installed": ".opencode/skills/artem-animation/kit/fonts/OFL-poppins.txt",
+          "sha256": "5fafaf2b67f00b5c30e6ee2382d99c68d287f1debc2d17440f517b3b78ad524c"
+        },
+        {
+          "source": "kit/fonts/PixelifySans-700-normal.woff2",
+          "installed": ".opencode/skills/artem-animation/kit/fonts/PixelifySans-700-normal.woff2",
+          "sha256": "0f2216c1b7bf13b775e7b825c15e1c8414f3899cbd4120f275cdc96001a053a0"
+        },
+        {
+          "source": "kit/fonts/archivo-black-400-normal.woff2",
+          "installed": ".opencode/skills/artem-animation/kit/fonts/archivo-black-400-normal.woff2",
+          "sha256": "25f33e61cf995abd6be62931cf03bf427286259177b43618cc410ee0157cfd30"
+        },
+        {
+          "source": "kit/fonts/inter-500-normal.woff2",
+          "installed": ".opencode/skills/artem-animation/kit/fonts/inter-500-normal.woff2",
+          "sha256": "b0e7558f4710a1e255b93e3deefe3aebb19f3bb41c150f685a74d3b1a1c79e87"
+        },
+        {
+          "source": "kit/fonts/inter-600-normal.woff2",
+          "installed": ".opencode/skills/artem-animation/kit/fonts/inter-600-normal.woff2",
+          "sha256": "62553d159189834af73c9a6264704be5b2bee9a08da66a14768d8e5c6ffd2cdb"
+        },
+        {
+          "source": "kit/fonts/inter-700-normal.woff2",
+          "installed": ".opencode/skills/artem-animation/kit/fonts/inter-700-normal.woff2",
+          "sha256": "aac638f7503cebb084ec494cf00f75f7d8260d50c2f4e7820bccabba09626a3a"
+        },
+        {
+          "source": "kit/fonts/inter-tight-latin-700-normal.woff2",
+          "installed": ".opencode/skills/artem-animation/kit/fonts/inter-tight-latin-700-normal.woff2",
+          "sha256": "9c4f02f38678f2628292d66c4f7a1a6a06af7ffac4d279359b09074e7d0f1fe0"
+        },
+        {
+          "source": "kit/fonts/inter-tight-latin-800-normal.woff2",
+          "installed": ".opencode/skills/artem-animation/kit/fonts/inter-tight-latin-800-normal.woff2",
+          "sha256": "b4b4a0877ce8d65c2c194dec15236e4861d3b3c111b3aa3d54fc4efbe6171027"
+        },
+        {
+          "source": "kit/fonts/jetbrains-mono-latin-500-normal.woff2",
+          "installed": ".opencode/skills/artem-animation/kit/fonts/jetbrains-mono-latin-500-normal.woff2",
+          "sha256": "cb182feeed4d798ff6961d3c79f7026279448fca0676438aaecb21f3fc39553a"
+        },
+        {
+          "source": "kit/fonts/montserrat-latin-800-normal.woff2",
+          "installed": ".opencode/skills/artem-animation/kit/fonts/montserrat-latin-800-normal.woff2",
+          "sha256": "5b29b79dd01adcb93488636b8f0c85014d788a3e2e9ce12715c434123f552d24"
+        },
+        {
+          "source": "kit/fonts/poppins-latin-400-normal.woff2",
+          "installed": ".opencode/skills/artem-animation/kit/fonts/poppins-latin-400-normal.woff2",
+          "sha256": "7d93459d86585bfcdbb7e0376056226adb25821ee54b96236fe2123e9560929f"
+        },
+        {
+          "source": "kit/fonts/poppins-latin-500-normal.woff2",
+          "installed": ".opencode/skills/artem-animation/kit/fonts/poppins-latin-500-normal.woff2",
+          "sha256": "cd36de204aca2d5fa263a731f7c20009b5e3d754ba1f1e03c33e93a48f3e7446"
+        },
+        {
+          "source": "kit/fonts/poppins-latin-600-normal.woff2",
+          "installed": ".opencode/skills/artem-animation/kit/fonts/poppins-latin-600-normal.woff2",
+          "sha256": "f4e80d9dfd374d02989b87a27b5ed4cb78fbb177c27f1478e9a8b0afb7513149"
+        },
+        {
+          "source": "kit/package-lock.json",
+          "installed": ".opencode/skills/artem-animation/kit/package-lock.json",
+          "sha256": "1fbeb50d499b17b8b5a7c5c38a019353dd379a76135b360a6566224dffbf057f"
+        },
+        {
+          "source": "kit/package.json",
+          "installed": ".opencode/skills/artem-animation/kit/package.json",
+          "sha256": "8026d2375799b135e87453f6b4e61564b389f9b9cca1cb5d33ec64cf2fb620c6"
+        },
+        {
+          "source": "kit/setup.ps1",
+          "installed": ".opencode/skills/artem-animation/kit/setup.ps1",
+          "sha256": "c4e73da7d23dfbdb73f9bb0cff61d54efcca443435d322ec259caef756ea763c"
+        },
+        {
+          "source": "kit/setup.sh",
+          "installed": ".opencode/skills/artem-animation/kit/setup.sh",
+          "sha256": "1b83059cbaf00da182b3c2cbe35b328a3ad35e53c93980ceee3f4966b20edbef"
+        },
+        {
+          "source": "kit/words.py",
+          "installed": ".opencode/skills/artem-animation/kit/words.py",
+          "sha256": "94720c23ecd2ea4afaa3d1a18fb9ea764652a8e7abc9bd1d3ae0e9ccaf584d02"
+        },
+        {
+          "source": "skills/anthropic/SKILL.md",
+          "installed": ".opencode/skills/artem-animation/skills/anthropic/SKILL.md",
+          "sha256": "0a7e6ba3319cb3ccbcb14f2603905da876532a7456656931f45071cc1f50ab87"
+        },
+        {
+          "source": "skills/anthropic/build.py",
+          "installed": ".opencode/skills/artem-animation/skills/anthropic/build.py",
+          "sha256": "65440fd7fb570a0380b19361274506ce857c772ab565b50609a6c909c9863cf1"
+        },
+        {
+          "source": "skills/anthropic/template.html",
+          "installed": ".opencode/skills/artem-animation/skills/anthropic/template.html",
+          "sha256": "f6b4bdec49e578cd67442b6d831910bd71a8cd2494620af1478e595eade8f53d"
+        },
+        {
+          "source": "skills/breakdown/SKILL.md",
+          "installed": ".opencode/skills/artem-animation/skills/breakdown/SKILL.md",
+          "sha256": "e1062d520e96738f858ed4be6c706fe5933b76070bfafe07f55c07666752f8c8"
+        },
+        {
+          "source": "skills/breakdown/build.py",
+          "installed": ".opencode/skills/artem-animation/skills/breakdown/build.py",
+          "sha256": "bd55bcfe8cc0f58f3b56fc57328b0a8cf7c4415d56d5390ba719307182da613c"
+        },
+        {
+          "source": "skills/breakdown/template.html",
+          "installed": ".opencode/skills/artem-animation/skills/breakdown/template.html",
+          "sha256": "a5cfe01654b5e204bd0cb190781f1e15b2fdc8eed600f85798e98ac24cf5982c"
+        },
+        {
+          "source": "skills/dan-koe/SKILL.md",
+          "installed": ".opencode/skills/artem-animation/skills/dan-koe/SKILL.md",
+          "sha256": "dd9f707a6bb8ff88e235018c1ad3e5c8d07e917ad92ddcd323ee6ba24ca1db26"
+        },
+        {
+          "source": "skills/dan-koe/build.py",
+          "installed": ".opencode/skills/artem-animation/skills/dan-koe/build.py",
+          "sha256": "c71f733c01ef3a4e56682d564ad5f0052fe2ccf82f9bfc8c16b5f833b3673e13"
+        },
+        {
+          "source": "skills/dan-koe/template.html",
+          "installed": ".opencode/skills/artem-animation/skills/dan-koe/template.html",
+          "sha256": "853e26e2c560c045dc6007858b97b5e8c691e279f587e25bccc1bc406ea139c6"
+        },
+        {
+          "source": "skills/graph/SKILL.md",
+          "installed": ".opencode/skills/artem-animation/skills/graph/SKILL.md",
+          "sha256": "38de05a8476445451d9bb71fdc6982aee8478f1f83fcb6a4328a9e3b41d97021"
+        },
+        {
+          "source": "skills/graph/build.py",
+          "installed": ".opencode/skills/artem-animation/skills/graph/build.py",
+          "sha256": "734b3dd038f63045b116a760b7f76cda176f64baeb4032d4270915376d52453c"
+        },
+        {
+          "source": "skills/graph/template.html",
+          "installed": ".opencode/skills/artem-animation/skills/graph/template.html",
+          "sha256": "f8a1427f6c189113d5eba0f4d28c4cbfc2791958b9981cf905854d9bbd74b599"
+        },
+        {
+          "source": "skills/kurzgesagt/SKILL.md",
+          "installed": ".opencode/skills/artem-animation/skills/kurzgesagt/SKILL.md",
+          "sha256": "9e0f556d701fef0303cb3842388bd928f38fe7aec16ee1f54f4b1703e3f144f8"
+        },
+        {
+          "source": "skills/kurzgesagt/build.py",
+          "installed": ".opencode/skills/artem-animation/skills/kurzgesagt/build.py",
+          "sha256": "0fbe5cbe3564b7ef80cfe9aa9caca81b034c535ed5171960f7e671cf8e6b3b3e"
+        },
+        {
+          "source": "skills/kurzgesagt/template.html",
+          "installed": ".opencode/skills/artem-animation/skills/kurzgesagt/template.html",
+          "sha256": "ceffa5eeddfe6c917448b657067c113a2dc3b87964a039072c7093623021e175"
+        },
+        {
+          "source": "skills/low-poly/SKILL.md",
+          "installed": ".opencode/skills/artem-animation/skills/low-poly/SKILL.md",
+          "sha256": "b11b38c17641f28a9f3b3d7bed087601ef01af4239b80f7df1b2465799709652"
+        },
+        {
+          "source": "skills/low-poly/build.py",
+          "installed": ".opencode/skills/artem-animation/skills/low-poly/build.py",
+          "sha256": "396f32ea70f0a4aa1e1d798d9949ac991b194bf8922ca7acb178c1fa805958b7"
+        },
+        {
+          "source": "skills/low-poly/template.html",
+          "installed": ".opencode/skills/artem-animation/skills/low-poly/template.html",
+          "sha256": "80b98c4a66cc050df366e8f23991f16ebfae9220775565403bf1e80fee9cadff"
+        },
+        {
+          "source": "skills/map-route/SKILL.md",
+          "installed": ".opencode/skills/artem-animation/skills/map-route/SKILL.md",
+          "sha256": "4d87472c022889d1a39384ef5629bbb5fa21f35ff0776bd5435eb5980bd0a335"
+        },
+        {
+          "source": "skills/map-route/build.py",
+          "installed": ".opencode/skills/artem-animation/skills/map-route/build.py",
+          "sha256": "2de4db4c146cae9a16767ba64cf7498e9fc38339ff88f169a0223469d2c1301a"
+        },
+        {
+          "source": "skills/map-route/template.html",
+          "installed": ".opencode/skills/artem-animation/skills/map-route/template.html",
+          "sha256": "a86f7faa7eeb82e201fb242c89c32822e72b28a8a59de548d20cda70db34bdc7"
+        },
+        {
+          "source": "skills/minecraft/SKILL.md",
+          "installed": ".opencode/skills/artem-animation/skills/minecraft/SKILL.md",
+          "sha256": "a7a908eb02d505d30ceaf553438cd0c3603254fe71817424c4f94c25ac7a306c"
+        },
+        {
+          "source": "skills/minecraft/build.py",
+          "installed": ".opencode/skills/artem-animation/skills/minecraft/build.py",
+          "sha256": "19c6dc9956b0bf576cd34405fa10be27e6322de183f50e672f7f7825055bcec5"
+        },
+        {
+          "source": "skills/minecraft/template.html",
+          "installed": ".opencode/skills/artem-animation/skills/minecraft/template.html",
+          "sha256": "3bfde1afadf41af8f4fab3add8a2dd4f3e97e390aa6abc55d654c8618f4a6d3b"
+        },
+        {
+          "source": "skills/minimalistic-graphics/SKILL.md",
+          "installed": ".opencode/skills/artem-animation/skills/minimalistic-graphics/SKILL.md",
+          "sha256": "3575fb5c19edca96c1978bebf86f837b4d29e734e63517faa0aa9653a468f73d"
+        },
+        {
+          "source": "skills/minimalistic-graphics/build.py",
+          "installed": ".opencode/skills/artem-animation/skills/minimalistic-graphics/build.py",
+          "sha256": "449c8e728316306acceb2b11ee313cea89563a377b7e8e1deab29ddc07cd047e"
+        },
+        {
+          "source": "skills/minimalistic-graphics/template.html",
+          "installed": ".opencode/skills/artem-animation/skills/minimalistic-graphics/template.html",
+          "sha256": "24edece1fe079f4220683d1be398d61157490275b8c6e1adad9d6a247a62c63c"
+        },
+        {
+          "source": "skills/ps2/SKILL.md",
+          "installed": ".opencode/skills/artem-animation/skills/ps2/SKILL.md",
+          "sha256": "47f96cc6505add0b960961c7ae3f18c09218228ddf42e1ac3168db6d7febb97b"
+        },
+        {
+          "source": "skills/ps2/build.py",
+          "installed": ".opencode/skills/artem-animation/skills/ps2/build.py",
+          "sha256": "d8cdbef63c3607a9c40b1c7ed8d771d417232f6ccce3acf109d700ce8432ad4d"
+        },
+        {
+          "source": "skills/ps2/template.html",
+          "installed": ".opencode/skills/artem-animation/skills/ps2/template.html",
+          "sha256": "26d547baba01bd972bfb760a9189f30098247c4a22dd2a967319f48abf6c5705"
+        },
+        {
+          "source": "skills/roblox/SKILL.md",
+          "installed": ".opencode/skills/artem-animation/skills/roblox/SKILL.md",
+          "sha256": "61b35dbc1c3fb2b80a4543dfe56841edccd63585f8a7ca5c688190c3e5f2824e"
+        },
+        {
+          "source": "skills/roblox/build.py",
+          "installed": ".opencode/skills/artem-animation/skills/roblox/build.py",
+          "sha256": "641085f5f425ee2ce553bef1a8cf0c1459693b049c03de138bd9906527734293"
+        },
+        {
+          "source": "skills/roblox/template.html",
+          "installed": ".opencode/skills/artem-animation/skills/roblox/template.html",
+          "sha256": "fdc0b7f67cb0574a72710a989185dd88bc733fa84b845128fdf86d35ccf6604e"
+        },
+        {
+          "source": "skills/sims/SKILL.md",
+          "installed": ".opencode/skills/artem-animation/skills/sims/SKILL.md",
+          "sha256": "53e959f50f22b0a301c2955bce08e1417da956a9319ee85565e28f24c1ff358b"
+        },
+        {
+          "source": "skills/sims/build.py",
+          "installed": ".opencode/skills/artem-animation/skills/sims/build.py",
+          "sha256": "dd0f23c4b1ee6c464ee1ddb9fc0c7f95c96f79f53c2ca95a665b7fa25559ff68"
+        },
+        {
+          "source": "skills/sims/template.html",
+          "installed": ".opencode/skills/artem-animation/skills/sims/template.html",
+          "sha256": "b30a1bac1753f22e8b3393d197475cba625d6ca1ca5aef7d5c53b9f47aeef5bc"
+        },
+        {
+          "source": "skills/stick-figure/SKILL.md",
+          "installed": ".opencode/skills/artem-animation/skills/stick-figure/SKILL.md",
+          "sha256": "1cc1638fb021515e47289e946833198654a9347f81ca582ddddb951f9bc36e4a"
+        },
+        {
+          "source": "skills/stick-figure/engine/make.sh",
+          "installed": ".opencode/skills/artem-animation/skills/stick-figure/engine/make.sh",
+          "sha256": "a5ccb112a8d71aecde3b1fdb9a5c4888f41911df5a64e8a84773bddc85781085"
+        },
+        {
+          "source": "skills/stick-figure/engine/template/audio.py",
+          "installed": ".opencode/skills/artem-animation/skills/stick-figure/engine/template/audio.py",
+          "sha256": "19036792667d3d0e81c5ecda10fef51b7c83622f0611b6fe73947e526035e8b3"
+        },
+        {
+          "source": "skills/stick-figure/engine/template/audio/vo_kokoro.wav",
+          "installed": ".opencode/skills/artem-animation/skills/stick-figure/engine/template/audio/vo_kokoro.wav",
+          "sha256": "9f6e265cf3a5ecb0553850453118426e214b6927813618a8cdb70247d67d99b0"
+        },
+        {
+          "source": "skills/stick-figure/engine/template/audio/words_ref.json",
+          "installed": ".opencode/skills/artem-animation/skills/stick-figure/engine/template/audio/words_ref.json",
+          "sha256": "6e060f13c07c6fca9aac1a2148e916fc7472ab31d6e459b2dd2f89deb3b40bd8"
+        },
+        {
+          "source": "skills/stick-figure/engine/template/captions.json",
+          "installed": ".opencode/skills/artem-animation/skills/stick-figure/engine/template/captions.json",
+          "sha256": "5d2f14c85675fd783197a51a9817d8ce28c5c0a2dc7ac9987214b899623dd16a"
+        },
+        {
+          "source": "skills/stick-figure/engine/template/script.json",
+          "installed": ".opencode/skills/artem-animation/skills/stick-figure/engine/template/script.json",
+          "sha256": "454088dab7c6abe1dbd980562a79dd160053eecbb20018dfd2396e7a2259af45"
+        },
+        {
+          "source": "skills/stick-figure/engine/template/web/chars.js",
+          "installed": ".opencode/skills/artem-animation/skills/stick-figure/engine/template/web/chars.js",
+          "sha256": "d804dee2591025db0636e096c511442811b5b87ce41c5c0f1a3cf3ed80e85170"
+        },
+        {
+          "source": "skills/stick-figure/engine/template/web/env.js",
+          "installed": ".opencode/skills/artem-animation/skills/stick-figure/engine/template/web/env.js",
+          "sha256": "281f8e565515cd314920cf152eb5fccd1b5a91c5915e267b8209b0a56866ad35"
+        },
+        {
+          "source": "skills/stick-figure/engine/template/web/fonts/Lora-Variable.ttf",
+          "installed": ".opencode/skills/artem-animation/skills/stick-figure/engine/template/web/fonts/Lora-Variable.ttf",
+          "sha256": "822a6621ccbe8d97d20ac88c1c41f5615c9c2c202eaa75f272cd452aac6475a7"
+        },
+        {
+          "source": "skills/stick-figure/engine/template/web/fonts/OFL-lora.txt",
+          "installed": ".opencode/skills/artem-animation/skills/stick-figure/engine/template/web/fonts/OFL-lora.txt",
+          "sha256": "bff1e9160cc4bb894123d56542cac194e7960a8b9ef7c52f10617e25853110de"
+        },
+        {
+          "source": "skills/stick-figure/engine/template/web/fonts/OFL-poppins.txt",
+          "installed": ".opencode/skills/artem-animation/skills/stick-figure/engine/template/web/fonts/OFL-poppins.txt",
+          "sha256": "5fafaf2b67f00b5c30e6ee2382d99c68d287f1debc2d17440f517b3b78ad524c"
+        },
+        {
+          "source": "skills/stick-figure/engine/template/web/fonts/Poppins-Bold.ttf",
+          "installed": ".opencode/skills/artem-animation/skills/stick-figure/engine/template/web/fonts/Poppins-Bold.ttf",
+          "sha256": "983676516167748b74de6f4771fb384c664fd913acb8b471122ecacf5da5ea6c"
+        },
+        {
+          "source": "skills/stick-figure/engine/template/web/index.html",
+          "installed": ".opencode/skills/artem-animation/skills/stick-figure/engine/template/web/index.html",
+          "sha256": "77a903aa376209a7a18ba4c5cdf3ef35ec14b04c91dca2ef0fecf0451b04dd92"
+        },
+        {
+          "source": "skills/stick-figure/engine/template/web/lib.js",
+          "installed": ".opencode/skills/artem-animation/skills/stick-figure/engine/template/web/lib.js",
+          "sha256": "3ef5d2b5d08af18dc7c568234cc5884f9fbff6164b72371861deee764a2fa2ec"
+        },
+        {
+          "source": "skills/stick-figure/engine/template/web/main.js",
+          "installed": ".opencode/skills/artem-animation/skills/stick-figure/engine/template/web/main.js",
+          "sha256": "a32521c35be7b1f1051f5796dc662b08cb674a5f9f56133dc6df3bc7bc5e2a1d"
+        },
+        {
+          "source": "skills/stick-figure/engine/template/web/shots.js",
+          "installed": ".opencode/skills/artem-animation/skills/stick-figure/engine/template/web/shots.js",
+          "sha256": "e7acedcdbd4da31791a694253a25b820f1d1f998209d1e6e67fcf1af277d731c"
+        },
+        {
+          "source": "skills/stick-figure/engine/template/web/warp.js",
+          "installed": ".opencode/skills/artem-animation/skills/stick-figure/engine/template/web/warp.js",
+          "sha256": "ea43f7bbb3e42696405c80e5ba033c4aa5211546b3c07f6988e57309c35b15f4"
+        },
+        {
+          "source": "skills/stick-figure/engine/template/web/words.js",
+          "installed": ".opencode/skills/artem-animation/skills/stick-figure/engine/template/web/words.js",
+          "sha256": "fc63f0d9386123b70427d6783fee6614353260d9f5adde72065b2fb3ea8f0a36"
+        },
+        {
+          "source": "skills/stick-figure/engine/tools/align.py",
+          "installed": ".opencode/skills/artem-animation/skills/stick-figure/engine/tools/align.py",
+          "sha256": "ed8c3e3bdb991fa70b33d610bd31a1febc1dd039db9dc2eb68007f4d8dd562e2"
+        },
+        {
+          "source": "skills/stick-figure/engine/tools/render.js",
+          "installed": ".opencode/skills/artem-animation/skills/stick-figure/engine/tools/render.js",
+          "sha256": "3ac1a430467c1df6252a647e4b9a59c63865cff856a57ea4ad647f80c7b37e19"
+        },
+        {
+          "source": "skills/stick-figure/engine/tools/tts_elevenlabs.py",
+          "installed": ".opencode/skills/artem-animation/skills/stick-figure/engine/tools/tts_elevenlabs.py",
+          "sha256": "f03c1a6d6c5f51b030aca1e00771d27f9a56f4de0d51c1a037c95b43aa220468"
+        },
+        {
+          "source": "skills/stick-figure/engine/tools/tts_kokoro.py",
+          "installed": ".opencode/skills/artem-animation/skills/stick-figure/engine/tools/tts_kokoro.py",
+          "sha256": "017ad305f64ef9500a4a8b846cdbf90cc5e5197c9b397395b145871dca0d6666"
+        },
+        {
+          "source": "skills/vox/SKILL.md",
+          "installed": ".opencode/skills/artem-animation/skills/vox/SKILL.md",
+          "sha256": "1bdf441f0c5d7ae2617b3246d210b2a9c9070f06ef0ddb520f2908dcaaa56aa4"
+        },
+        {
+          "source": "skills/vox/build.py",
+          "installed": ".opencode/skills/artem-animation/skills/vox/build.py",
+          "sha256": "a3d7394e77a882a29f9b1b4b2f893facbf1074a94c8feef14de99d2e021ade4e"
+        },
+        {
+          "source": "skills/vox/template.html",
+          "installed": ".opencode/skills/artem-animation/skills/vox/template.html",
+          "sha256": "ee9c5ec258187203c45cf8ffe49021c714fb82f9b48b23ec4e0a4298bd8bab68"
+        },
+        {
+          "source": "skills/vox/world.json",
+          "installed": ".opencode/skills/artem-animation/skills/vox/world.json",
+          "sha256": "5182e157d2fb7cc1b73ec2187787539b225a870935cd049d19cd5ec2a6bf8863"
+        },
+        {
+          "source": "skills/zach-3d-films/SKILL.md",
+          "installed": ".opencode/skills/artem-animation/skills/zach-3d-films/SKILL.md",
+          "sha256": "ea52d0bf0dc3db7720d67d073e8359f42c113f8f201b9b43c918f98f737ea217"
+        },
+        {
+          "source": "skills/zach-d-films/SKILL.md",
+          "installed": ".opencode/skills/artem-animation/skills/zach-d-films/SKILL.md",
+          "sha256": "1810f71362b371229f8ea016b8ca5afa83dd8a8ed34ae0eb4b3d5f465e31b245"
+        },
+        {
+          "source": "skills/zach-d-films/engine/captions.py",
+          "installed": ".opencode/skills/artem-animation/skills/zach-d-films/engine/captions.py",
+          "sha256": "3e2cf1ca40889657523f6a56bd4804cce121d4b5dbb889b8e006b082c764737e"
+        },
+        {
+          "source": "skills/zach-d-films/engine/index.html",
+          "installed": ".opencode/skills/artem-animation/skills/zach-d-films/engine/index.html",
+          "sha256": "1166a7a23155ffa8894170b68248edf1276cffa4cd7479b973dca375913d47a1"
+        },
+        {
+          "source": "skills/zach-d-films/engine/render.mjs",
+          "installed": ".opencode/skills/artem-animation/skills/zach-d-films/engine/render.mjs",
+          "sha256": "fa34d43b4ebf8a0c42485ac4e47cd721087bb0a3a051d8d81b04dd4682f9a055"
+        },
+        {
+          "source": "skills/zach-d-films/engine/src/anim.js",
+          "installed": ".opencode/skills/artem-animation/skills/zach-d-films/engine/src/anim.js",
+          "sha256": "a79b96b3692c34d54bc186209ef6bac36c5ac34b2a954f182b186483d7a6dc49"
+        },
+        {
+          "source": "skills/zach-d-films/engine/src/human.js",
+          "installed": ".opencode/skills/artem-animation/skills/zach-d-films/engine/src/human.js",
+          "sha256": "5d92203e2e2cf1aab7e56b913216f0b41c480e522b3c1046334e91d890b080c8"
+        },
+        {
+          "source": "skills/zach-d-films/engine/src/main.js",
+          "installed": ".opencode/skills/artem-animation/skills/zach-d-films/engine/src/main.js",
+          "sha256": "d705e5218de60c2ab7627ccf44fb525c66928845b7492c29ccfe7764dd835428"
+        },
+        {
+          "source": "skills/zach-d-films/engine/src/materials.js",
+          "installed": ".opencode/skills/artem-animation/skills/zach-d-films/engine/src/materials.js",
+          "sha256": "e761b1ff371a88382928d16bc708d12d8c5151fb46e77895ec32aff015bde4ac"
+        },
+        {
+          "source": "skills/zach-d-films/engine/src/props.js",
+          "installed": ".opencode/skills/artem-animation/skills/zach-d-films/engine/src/props.js",
+          "sha256": "fcea59d3e7de9eb67bcadc585e597f999cd5ec774b91592b45396eee4e9d71af"
+        },
+        {
+          "source": "skills/zach-d-films/engine/src/shots.js",
+          "installed": ".opencode/skills/artem-animation/skills/zach-d-films/engine/src/shots.js",
+          "sha256": "91ee9aeb8c76cf0b6e4551c0cc44bf39c1bb67d79ba6b2f5e3bb1d8c92012954"
+        },
+        {
+          "source": "skills/zach-d-films/engine/src/textures.js",
+          "installed": ".opencode/skills/artem-animation/skills/zach-d-films/engine/src/textures.js",
+          "sha256": "3558d0e2bf8281dbf06cf4727172c2e72cc35fb3d6d6ce3bab1a3462d0ad7751"
+        }
+      ]
+    }
+  ]
+}
