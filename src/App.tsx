@@ -1,124 +1,28 @@
-import { useEffect, useState, useCallback } from 'react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-// Components
-import Loader from './components/Loader'
-import Cursor from './components/Cursor'
-import Header from './components/Header'
-import Hero from './components/Hero'
-import Skills from './components/Skills'
-import Experience from './components/Experience'
-import Work from './components/Work'
-import Stats from './components/Stats'
-import Contact from './components/Contact'
-
-// Styles
-import './styles/global.css'
-
-gsap.registerPlugin(ScrollTrigger)
+import { useRef } from 'react'
+import Navigation from './components/portfolio/Navigation'
+import Opening from './components/portfolio/Opening'
+import Capabilities from './components/portfolio/Capabilities'
+import Journey from './components/portfolio/Journey'
+import Projects from './components/portfolio/Projects'
+import Contact from './components/portfolio/Contact'
+import { usePortfolioMotion } from './hooks/usePortfolioMotion'
+import './styles/applepiee.css'
 
 function App() {
-  const [isLoading, setIsLoading] = useState(true)
-
-  const handleLoaderComplete = useCallback(() => {
-    setIsLoading(false)
-  }, [])
-
-  // Lock scroll during loading
-  useEffect(() => {
-    if (isLoading) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = ''
-    }
-  }, [isLoading])
-
-  // Scroll progress bar and back to top button
-  useEffect(() => {
-    if (isLoading) return
-
-    const updateScrollProgress = () => {
-      const scrollTop = window.scrollY
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight
-      const scrollPercent = (scrollTop / docHeight) * 100
-      const progressBar = document.getElementById('scroll-progress')
-      if (progressBar) {
-        progressBar.style.width = `${scrollPercent}%`
-      }
-
-      const backToTop = document.getElementById('back-to-top')
-      if (backToTop) {
-        if (scrollTop > 500) {
-          backToTop.classList.add('visible')
-        } else {
-          backToTop.classList.remove('visible')
-        }
-      }
-    }
-
-    window.addEventListener('scroll', updateScrollProgress)
-    return () => window.removeEventListener('scroll', updateScrollProgress)
-  }, [isLoading])
-
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    })
-  }
-
+  const main = useRef<HTMLElement>(null)
+  const navigation = usePortfolioMotion(main)
   return (
     <>
-      {/* Scroll Progress Indicator */}
-      <div className="scroll-progress-bar" id="scroll-progress" />
-
-      {/* Custom Cursor - Always rendered to ensure visibility */}
-      <Cursor />
-
-      {/* Loader - dark background overlay that fades out */}
-      {isLoading && <Loader onComplete={handleLoaderComplete} />}
-
-      {/* Header */}
-      {!isLoading && <Header />}
-
-      {/* Grid Background */}
-      <div className="grid-bg" />
-
-      {/* Hero - ALWAYS rendered, block reveals controlled by loader event */}
-      <Hero />
-
-      {/* Content that mounts after loading */}
-      {!isLoading && (
-        <>
-          {/* Scroll Hint */}
-          <div className="scroll-hint" id="scroll-hint">
-            scroll
-          </div>
-
-          {/* Skills Section */}
-          <Skills />
-
-          {/* Experience Section */}
-          <Experience />
-
-          {/* Work Section */}
-          <Work />
-
-          {/* Stats Section */}
-          <Stats />
-
-          {/* Contact Section */}
-          <Contact />
-
-          {/* Back to Top Button */}
-          <button className="back-to-top" id="back-to-top" aria-label="Back to top" onClick={scrollToTop}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M12 19V5M5 12L12 5L19 12" />
-            </svg>
-          </button>
-        </>
-      )}
+      <a className="skip-link" href="#main" onClick={navigation.onAnchorClick}>Skip to content</a>
+      <Navigation navigation={navigation} />
+      <main id="main" ref={main} onClick={navigation.onAnchorClick}>
+        <div className="scroll-progress" aria-hidden="true" />
+        <Opening />
+        <Capabilities />
+        <Journey />
+        <Projects />
+        <Contact />
+      </main>
     </>
   )
 }

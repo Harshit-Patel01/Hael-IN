@@ -1,41 +1,70 @@
-/* ========== CUSTOM CURSOR ========== */
-.cursor {
+/* ============================================================
+   CURSOR
+   Research verdict: NO mix-blend-mode:difference here. Over the
+   cream (#F5F2EC) a white difference-blend lands near-black, but
+   over the signal red (#D6001C) the same white resolves to a
+   cyan-mint (#1FF2D0) — outside the palette entirely. So the
+   cursor is a flat ink ring whose colour is read from the
+   hovered element's data-cursor state. Fully controlled.
+
+   Square, not round. Swiss doesn't round.
+   ============================================================ */
+
+.cursor-dot,
+.cursor-ring {
   position: fixed;
+  top: 0;
+  left: 0;
   pointer-events: none;
-  z-index: 100000;
-  mix-blend-mode: difference;
 }
 
 .cursor-dot {
-  width: 8px;
-  height: 8px;
-  background: var(--cream);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--red);
+  z-index: 100000;
 }
 
 .cursor-ring {
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--cream);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  opacity: 0.5;
-  transition: width 0.3s ease, height 0.3s ease, opacity 0.3s ease, border-color 0.3s ease;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border: 1px solid var(--red);
+  display: grid;
+  place-items: center;
+  z-index: 99999;
 }
 
-.cursor-ring.hover {
-  width: 60px;
-  height: 60px;
-  opacity: 0.8;
-  border-color: var(--primary);
+.cursor-label {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
+  white-space: nowrap;
+  pointer-events: none;
+  line-height: 1;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(-14px);
 }
 
-/* Hide cursor on mobile */
-@media (max-width: 768px) {
-  .cursor,
+/* Ink-surfaced elements invert the ring so it stays legible on dark fills */
+.cursor-ring[data-tone='ink'] {
+  border-color: var(--paper);
+}
+.cursor-ring[data-tone='ink'] .cursor-label { color: var(--paper); }
+
+/* Coarse pointers get the native cursor back */
+@media (pointer: coarse) {
   .cursor-dot,
   .cursor-ring {
     display: none;
+  }
+  body,
+  * {
+    cursor: auto !important;
   }
 }

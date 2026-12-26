@@ -1,354 +1,155 @@
-/* ========== CONTACT SECTION ========== */
-.contact-section {
-  position: sticky;
-  top: 0;
-  z-index: 50; /* Above Stats */
-  min-height: 100vh;
-  /* Removed padding: 8rem 5%; to allow full control via flex/grid */
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--bg-contact);
-  background-color: var(--bg-color); /* Fallback solid color */
-  box-shadow: var(--section-shadow);
-  overflow: hidden; /* Prevent overflow */
-}
+/* ============================================================
+   CONTACT — the close, and the only section that must fit a single
+   screen without scrolling. Everything here is sized against the
+   viewport (svh/vh), not the content: the wordmark is capped by
+   fitTextToWidth's maxVh, and the gaps below absorb the remainder.
+   ============================================================ */
 
-.contact-container {
-  width: 100%;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding-bottom: 3rem;
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
-.contact-wrapper {
+.contact {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  width: 100%;
-  align-items: center;
-  flex: 1; /* Take up available space */
+  gap: clamp(14px, 2.4vh, 32px);
 }
 
-.contact-content {
+.contact__actions {
+  display: grid;
+  gap: clamp(10px, 1.8vh, 22px);
+}
+
+/* The email, set as display type. Magnetic pull is purely visual —
+   the link keeps its normal hit area and its resting focus position. */
+.contact__mail {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
-.contact-header {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.contact-title {
-  font-family: var(--font-heading);
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--gutter);
+  padding-block: clamp(10px, 1.8vh, 20px);
+  border-block-start: 1px solid var(--rule);
+  border-block-end: 1px solid var(--rule);
+  font-family: var(--f-masthead);
   font-weight: 700;
-  line-height: 1;
-}
-
-.contact-title .line-1 {
-  color: var(--cream);
-  opacity: 0;
-  transform: translateX(-50px);
-  display: inline-block;
-}
-
-.contact-title .line-2 {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--primary);
-  opacity: 0;
-  transform: translateX(50px);
-  display: inline-block;
-}
-
-.contact-desc {
-  font-size: 0.95rem;
-  color: var(--cream);
-  opacity: 0.5;
-  max-width: 450px;
-  line-height: 1.8;
-}
-
-/* Contact Grid */
-.contact-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.contact-card {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 1.25rem 1.75rem;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  text-decoration: none;
-  color: var(--cream);
-  transition: all 0.4s ease;
-  max-width: 450px;
-}
-
-.contact-card:hover {
-  background: var(--tag-bg);
-  border-color: var(--primary);
-  transform: translateX(10px);
-}
-
-.contact-card:hover .contact-card-value {
-  color: var(--cream);
-  opacity: 1;
-}
-
-.contact-card-primary {
-  border-left: 3px solid var(--primary);
-}
-
-.contact-card-icon {
-  width: 42px;
-  height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--tag-bg);
-  flex-shrink: 0;
-}
-
-.contact-card-icon svg {
-  width: 20px;
-  height: 20px;
-  color: var(--primary);
-}
-
-.contact-card-content {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  flex: 1;
-}
-
-.contact-card-label {
-  font-size: 0.7rem;
-  color: var(--primary);
+  font-stretch: 62%;
+  font-variation-settings: 'wdth' 62, 'wght' 700;
+  font-size: clamp(1.1rem, 3.4vw, 2.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.015em;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  color: var(--ink);
+  will-change: transform;
+  transition: color 0.24s var(--ease-std);
+}
+.contact__mail:hover { color: var(--red); }
+
+.contact__mail-label {
+  display: inline-block;
+  will-change: transform;
+  /* Break only at sensible points so the condensed face never orphans a row */
+  overflow-wrap: anywhere;
 }
 
-.contact-card-value {
-  font-size: 0.9rem;
-  color: var(--cream);
+.contact__mail-arrow {
+  flex: none;
+  inline-size: clamp(22px, 3vw, 40px);
+  transition: transform 0.4s var(--ease-std);
 }
-
-.contact-card-arrow {
-  width: 16px;
-  height: 16px;
-  opacity: 0.3;
-  transition: all 0.3s ease;
+.contact__mail:hover .contact__mail-arrow {
+  transform: translate(4px, -4px);
 }
+.contact__mail-arrow svg { inline-size: 100%; }
 
-.contact-card:hover .contact-card-arrow {
-  opacity: 1;
-  color: var(--primary);
-  transform: translate(3px, -3px);
+/* Channel rows — the hairline itself is the animated element */
+.contact__channels {
+  display: grid;
+  gap: 0;
 }
-
-/* Contact Socials */
-.contact-socials {
+.contact__channel {
   display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  max-width: 450px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--gutter);
+  padding-block: clamp(7px, 1.2vh, 12px);
+  /* The scaleX reveal needs its own box, so the rule is a pseudo-element
+     rather than a border — a border can't scale independently */
+  position: relative;
+}
+.contact__channel::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--rule-soft);
+}
+.contact__channel-name {
+  font-family: var(--f-display);
+  font-size: clamp(0.95rem, 1.6vw, 1.3rem);
+  font-weight: 800;
+  font-variation-settings: 'wght' 800;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  transition: color 0.2s var(--ease-std);
+  position: relative;
+}
+.contact__channel-name::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  inline-size: 100%;
+  height: 2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s var(--ease-poster);
+}
+.contact__channel:hover .contact__channel-name,
+.contact__channel:focus-visible .contact__channel-name {
+  color: var(--red);
+}
+.contact__channel:hover .contact__channel-name::after,
+.contact__channel:focus-visible .contact__channel-name::after {
+  transform: scaleX(1);
 }
 
-.contact-social {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.8rem 1.2rem;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  text-decoration: none;
-  color: var(--cream);
-  font-size: 0.8rem;
-  transition: all 0.3s ease;
+.contact__channel-handle {
+  font-family: var(--f-data);
+  font-size: var(--step--2);
+  letter-spacing: 0.12em;
+  color: var(--ink-mute);
 }
 
-.contact-social:hover {
-  background: var(--tag-bg);
-  border-color: var(--primary);
-  transform: translateY(-3px);
+/* The closing wordmark — edge-to-edge, a second edition of the
+   masthead. Its font-size is capped to a fraction of the viewport by
+   fitTextToWidth, so it states the ending without eating a screen. */
+.contact__mark {
+  margin-block-start: 0;
+  border-block-start: 1px solid var(--rule);
+  padding-block-start: clamp(10px, 1.8vh, 22px);
+  line-height: 0.78;
+  cursor: pointer;
+  user-select: none;
 }
 
-.contact-social svg {
-  width: 16px;
-  height: 16px;
-  opacity: 0.6;
-  transition: all 0.3s ease;
+.contact__mark-char {
+  display: inline-block;
+  will-change: transform, opacity;
 }
 
-.contact-social:hover svg {
-  opacity: 1;
-  color: var(--primary);
+.contact__mark-clone {
+  position: fixed;
+  margin: 0;
+  pointer-events: none;
+  z-index: 9550;
+  color: var(--ink);
+  will-change: transform, color;
 }
 
-/* Contact Visual */
-.contact-visual {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-}
-
-.contact-visual svg {
-  width: 100%;
-  max-width: 400px; /* Slightly larger */
-  height: auto;
-  opacity: 0.3;
-}
-
-.contact-orbit {
-  transform-origin: center;
-  animation: orbit 25s linear infinite;
-}
-
-.contact-orbit-reverse {
-  transform-origin: center;
-  animation: orbit 18s linear infinite reverse;
-}
-
-.contact-node {
-  animation: nodePulse 3s ease-in-out infinite;
-}
-
-/* Contact Footer Row */
-.contact-footer-row {
+/* Imprint */
+.contact__imprint {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
-  padding-top: 2rem;
-  border-top: 1px solid var(--glass-border);
-  margin-top: auto;
-  width: 100%;
-}
-
-.footer-brand {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.footer-logo {
-  width: 40px;
-  height: 40px;
-  opacity: 0.7;
-  transition: all 0.3s ease;
-}
-
-.footer-brand-text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-
-.footer-name {
-  font-family: var(--font-heading);
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--cream);
-  letter-spacing: 0.2em;
-}
-
-.footer-tagline-new {
-  font-size: 0.6rem;
-  color: var(--primary);
-  opacity: 0.6;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-}
-
-.footer-copyright-group {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.25rem;
-}
-
-.footer-copyright {
-  font-size: 0.7rem;
-  color: var(--primary);
-  opacity: 0.6;
-}
-
-.footer-year-text {
-  font-family: var(--font-heading);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--cream);
-  opacity: 0.6;
-}
-
-/* Responsive */
-@media (max-width: 1024px) {
-  .contact-wrapper {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-  }
-
-  .contact-visual {
-    display: none; /* Hide visual on smaller screens to save space */
-  }
-
-  .contact-container {
-    padding: 6rem 5% 2rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .contact-footer-row {
-    flex-direction: column;
-    align-items: center;
-    gap: 1.5rem;
-    text-align: center;
-  }
-
-  .footer-copyright-group {
-    align-items: center;
-  }
-
-  .contact-socials {
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .contact-social {
-    width: 100%;
-    justify-content: center;
-  }
-}
-
-@media (max-width: 480px) {
-  .contact-card {
-    padding: 1rem 1.25rem;
-  }
-
-  .contact-card-icon {
-    width: 36px;
-    height: 36px;
-  }
-
-  .contact-card-value {
-    font-size: 0.8rem;
-  }
-
-  .contact-title {
-      font-size: 2.5rem;
-  }
+  gap: var(--gutter);
+  flex-wrap: wrap;
+  border-block-start: 1px solid var(--rule);
+  padding-block-start: 10px;
 }

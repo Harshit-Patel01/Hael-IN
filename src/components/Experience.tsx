@@ -1,175 +1,143 @@
-import { useEffect, useRef, useState } from 'react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useRef } from 'react'
+import { gsap, SplitText, useGSAP, D, S, split } from '../gsap/motion'
+import Section from './Section'
 import '../styles/Experience.css'
 
-gsap.registerPlugin(ScrollTrigger)
-
-interface ExperienceItem {
-  year: string
-  title: string
-  company: string
-  location: string
-  description: string
-  technologies: string[]
-  type: 'work' | 'project' | 'education'
-}
-
-const experiences: ExperienceItem[] = [
+const EXPERIENCE = [
   {
-    year: '2024 - 2028',
-    title: 'B.Tech in CSE-AI',
-    company: 'KIET Group of Institutions',
-    location: 'Ghaziabad',
-    description: 'Specializing in Artificial Intelligence & Computer Science. Architecting scalable intelligent systems, researching neural network optimizations, and mastering advanced algorithmic problem-solving paradigms.',
-    technologies: ['Deep Learning', 'IoT', 'Algorithms'],
-    type: 'education'
+    year: '2024 — 2028',
+    title: 'B.Tech in CSE — AI',
+    org: 'KIET Group of Institutions',
+    place: 'Ghaziabad',
+    desc: 'Specialising in Artificial Intelligence and Computer Science. Architecting scalable intelligent systems, researching neural network optimisation, and mastering advanced algorithmic problem-solving.',
+    tech: ['Deep Learning', 'IoT', 'Algorithms'],
+    type: 'Education',
   },
   {
-    year: '2022 - 2023',
+    year: '2022 — 2023',
     title: 'Intermediate (XII)',
-    company: 'Sacred Hearts School',
-    location: 'Bareilly',
-    description: 'Cultivated a rigorous analytical foundation in core sciences and advanced mathematics. Developed disciplined methodologies for complex problem decomposition and abstract thinking.',
-    technologies: ['Physics', 'Mathematics', 'Computer Science', 'Analytical Logic'],
-    type: 'education'
-  }
+    org: 'Sacred Hearts School',
+    place: 'Bareilly',
+    desc: 'A rigorous analytical foundation in core sciences and advanced mathematics. Disciplined methodologies for complex problem decomposition and abstract thinking.',
+    tech: ['Physics', 'Mathematics', 'Computer Science', 'Analytical Logic'],
+    type: 'Education',
+  },
 ]
 
 const Experience = () => {
-  const sectionRef = useRef<HTMLElement>(null)
-  const containerRef = useRef<HTMLDivElement>(null)
-  const cardsRef = useRef<(HTMLDivElement | null)[]>([])
-  const progressRef = useRef<HTMLDivElement>(null)
-  const [isMobile, setIsMobile] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
 
-  // Handle resize for mobile check
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth <= 768)
-    checkMobile()
-    window.addEventListener('resize', checkMobile)
-    return () => window.removeEventListener('resize', checkMobile)
-  }, [])
+  useGSAP(
+    () => {
+      if (!root.current) return
 
-  useEffect(() => {
-    if (isMobile) return // Disable complex GSAP on mobile, rely on CSS
+      // No nested gsap.context() here — useGSAP already provides one, scoped
+      // and auto-reverted. Wrapping again and handing it a ref object is what
+      // produced "Invalid scope" / "querySelectorAll is not a function".
 
-    const ctx = gsap.context(() => {
-      const cards = cardsRef.current.filter(Boolean)
-      const totalCards = cards.length
-
-      // Initialize first card
-      if (cards[0]) {
-        gsap.set(cards[0], { opacity: 1, visibility: 'visible', transform: 'translateY(0) scale(1)' })
-        cards[0].classList.add('active')
-      }
-
-      // Animate cards based on scroll - using CSS sticky, no GSAP pin
-      ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: 'top top',
-        end: 'bottom bottom', // Animate over the full height of the sticky section
-        scrub: 1,
-        onUpdate: (self) => {
-          // Update progress bar
-          if (progressRef.current) {
-            progressRef.current.style.height = `${self.progress * 100}%`
-          }
-
-          // Calculate current card index
-          const progress = self.progress
-          const index = Math.min(
-            Math.floor(progress * totalCards),
-            totalCards - 1
-          )
-
-          // Animate cards
-          cards.forEach((card, i) => {
-            if (!card) return
-
-            if (i === index) {
-              // Current Active Card
-              card.classList.add('active')
-              gsap.to(card, {
-                opacity: 1,
-                visibility: 'visible',
-                y: 0,
-                scale: 1,
-                duration: 0.5,
-                overwrite: true
-              })
-            } else if (i < index) {
-              // Previous Card (Slide up and fade)
-              card.classList.remove('active')
-              gsap.to(card, {
-                opacity: 0,
-                y: -100,
-                scale: 0.9,
-                duration: 0.5,
-                overwrite: true
-              })
-            } else {
-              // Next Card (Wait below)
-              card.classList.remove('active')
-              gsap.to(card, {
-                opacity: 0,
-                y: 100,
-                scale: 0.9,
-                duration: 0.5,
-                overwrite: true
-              })
-            }
-          })
-        }
+      // The vertical rail writes itself downward as you descend — the one
+      // place `chars` is unambiguously right, because the axis IS vertical
+      // so kerning impact is nil, and the stagger order follows the label's
+      // own reading direction.
+      gsap.utils.toArray<HTMLElement>('.tl-rail', root.current).forEach((rail) => {
+        const s = SplitText.create(rail, { ...split.vertical, charsClass: 'char' })
+        gsap.from(s.chars, {
+          opacity: 0,
+          duration: D.fade,
+          // ease:'none' because this is scrubbed — the scroll IS the easing
+          ease: 'none',
+          stagger: 0.04,
+          scrollTrigger: {
+            trigger: root.current,
+            start: 'top 80%',
+            end: 'bottom 20%',
+            scrub: 0.8,
+          },
+        })
       })
-    })
 
-    return () => ctx.revert()
-  }, [isMobile])
+      // A red progress rail fills as the timeline scrolls — scrubbed, so it
+      // reverses for free when you scroll back up
+      gsap.fromTo(
+        '.tl-progress',
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: 'none',
+          transformOrigin: '50% 0%',
+          scrollTrigger: {
+            trigger: root.current,
+            start: 'top 65%',
+            end: 'bottom 70%',
+            scrub: 0.5,
+          },
+        },
+      )
+
+      // Each entry's year gets a mechanical char reveal — distinct from
+      // every other text treatment on the page
+      gsap.utils.toArray<HTMLElement>('[data-digits]', root.current).forEach((el) => {
+        const s = SplitText.create(el, { ...split.chars, charsClass: 'char' })
+        gsap.from(s.chars, {
+          opacity: 0,
+          yPercent: 40,
+          duration: D.block,
+          ease: 'mech',
+          stagger: S.char * 1.5,
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+        })
+      })
+    },
+    { scope: root },
+  )
 
   return (
-    <section ref={sectionRef} id="experience" className="experience-section">
-      <div ref={containerRef} className="experience-pinned-container">
-
-        <div className="experience-header">
-          <div className="section-label">journey</div>
-          <h2 className="section-title">Timeline</h2>
+    <Section
+      id="experience"
+      index="03"
+      label="Journey"
+      variant="back"
+      title={<>Time&shy;line</>}
+      lede="Where the time went. An education that is still running, and the groundwork underneath it."
+    >
+      <div ref={root} className="tl">
+        <div className="tl__spine" aria-hidden="true">
+          <span className="tl-progress" />
         </div>
 
-        {/* Visual Line Progress */}
-        <div className="timeline-visual">
-          <div ref={progressRef} className="timeline-progress" />
-        </div>
+        <ol className="tl__list">
+          {EXPERIENCE.map((e, i) => (
+            <li key={e.year} className="tl__item" data-reveal>
+              <div className="tl__marker">
+                <span className="idx-chip">{String(i + 1).padStart(2, '0')}</span>
+              </div>
 
-        <div className="timeline-cards-container">
-          {experiences.map((exp, index) => (
-            <div
-              key={index}
-              ref={el => { cardsRef.current[index] = el }}
-              className="timeline-card"
-            >
-              <div className="timeline-card-header">
-                <div>
-                  <h3 className="timeline-role">{exp.title}</h3>
-                  <div className="timeline-org">
-                    <span>{exp.company}</span>
-                  </div>
+              <div className="tl__body">
+                <div className="tl__head">
+                  <span className="tl__year-badge index" data-digits>{e.year}</span>
+                  <span className="tl__type label">{e.type}</span>
                 </div>
-                <div className="timeline-date">{exp.year}</div>
-              </div>
 
-              <p className="timeline-body">{exp.description}</p>
-
-              <div className="timeline-tags">
-                {exp.technologies.map((tech, i) => (
-                  <span key={i} className="tech-tag">{tech}</span>
-                ))}
+                <h3 className="tl__title">{e.title}</h3>
+                <p className="tl__org">
+                  {e.org} <span aria-hidden="true">—</span> {e.place}
+                </p>
+                <p className="tl__desc" data-body>{e.desc}</p>
+                <ul className="tags">
+                  {e.tech.map((t) => (
+                    <li key={t} className="tag">{t}</li>
+                  ))}
+                </ul>
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
+
+        <p className="tl-rail vlabel" aria-hidden="true">
+          Journey — 2022 to 2028 and counting
+        </p>
       </div>
-    </section>
+    </Section>
   )
 }
 

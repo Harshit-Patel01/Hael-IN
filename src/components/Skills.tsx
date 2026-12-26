@@ -1,150 +1,117 @@
-import { useEffect, useRef, useState } from 'react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import '../styles/Skills.css'
+import { useRef } from 'react'
+import { gsap, useGSAP, D } from '../gsap/motion'
+import Section from './Section'
 
-gsap.registerPlugin(ScrollTrigger)
-
-interface SkillCategory {
-  name: string
-  skills: string[]
-  description: string
-}
-
-const skillCategories: SkillCategory[] = [
+const CATEGORIES = [
+  {
+    name: 'Cloud & DevOps',
+    n: '01',
+    desc: 'Automated infrastructure, container orchestration, and CI/CD pipelines.',
+    skills: ['AWS', 'Docker', 'Kubernetes', 'Linux', 'Terraform', 'CI/CD', 'Azure'],
+  },
+  {
+    name: 'Backend & Systems',
+    n: '02',
+    desc: 'Robust server-side architecture, distributed logic, and data layers.',
+    skills: ['Node.js', 'Python', 'PostgreSQL', 'MongoDB', 'Supabase', 'Express', 'Redis'],
+  },
+  {
+    name: 'Sys Ops & Architecture',
+    n: '03',
+    desc: 'Resilient system design, cloud security, and event-driven patterns.',
+    skills: ['System Design', 'Microservices', 'Event-Driven', 'Cloud Security', 'IoT', 'REST'],
+  },
   {
     name: 'Frontend',
-    description: 'Crafting responsive, performant, and accessible user interfaces.',
-    skills: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'GSAP']
+    n: '04',
+    desc: 'Responsive, performant, accessible interfaces.',
+    skills: ['React', 'TypeScript', 'Next.js', 'Tailwind', 'GSAP'],
   },
-  {
-    name: 'Backend',
-    description: 'Building robust, scalable server-side logic and databases.',
-    skills: ['Node.js', 'Python', 'PostgreSQL', 'MongoDB', 'Supabase', 'Express', 'Firebase']
-  },
-  {
-    name: 'DevOps & Tools',
-    description: 'Streamlining deployment pipelines and infrastructure management.',
-    skills: ['Docker', 'Git', 'CI/CD', 'Linux','Azure','AWS Cloud Practitioner']
-  },
-  {
-    name: 'Sys Ops',
-    description: 'Designing resilient systems and secure application patterns.',
-    skills: ['System Design', 'Microservices', 'Event-Driven', 'Security', 'IoT', 'REST']
-  }
 ]
 
 const Skills = () => {
-  const sectionRef = useRef<HTMLElement>(null)
-  const trackRef = useRef<HTMLDivElement>(null)
-  const cardsRef = useRef<(HTMLDivElement | null)[]>([])
-  const [isMobile, setIsMobile] = useState(false)
+  const listRef = useRef<HTMLDivElement>(null)
+  const bgRef = useRef<HTMLDivElement>(null)
 
-  // Handle resize for mobile check
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth <= 768)
-    checkMobile()
-    window.addEventListener('resize', checkMobile)
-    return () => window.removeEventListener('resize', checkMobile)
-  }, [])
+  useGSAP(
+    () => {
+      const list = listRef.current
+      const bg = bgRef.current
+      if (!list || !bg) return
+      if (window.matchMedia('(pointer: coarse)').matches) return
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-  useEffect(() => {
-    if (isMobile) return // Disable GSAP horizontal scroll on mobile
+      // ONE shared highlight element for the whole list. quickTo keeps it
+      // in sync with the pointer regardless of how many rows there are.
+      const yTo = gsap.quickTo(bg, 'y', { duration: D.block, ease: 'prod-std' })
+      const hTo = gsap.quickTo(bg, 'height', { duration: D.block, ease: 'prod-std' })
 
-    const ctx = gsap.context(() => {
-      if (trackRef.current && sectionRef.current) {
-        // Horizontal Scroll Animation
-        // The section is sticky at top:0 (via CSS).
-        // We animate the track to the left based on the scroll of the section's height.
+      let active: HTMLElement | null = null
 
-        // Calculate total width to scroll: Track width - Viewport width
-        // We add some padding/margin logic if needed
-        const getScrollAmount = () => {
-          if (!trackRef.current) return 0
-          const trackWidth = trackRef.current.scrollWidth
-          const viewportWidth = window.innerWidth
-          return -(trackWidth - viewportWidth) // +100 for some padding
-        }
-
-        const tween = gsap.to(trackRef.current, {
-          x: getScrollAmount,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top top',
-            end: '+=100vh', // Reduced from 150vh to match CSS height (200vh total - 100vh viewport)
-            scrub: 1,
-            invalidateOnRefresh: true
-          }
-        })
-
-        // Animate cards as they enter viewport horizontally
-        cardsRef.current.forEach((card, i) => {
-          if (card) {
-            // Parallax or scale effect for cards
-            gsap.fromTo(card.querySelector('.skill-card-inner'),
-              { scale: 0.9, opacity: 0.8 },
-              {
-                scale: 1,
-                opacity: 1,
-                scrollTrigger: {
-                  trigger: sectionRef.current,
-                  start: () => `top+=${i * 120} top`, // Adjusted stagger for tighter scroll
-                  end: () => `top+=${(i + 1) * 120} top`,
-                  scrub: true,
-                  containerAnimation: tween
-                }
-              }
-            )
-          }
-        })
+      const onEnter = (row: HTMLElement) => {
+        if (row === active) return
+        active = row
+        const r = row.getBoundingClientRect()
+        const lr = list.getBoundingClientRect()
+        yTo(r.top - lr.top)
+        hTo(r.height)
+        list.dataset.active = 'true'
       }
-    })
 
-    return () => ctx.revert()
-  }, [])
+      const onLeave = () => {
+        active = null
+        list.dataset.active = 'false'
+      }
+
+      const enterHandlers: Array<() => void> = []
+      gsap.utils.toArray<HTMLElement>('.row', list).forEach((row) => {
+        const enter = () => onEnter(row)
+        row.addEventListener('pointerenter', enter)
+        row.addEventListener('pointerleave', onLeave)
+        enterHandlers.push(() => row.removeEventListener('pointerenter', enter))
+      })
+
+      return () => {
+        enterHandlers.forEach((off) => off())
+        gsap.killTweensOf(bg)
+      }
+    },
+    { scope: listRef },
+  )
 
   return (
-    <section ref={sectionRef} id="skills" className="skills-section">
-      <div className="skills-sticky-container">
-
-        <div className="skills-intro">
-          <div className="section-label">capabilities</div>
-          <h2 className="section-title">Skills & <span>Tech</span></h2>
-          <p className="skills-desc">
-            A curated stack of technologies I use to build digital products.
-          </p>
-        </div>
-
-        <div ref={trackRef} className="skills-horizontal-track">
-          {skillCategories.map((category, index) => (
-            <div
-              key={index}
-              ref={el => { cardsRef.current[index] = el }}
-              className="skill-card-wrapper"
-            >
-              <div className="skill-card-inner">
-                <div className="skill-card-header">
-                  <span className="skill-card-number">0{index + 1}</span>
-                  <h3 className="skill-card-title">{category.name}</h3>
-                </div>
-                <p className="skill-card-desc">{category.description}</p>
-                <div className="skill-tags-list">
-                  {category.skills.map((skill, skillIndex) => (
-                    <span key={skillIndex} className="skill-pill">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
+    <Section
+      id="skills"
+      index="02"
+      label="Capabilities"
+      variant="power"
+      title={<>Skills &amp; <em>Tech</em></>}
+      lede="A curated stack of technologies I use to build scalable cloud infrastructure and resilient digital products — from kernel configurations up to the browser."
+      aside={
+        <p className="vlabel section__vrail" aria-hidden="true">
+          Capabilities — 02
+        </p>
+      }
+    >
+      <div ref={listRef} className="rows" data-active="false">
+        <div ref={bgRef} className="rows__bg" aria-hidden="true" />
+        {CATEGORIES.map((c) => (
+          <article key={c.n} className="row row--skill" data-reveal data-cursor={c.n}>
+            <div className="row__head">
+              <span className="row__idx">{c.n}</span>
+              <h3 className="row__title">{c.name}</h3>
+              <span className="row__meta">{c.skills.length} tools</span>
             </div>
-          ))}
-
-          {/* Filler to ensure enough scroll space at the end */}
-          <div className="skill-card-spacer" />
-        </div>
+            <p className="row__desc">{c.desc}</p>
+            <ul className="tags">
+              {c.skills.map((s) => (
+                <li key={s} className="tag">{s}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
       </div>
-    </section>
+    </Section>
   )
 }
 
