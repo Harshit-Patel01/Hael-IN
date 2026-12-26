@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <!--
+    Editorial placeholder portrait: a halftone-screened figure in the
+    signal red over paper. Rendered through multiply it reads as a
+    one-colour press cutout, which is exactly the register of the
+    reference — a printed image, not a photograph.
+    Replace public/portrait.png with a real B&W cutout to go further.
+  -->
+  <defs>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="2.1" fill="#D6001C"/>
+    </pattern>
+    <clipPath id="frame">
+      <rect x="0" y="0" width="300" height="400"/>
+    </clipPath>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff"/>
+      <stop offset="100%" stop-color="#000"/>
+    </linearGradient>
+    <mask id="ramp">
+      <rect width="300" height="400" fill="url(#fade)"/>
+    </mask>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <!-- Figure: head + shoulders, built from plain geometry -->
+    <circle cx="150" cy="132" r="62" fill="url(#dots)"/>
+    <path d="M150 200 C206 200 246 244 252 312 L252 400 L48 400 L48 312 C54 244 94 200 150 200 Z"
+          fill="url(#dots)"/>
+
+    <!-- Tonal ramp so the lower body dissolves into the paper -->
+    <rect width="300" height="400" fill="#F5F2EC" mask="url(#ramp)" opacity="0.55"/>
+
+    <!-- Registration hairline down the centre: the printer's guide -->
+    <line x1="150" y1="0" x2="150" y2="400" stroke="#D6001C" stroke-width="0.5" opacity="0.4"/>
+    <!-- Crop marks at the trim -->
+    <g stroke="#D6001C" stroke-width="1" opacity="0.65">
+      <path d="M0 14 H14 M14 0 V14"/>
+      <path d="M286 0 V14 M300 14 H286"/>
+      <path d="M0 386 H14 M14 400 V386"/>
+      <path d="M286 400 V386 M300 386 H286"/>
+    </g>
+  </g>
+</svg>
