@@ -11,12 +11,8 @@
 }
 
 html {
-  /* Chrome 145+ makes 100vw scrollbar-aware; cqi is correct everywhere */
   scrollbar-gutter: stable;
-  /* NOTE: no scroll-behavior:smooth — it breaks ScrollTrigger.refresh() */
-  /* No native scroll-snap here on purpose. CSS snapping has no duration
-     and no easing: it teleports. Snapping is animated in JS instead
-     (see useSectionSnap) so the move reads as a deliberate transition. */
+  container-type: inline-size;
 }
 
 html, body {
@@ -27,6 +23,9 @@ html, body {
 
 body {
   font-family: var(--f-mono);
+  font-size: var(--step-base);
+  font-weight: 400;
+  line-height: 1.5;
   background: var(--paper);
   color: var(--ink);
   position: relative;
@@ -48,6 +47,29 @@ button { font: inherit; color: inherit; background: none; border: 0; }
   outline-offset: 3px;
 }
 
+/* Skip to content — first focusable element */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: var(--margin);
+  z-index: 10005;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding: 10px 18px;
+  background: var(--red);
+  color: var(--red-on);
+  font-family: var(--f-mono);
+  font-size: var(--step-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: top 0.15s var(--ease-std);
+}
+.skip-link:focus-visible {
+  top: 12px;
+}
+
 /* Visually hidden, still read by assistive tech */
 .sr-only {
   position: absolute;
@@ -63,10 +85,6 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 
 ::selection { background: var(--red); color: var(--red-on); }
 
-/* The native cursor is only removed once the custom one has proved it can
-   replace it. Gating on `has-cursor` (set by Cursor.tsx after its pointer
-   listeners attach) means a failure in that component degrades to a working
-   system cursor instead of an invisible one over the whole document. */
 @media (pointer: fine) {
   html.has-cursor,
   html.has-cursor * {
@@ -80,7 +98,7 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 ::-webkit-scrollbar-thumb:hover { background: var(--red); }
 
 /* ============================================================
-   PAPER GRAIN — tiled, blended, never over text
+   PAPER GRAIN
    ============================================================ */
 body::before {
   content: "";
@@ -111,22 +129,17 @@ body::before {
   column-gap: var(--gutter);
 }
 
-/* Two-layer: hero bleeds, its inner content re-enters the grid */
 .bleed {
   margin-inline: min(calc(var(--margin) * -1), calc(var(--measure) / 2 - 50cqw));
 }
-html { container-type: inline-size; }
 
-/* Snap targets. The masthead is the cover and always aligns to the very top;
-   everything below clears the fixed running head so the first line of a
-   section is never hidden beneath it. */
 .masthead-section {
   scroll-snap-align: start;
   scroll-margin-top: 0;
 }
 
 /* ============================================================
-   HAIRLINES — crisp at any DPR via scaleY, not border-width
+   HAIRLINES
    ============================================================ */
 .rule {
   position: relative;
@@ -152,37 +165,16 @@ html { container-type: inline-size; }
 .rule--signal { background: var(--red); height: var(--signal); }
 .rule--signal::after { display: none; }
 
-/* Edge-aware cell rules, Pentagram's grid-line pattern */
-.cells { position: relative; }
-.cells > * { position: relative; }
-.cells > *::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  pointer-events: none;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  width: 1px;
-  background: var(--rule-soft);
-  transform: scaleX(0.5);
-  transform-origin: right;
-}
-
 /* ============================================================
    TYPE ROLES
    ============================================================ */
-
-/* Edge-to-edge masthead.
-   The fit is owned by JS (see Masthead.tsx `fit`), not by CSS: dividing by
-   an unregistered custom property — calc(1 / var(--fill)) — fails to parse
-   and silently falls back to transform:none. Structure only lives here. */
 .masthead {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   align-items: center;
   inline-size: 100%;
+  font-size: var(--step-2xl);
   transform-origin: 50% 50%;
 }
 .masthead > * {
@@ -194,104 +186,69 @@ html { container-type: inline-size; }
 
 .masthead__word {
   font-family: var(--f-masthead);
-  font-size: clamp(1.8rem, 8.5vw, 11rem);
-  font-weight: var(--wght);
+  font-size: inherit;
+  font-weight: 700;
   font-stretch: 62%;
-  font-variation-settings: 'wdth' var(--wdth), 'wght' var(--wght);
+  font-variation-settings: 'wdth' var(--wdth), 'wght' 700;
   text-transform: uppercase;
-  line-height: 0.8;
+  line-height: 0.85;
   white-space: nowrap;
   letter-spacing: var(--track-masthead);
   color: var(--red);
-  /* Kerning is frozen: horizontal motion on split text would break it */
   font-kerning: none;
   text-rendering: optimizeSpeed;
 }
 
 .masthead__word--ink { color: var(--ink); }
 
-.section-title {
-  font-family: var(--f-display);
-  font-size: clamp(2.6rem, 7.5vw, 6.5rem);
-  font-weight: 800;
-  font-variation-settings: 'wght' 800;
-  letter-spacing: var(--track-display);
-  line-height: 0.86;
-  text-transform: uppercase;
-}
-
-.subsection {
-  font-family: var(--f-display);
-  font-size: clamp(1.4rem, 2.6vw, 2.25rem);
-  font-weight: 800;
-  font-variation-settings: 'wght' 800;
-  letter-spacing: -0.01em;
-  line-height: 0.92;
-  text-transform: uppercase;
-}
-
-.outline-type {
-  color: transparent;
-  -webkit-text-stroke: 1px var(--ink);
-}
-
-/* Tiny letterspaced caps label */
+/* Small caps label */
 .label {
   font-family: var(--f-mono);
-  font-size: var(--step--2);
-  font-weight: 400;
+  font-size: var(--step-xs);
+  font-weight: 500;
   letter-spacing: var(--track-label);
   text-transform: uppercase;
   color: var(--ink-mute);
-  line-height: 1.6;
+  line-height: 1.5;
 }
 .label--red { color: var(--red); }
 
 /* Data readout */
 .index {
   font-family: var(--f-data);
-  font-size: var(--step--1);
+  font-size: var(--step-xs);
   font-weight: 500;
   letter-spacing: var(--track-index);
   font-variant-numeric: tabular-nums;
-  line-height: 1;
+  line-height: 1.5;
 }
 
 .body-text {
   font-family: var(--f-mono);
-  font-size: clamp(0.8125rem, 1.05vw, 0.9375rem);
-  line-height: 1.7;
+  font-size: var(--step-base);
+  font-weight: 400;
+  line-height: 1.5;
   max-inline-size: 62ch;
   color: var(--ink-soft);
 }
 
-.quote {
-  font-family: var(--f-mono);
-  font-size: clamp(0.875rem, 1.15vw, 1.0625rem);
-  line-height: 1.45;
-  font-style: italic;
-}
-
-/* Rotated vertical label — sideways-rl is the horizontal-script value.
-   vertical-rl is the CJK one and rotate() breaks layout flow. */
+/* Rotated vertical label */
 .vlabel {
   writing-mode: sideways-rl;
   text-orientation: sideways;
   font-family: var(--f-mono);
-  font-size: var(--step--2);
+  font-size: var(--step-xs);
+  font-weight: 500;
   letter-spacing: var(--track-vertical);
   text-transform: uppercase;
   white-space: nowrap;
-  line-height: 1;
+  line-height: 1.5;
 }
 .vlabel--btb { writing-mode: sideways-lr; }
 
 /* ============================================================
    ARTIFACTS
    ============================================================ */
-
-/* Printer's registration crosses — short marks print cleaner than
-   faint continuous lines. */
 .regmark {
   position: fixed;
   width: 12px;
@@ -309,12 +266,11 @@ html { container-type: inline-size; }
 }
 .regmark::before { inset-inline: 0; top: 50%; height: 1px; transform: translateY(-50%); }
 .regmark::after  { inset-block: 0; left: 50%; width: 1px; transform: translateX(-50%); }
-.regmark--tl { top: 62px; left: 12px; }
-.regmark--tr { top: 62px; right: 12px; }
+.regmark--tl { top: 68px; left: 12px; }
+.regmark--tr { top: 68px; right: 12px; }
 .regmark--bl { bottom: 12px; left: 12px; }
 .regmark--br { bottom: 12px; right: 12px; }
 
-/* Column grid overlay, toggleable */
 .grid-overlay {
   position: fixed;
   inset: 0;
@@ -332,30 +288,7 @@ html { container-type: inline-size; }
 .grid-overlay[data-on='true'] { opacity: 1; }
 .grid-overlay > span { background: color-mix(in srgb, var(--red) 7%, transparent); }
 
-/* B&W cutout over paper — white in the photo becomes the cream */
-.cutout {
-  position: relative;
-  background: var(--paper);
-  isolation: isolate;
-}
-.cutout img {
-  filter: grayscale(1) contrast(1.22) brightness(1.02);
-  mix-blend-mode: multiply;
-  inline-size: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-[data-theme='dark'] .cutout img {
-  filter: grayscale(1) brightness(1.15) contrast(0.95);
-  mix-blend-mode: normal;
-}
-
-/* Project imagery.
-   At rest: a plain desaturated frame — a printed plate, not a colour cast.
-   On hover: FULL COLOUR comes up. No red multiply layer over the photo:
-   multiplying #D6001C over skin tones and UI screenshots is what produced
-   the pinkish tint, and a duotone was never actually requested for these.
-   The ink frame + scale is what carries the interaction. */
+/* Project imagery plate */
 .plate {
   position: relative;
   display: block;
@@ -369,14 +302,13 @@ html { container-type: inline-size; }
   block-size: 100%;
   object-fit: cover;
   filter: grayscale(1) contrast(1.06) brightness(1.02);
-  transition: filter 0.45s var(--ease-std);
+  transition: filter 0.45s var(--ease-std), transform 0.6s var(--ease-std);
 }
 .plate:hover img,
 .plate:focus-visible img {
   filter: grayscale(0) contrast(1) brightness(1);
 }
 
-/* Crop marks at the frame corners — the print artifact */
 .plate::before,
 .plate::after {
   content: '';
@@ -405,15 +337,6 @@ html { container-type: inline-size; }
 .plate:focus-visible::before,
 .plate:focus-visible::after { opacity: 1; }
 
-/* Halftone dot screen — the page's dot grid reads through */
-.halftone {
-  background:
-    radial-gradient(closest-side, var(--ink) 22%, transparent 23%) 0 / 6px 6px,
-    linear-gradient(0deg, transparent 50%, color-mix(in srgb, var(--ink) 8%, transparent) 50%);
-  background-size: 6px 6px, 100% 6px;
-  opacity: 0.5;
-}
-
 /* Square index chip */
 .idx-chip {
   display: grid;
@@ -422,7 +345,7 @@ html { container-type: inline-size; }
   block-size: 34px;
   border: 1px solid var(--rule);
   font-family: var(--f-data);
-  font-size: var(--step--1);
+  font-size: var(--step-xs);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
@@ -434,8 +357,6 @@ html { container-type: inline-size; }
 /* ============================================================
    INTERACTION PRIMITIVES
    ============================================================ */
-
-/* Underline wipe — scaleX is compositor-only, width is not */
 .u-ltr { position: relative; }
 .u-ltr::after {
   content: '';
@@ -450,94 +371,6 @@ html { container-type: inline-size; }
   transition: transform 150ms var(--ease-std);
 }
 .u-ltr:hover::after, .u-ltr:focus-visible::after { transform: scaleX(1); }
-.u-ltr[data-exiting='true']::after { transform-origin: right center; }
-
-/* Block fill — directional wipe, not a symmetric grow */
-.blk {
-  position: relative;
-  display: inline-block;
-  isolation: isolate;
-  padding-inline: 6px;
-}
-.blk > span { position: relative; z-index: 1; transition: color 160ms var(--ease-std); }
-.blk::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: var(--red);
-  transform: scaleY(0);
-  transform-origin: bottom center;
-  transition: transform 240ms var(--ease-std);
-}
-.blk:hover > span, .blk:focus-visible > span { color: var(--red-on); }
-.blk:hover::before, .blk:focus-visible::before { transform: scaleY(1); transform-origin: top center; }
-
-/* Rolling text — the duplicate slides up from below */
-.roll {
-  position: relative;
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  line-height: 1;
-}
-.roll > span { display: block; transition: transform 400ms var(--ease-std); }
-.roll > span:last-child {
-  position: absolute;
-  inset: 0;
-  transform: translateY(100%);
-  color: var(--red);
-}
-.roll:hover > span:first-child,
-.roll:focus-visible > span:first-child { transform: translateY(-100%); }
-.roll:hover > span:last-child,
-.roll:focus-visible > span:last-child { transform: translateY(0); }
-
-/* Hairline-divided table — the metadata-bar content type */
-table.index-table {
-  inline-size: 100%;
-  border-collapse: collapse;
-  font-family: var(--f-data);
-  font-size: var(--step--1);
-}
-table.index-table th,
-table.index-table td {
-  text-align: left;
-  padding-block: calc(var(--baseline) * 1.25);
-  border-block-end: 1px solid var(--rule-soft);
-  vertical-align: baseline;
-}
-table.index-table th {
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--ink-mute);
-}
-table.index-table td:last-child,
-table.index-table th:last-child {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-mute);
-}
-table.index-table tr { transition: background-color 0.15s var(--ease-std); }
-table.index-table tbody tr:hover { background: color-mix(in srgb, var(--red) 6%, transparent); }
-
-/* Square editorial bullets — Swiss doesn't round */
-.rules-list li {
-  position: relative;
-  padding-inline-start: 1.25rem;
-  padding-block: calc(var(--baseline) * 0.5);
-}
-.rules-list li::before {
-  content: '';
-  position: absolute;
-  inset-inline-start: 0;
-  top: 0.7em;
-  inline-size: 5px;
-  block-size: 5px;
-  background: var(--ink);
-}
-.rules-list li[data-signal]::before { background: var(--red); }
 
 /* Scroll progress rule */
 .progress-rule {
@@ -554,19 +387,13 @@ table.index-table tbody tr:hover { background: color-mix(in srgb, var(--red) 6%,
 
 /* ============================================================
    SPLIT TEXT
-   Anti-FOUC: hidden only until the condensed face has loaded,
-   and only for elements that will actually be split.
-
-   `js-enabled` is set by main.tsx. The rule is deliberately scoped to
-   it: if JS never runs, the content must still be visible, so the
-   stylesheet alone can never hide the page.
    ============================================================ */
 html.js-enabled:not(.fonts-ready) [data-split] { opacity: 0; }
 
 .line { will-change: transform; }
 
 /* ============================================================
-   REDUCED MOTION — a fully static, fully accessible page
+   REDUCED MOTION
    ============================================================ */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -579,12 +406,9 @@ html.js-enabled:not(.fonts-ready) [data-split] { opacity: 0; }
   [data-split] { opacity: 1 !important; transform: none !important; }
   .ticker { overflow-x: auto; }
   .ticker__track { animation: none !important; transform: none !important; }
-  /* Snapping is motion: it moves content after the user has stopped. */
   html { scroll-snap-type: none !important; }
 }
 
-/* Coarse pointers get a scrollbar and momentum scrolling; snapping on top
-   of that feels like the page is fighting the finger. */
 @media (pointer: coarse) {
   html { scroll-snap-type: none; }
 }

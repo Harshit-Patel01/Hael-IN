@@ -1,38 +1,34 @@
 /* ============================================================
-   CONTACT — the close, and the only section that must fit a single
-   screen without scrolling. Everything here is sized against the
-   viewport (svh/vh), not the content: the wordmark is capped by
-   fitTextToWidth's maxVh, and the gaps below absorb the remainder.
+   CONTACT & FOOTER
    ============================================================ */
 
 .contact {
   display: grid;
-  gap: clamp(14px, 2.4vh, 32px);
+  gap: clamp(18px, 2.8vh, 32px);
 }
 
 .contact__actions {
   display: grid;
-  gap: clamp(10px, 1.8vh, 22px);
+  gap: clamp(12px, 2vh, 24px);
 }
 
-/* The email, set as display type. Magnetic pull is purely visual —
-   the link keeps its normal hit area and its resting focus position. */
 .contact__mail {
   position: relative;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--gutter);
-  padding-block: clamp(10px, 1.8vh, 20px);
+  min-block-size: 48px;
+  padding-block: clamp(12px, 2vh, 20px);
   border-block-start: 1px solid var(--rule);
   border-block-end: 1px solid var(--rule);
   font-family: var(--f-masthead);
   font-weight: 700;
-  font-stretch: 62%;
-  font-variation-settings: 'wdth' 62, 'wght' 700;
-  font-size: clamp(1.1rem, 3.4vw, 2.6rem);
-  line-height: 0.95;
-  letter-spacing: -0.015em;
+  font-stretch: 75%;
+  font-variation-settings: 'wdth' 75, 'wght' 700;
+  font-size: var(--step-lg);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
   color: var(--ink);
   will-change: transform;
@@ -43,13 +39,12 @@
 .contact__mail-label {
   display: inline-block;
   will-change: transform;
-  /* Break only at sensible points so the condensed face never orphans a row */
   overflow-wrap: anywhere;
 }
 
 .contact__mail-arrow {
   flex: none;
-  inline-size: clamp(22px, 3vw, 40px);
+  inline-size: 28px;
   transition: transform 0.4s var(--ease-std);
 }
 .contact__mail:hover .contact__mail-arrow {
@@ -57,19 +52,17 @@
 }
 .contact__mail-arrow svg { inline-size: 100%; }
 
-/* Channel rows — the hairline itself is the animated element */
 .contact__channels {
   display: grid;
   gap: 0;
 }
 .contact__channel {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--gutter);
-  padding-block: clamp(7px, 1.2vh, 12px);
-  /* The scaleX reveal needs its own box, so the rule is a pseudo-element
-     rather than a border — a border can't scale independently */
+  min-block-size: 48px;
+  padding-block: 10px;
   position: relative;
 }
 .contact__channel::before {
@@ -82,9 +75,9 @@
 }
 .contact__channel-name {
   font-family: var(--f-display);
-  font-size: clamp(0.95rem, 1.6vw, 1.3rem);
-  font-weight: 800;
-  font-variation-settings: 'wght' 800;
+  font-size: var(--step-md);
+  font-weight: 500;
+  font-variation-settings: 'wght' 500;
   letter-spacing: -0.005em;
   text-transform: uppercase;
   transition: color 0.2s var(--ease-std);
@@ -113,21 +106,27 @@
 
 .contact__channel-handle {
   font-family: var(--f-data);
-  font-size: var(--step--2);
-  letter-spacing: 0.12em;
+  font-size: var(--step-xs);
+  font-weight: 500;
+  letter-spacing: 0.1em;
   color: var(--ink-mute);
 }
 
-/* The closing wordmark — edge-to-edge, a second edition of the
-   masthead. Its font-size is capped to a fraction of the viewport by
-   fitTextToWidth, so it states the ending without eating a screen. */
+/* Closing wordmark */
+.contact__mark-wrap {
+  width: 100%;
+  max-inline-size: 100%;
+  overflow: hidden;
+  border-block-start: 1px solid var(--rule);
+  padding-block-start: clamp(14px, 2vh, 24px);
+}
+
 .contact__mark {
   margin-block-start: 0;
-  border-block-start: 1px solid var(--rule);
-  padding-block-start: clamp(10px, 1.8vh, 22px);
-  line-height: 0.78;
+  line-height: 0.85;
   cursor: pointer;
   user-select: none;
+  max-inline-size: 100%;
 }
 
 .contact__mark-char {
@@ -144,12 +143,100 @@
   will-change: transform, color;
 }
 
-/* Imprint */
-.contact__imprint {
+/* Semantic <footer> landmark */
+.site-footer {
+  border-block-start: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.site-footer__inner {
   display: flex;
   justify-content: space-between;
-  gap: var(--gutter);
+  align-items: center;
+  gap: 12px var(--gutter);
   flex-wrap: wrap;
-  border-block-start: 1px solid var(--rule);
-  padding-block-start: 10px;
+  padding-block: 16px;
+}
+
+.site-footer__legal {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.site-footer__link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: 4px;
+  font-family: var(--f-mono);
+  font-size: var(--step-xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  transition: color 0.2s var(--ease-std);
+}
+.site-footer__link:hover,
+.site-footer__link:focus-visible {
+  color: var(--red);
+}
+
+/* Legal pages */
+.legal-page {
+  padding-block: clamp(96px, 12vh, 140px) clamp(48px, 8vh, 80px);
+  min-block-size: calc(100vh - 80px);
+}
+.legal-page__back {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  margin-block-end: 24px;
+  font-family: var(--f-mono);
+  font-size: var(--step-xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.legal-page__title {
+  font-family: var(--f-display);
+  font-size: var(--step-xl);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  margin-block-end: 12px;
+}
+.legal-page__updated {
+  font-family: var(--f-data);
+  font-size: var(--step-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-block-end: 32px;
+}
+.legal-page__section {
+  padding-block: 20px;
+  border-block-start: 1px solid var(--rule-soft);
+  max-inline-size: 68ch;
+}
+.legal-page__section h2 {
+  font-family: var(--f-display);
+  font-size: var(--step-lg);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin-block-end: 10px;
+}
+.legal-page__section p {
+  font-family: var(--f-mono);
+  font-size: var(--step-base);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 680px) {
+  .contact__mail {
+    font-size: var(--step-md);
+  }
 }

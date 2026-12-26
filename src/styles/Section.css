@@ -1,51 +1,28 @@
 /* ============================================================
-   SECTION — the shared primitive. Every section hangs off the same
-   hairlines and follows the same reveal grammar, so the page reads
-   as one system rather than six designs.
+   SECTION — the shared primitive.
    ============================================================ */
 
 .section {
   position: relative;
   border-block-start: 1px solid var(--rule);
-  /* Clear the fixed running head when snapping or anchoring to a section */
-  scroll-margin-top: 52px;
+  scroll-margin-top: 60px;
   scroll-snap-align: start;
-  min-block-size: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
 }
 
-#skills.section {
-  margin-block-start: clamp(20px, 3vh, 32px);
-}
 .section > .container {
   position: relative;
   inline-size: 100%;
-  padding-block: clamp(64px, 11vh, 120px);
+  padding-block: clamp(48px, 7vh, 80px);
 }
 
-/* The contact section carries the densest stack of anything on the page —
-   heading, lede, a display-size email, three channels, a full-width
-   wordmark and an imprint — so it gets a tighter rhythm to stay inside one
-   screen. */
-.section--tight > .container { padding-block: clamp(40px, 7vh, 76px); }
-.section--tight .section__head { margin-block-end: clamp(14px, 2.2vh, 28px); }
-.section--tight .section__rule { margin-block-end: clamp(14px, 2.2vh, 26px); }
-.section--tight .section__title {
-  font-size: clamp(1.75rem, 4.4vw, 3.5rem);
-  line-height: 0.9;
-}
-.section--tight .section__lede {
-  font-size: clamp(0.75rem, 0.95vw, 0.875rem);
-  line-height: 1.5;
-  max-inline-size: 68ch;
+.section--tight > .container {
+  padding-block: clamp(40px, 6vh, 64px);
 }
 
 .section__head {
   display: grid;
-  gap: clamp(14px, 2.4vh, 28px);
-  margin-block-end: clamp(24px, 4vh, 56px);
+  gap: 16px;
+  margin-block-end: clamp(24px, 3.5vh, 40px);
 }
 
 .section__meta {
@@ -54,70 +31,44 @@
   gap: 14px;
 }
 
+/* Unified H2 size across all sections — strictly smaller than H1 */
 .section__title {
   font-family: var(--f-display);
-  font-size: clamp(2rem, 5.4vw, 4.75rem);
-  font-weight: 800;
-  font-variation-settings: 'wght' 800;
+  font-size: var(--step-xl);
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
   letter-spacing: var(--track-display);
-  line-height: 0.86;
+  line-height: 0.92;
   text-transform: uppercase;
-  max-inline-size: 18ch;
+  max-inline-size: 20ch;
 }
 .section__title em {
   font-style: normal;
   color: var(--red);
 }
 
-/* The three editorial sections carry the page, so their titles run at
-   poster scale — heavier and tighter than the shared default. Contact
-   keeps the smaller setting: its wordmark is already the display event. */
-#skills .section__title,
-#experience .section__title,
-#work .section__title {
-  font-size: clamp(2.7rem, 8.55vw, 8.55rem);
-  font-weight: 900;
-  font-variation-settings: 'wght' 900;
-  letter-spacing: -0.025em;
-  line-height: 0.8;
-}
-
-/* Their eyebrows scale up with the titles, or they read as fine print */
-#skills .section__meta .label,
-#experience .section__meta .label,
-#work .section__meta .label {
-  font-size: var(--step--1);
-  font-weight: 600;
-  letter-spacing: 0.2em;
-}
-
 .section__lede {
-  max-inline-size: 56ch;
+  max-inline-size: 62ch;
 }
 
 .section .section__rule {
-  margin-block-end: clamp(24px, 4vh, 56px);
+  margin-block-end: clamp(24px, 3.5vh, 40px);
 }
 
 .section__aside {
   position: absolute;
-  right: calc(var(--margin) * -0.55);
+  right: max(8px, calc(var(--margin) * 0.25));
   top: 50%;
   transform: translateY(-50%);
   pointer-events: none;
   margin: 0;
 }
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .section__aside { display: none; }
 }
 
-/* Split word — opacity only, so kerning is untouched */
-.word { display: inline-block; }
-
 /* ============================================================
-   ROW LIST — the shared hoverable-list pattern.
-   ONE absolutely-positioned highlight element, sized to whichever row
-   is hovered and driven with quickTo. One DOM node for the whole list.
+   ROW LIST — Skills
    ============================================================ */
 .rows {
   position: relative;
@@ -125,9 +76,6 @@
 .rows__bg {
   position: absolute;
   top: 0;
-  /* Bleed the inverted plate past the text edge on both sides, so the
-     index numeral and the "N tools" count sit inside it with breathing
-     room instead of flush against the fill. */
   left: calc(clamp(14px, 1.4vw, 24px) * -1);
   inline-size: calc(100% + clamp(14px, 1.4vw, 24px) * 2);
   background: var(--ink);
@@ -143,18 +91,16 @@
   display: grid;
   align-items: baseline;
   gap: 1.5ch;
-  padding-block: clamp(10px, 1.7vh, 20px);
+  padding-block: clamp(16px, 2.2vh, 24px);
   border-block-start: 1px solid var(--rule);
   transition: color 0.24s var(--ease-std);
 }
 .rows > .row:last-of-type { border-block-end: 1px solid var(--rule); }
-
 .row:hover { color: var(--paper); }
 
-/* The index numeral goes red on hover — the one signal, spent once */
 .row__idx {
   font-family: var(--f-data);
-  font-size: var(--step--1);
+  font-size: var(--step-xs);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: var(--ink-mute);
@@ -162,32 +108,32 @@
 }
 .row:hover .row__idx { color: var(--red); }
 
+/* Unified H3 size */
 .row__title {
-  font-family: var(--f-masthead);
+  font-family: var(--f-display);
   font-weight: 700;
-  font-stretch: 62%;
-  font-variation-settings: 'wdth' 62, 'wght' 700;
-  font-size: clamp(1.25rem, 3vw, 2.5rem);
-  line-height: 0.92;
+  font-stretch: 75%;
+  font-variation-settings: 'wdth' 75, 'wght' 700;
+  font-size: var(--step-lg);
+  line-height: 1.1;
   letter-spacing: -0.01em;
   text-transform: uppercase;
 }
 
 .row__meta {
   font-family: var(--f-data);
-  font-size: var(--step--2);
-  letter-spacing: 0.14em;
+  font-size: var(--step-xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-mute);
   transition: color 0.24s var(--ease-std);
   white-space: nowrap;
 }
-.row:hover .row__meta { color: color-mix(in srgb, var(--paper) 60%, var(--ink)); }
+.row:hover .row__meta { color: color-mix(in srgb, var(--paper) 75%, var(--ink)); }
 
-/* Skill rows are a stacked variant: title row, then desc, then tags */
 .row--skill {
   display: block;
-  padding-block: clamp(12px, 1.9vh, 22px);
 }
 .row__head {
   display: grid;
@@ -197,22 +143,24 @@
 }
 .row__desc {
   font-family: var(--f-mono);
-  font-size: 0.78125rem;
+  font-size: var(--step-base);
+  font-weight: 400;
   line-height: 1.5;
-  color: var(--ink-mute);
-  margin-block: 8px 10px;
+  color: var(--ink-soft);
+  margin-block: 8px 12px;
   padding-inline-start: calc(4ch + 1.5ch);
-  max-inline-size: 54ch;
+  max-inline-size: 62ch;
   transition: color 0.24s var(--ease-std);
 }
 .row--skill:hover .row__desc {
-  color: color-mix(in srgb, var(--paper) 70%, var(--ink));
+  color: color-mix(in srgb, var(--paper) 80%, var(--ink));
 }
-/* Tags sit over the ink highlight — so they need their own surface */
+.row--skill .tags {
+  padding-inline-start: calc(4ch + 1.5ch);
+}
 .row--skill .tag {
   background: transparent;
   border-color: var(--rule-strong);
-  margin-inline-start: calc(4ch + 1.5ch);
   color: var(--ink-soft);
 }
 .row--skill:hover .tag {
@@ -222,42 +170,43 @@
 }
 
 /* ============================================================
-   TAG LIST — square chips, hairline bordered
+   TAG LIST
    ============================================================ */
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 .tag {
   font-family: var(--f-data);
-  font-size: var(--step--2);
-  letter-spacing: 0.1em;
+  font-size: var(--step-xs);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-soft);
   border: 1px solid var(--rule-strong);
-  padding: 4px 8px;
+  padding: 4px 10px;
   transition: border-color 0.2s var(--ease-std), color 0.2s var(--ease-std), background-color 0.2s var(--ease-std);
 }
 .tag:hover { border-color: var(--red); color: var(--ink); }
 
 /* ============================================================
-   WORK — editorial 1-featured + 3-secondary grid.
-   Creates strong hierarchy and legible presentation plates.
+   WORK — 1 featured + 6 secondary grid
    ============================================================ */
 .work-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(20px, 3.2vh, 40px) var(--gutter);
+  gap: clamp(24px, 3.5vh, 44px) var(--gutter);
 }
 
 .work-card {
   position: relative;
   display: grid;
-  gap: 12px;
+  gap: 14px;
   align-content: start;
   grid-column: span 2;
-  padding-block-start: 14px;
+  padding-block-start: 16px;
   border-block-start: 1px solid var(--rule-soft);
 }
 .work-card::before {
@@ -281,11 +230,11 @@
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(24px, 3.5vw, 56px);
-  align-items: end;
-  padding-block-end: clamp(16px, 2.5vh, 32px);
+  gap: clamp(24px, 3.5vw, 48px);
+  align-items: center;
+  padding-block-end: clamp(20px, 3vh, 36px);
   border-block-end: 1px solid var(--rule);
-  margin-block-end: clamp(12px, 2vh, 24px);
+  margin-block-end: 8px;
   border-block-start: 1px solid var(--rule);
 }
 
@@ -303,15 +252,13 @@
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  /* Counter-scale: the mask opens onto a bigger space */
-  transform: scale(1.1);
-  transition: transform 0.9s var(--ease-std);
+  transition: transform 0.6s var(--ease-std), filter 0.45s var(--ease-std);
 }
-.work-card:hover .work-card__frame img { transform: scale(1); }
+.work-card:hover .work-card__frame img { transform: scale(1.03); }
 
 .work-card__info {
   display: grid;
-  gap: 8px;
+  gap: 10px;
 }
 
 .work-card__head {
@@ -320,39 +267,35 @@
   gap: 1ch;
   justify-content: space-between;
 }
+/* Unified H3 size across featured & secondary work cards */
 .work-card__title {
   font-family: var(--f-display);
-  font-size: clamp(1.1rem, 1.9vw, 1.6rem);
-  font-weight: 800;
-  font-variation-settings: 'wght' 800;
-  letter-spacing: -0.005em;
-  line-height: 0.95;
+  font-size: var(--step-lg);
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
   text-transform: uppercase;
-}
-.work-card--featured .work-card__title {
-  font-size: clamp(1.6rem, 3.2vw, 2.8rem);
 }
 
 .work-card__kicker {
   font-family: var(--f-mono);
-  font-size: var(--step--2);
-  letter-spacing: 0.14em;
+  font-size: var(--step-xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--red);
-  margin-block-end: 6px;
+  line-height: 1.5;
 }
 
 .work-card__desc {
   font-family: var(--f-mono);
-  font-size: 0.78125rem;
+  font-size: var(--step-base);
+  font-weight: 400;
   line-height: 1.5;
   color: var(--ink-soft);
-  max-inline-size: 48ch;
-  margin-block-end: 8px;
-}
-.work-card--featured .work-card__desc {
-  font-size: clamp(0.8125rem, 1vw, 0.9375rem);
   max-inline-size: 56ch;
+  margin-block-end: 6px;
 }
 
 @media (max-width: 1080px) {
@@ -369,4 +312,5 @@
 @media (max-width: 680px) {
   .work-grid { grid-template-columns: 1fr; }
   .work-card:not(.work-card--featured) { grid-column: span 1; }
+  .row__desc, .row--skill .tags { padding-inline-start: 0; }
 }

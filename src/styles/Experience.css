@@ -1,6 +1,5 @@
 /* ============================================================
    TIMELINE — a hairline spine with a red progress rail.
-   The rail is scrubbed, so it reverses for free on scroll-back.
    ============================================================ */
 
 .tl {
@@ -40,12 +39,12 @@
   grid-template-columns: 36px minmax(0, 1fr);
   gap: var(--gutter);
   align-items: start;
-  padding-block: clamp(26px, 3.6vh, 48px);
+  padding-block: clamp(24px, 3.2vh, 40px);
   border-block-start: 1px solid var(--rule-soft);
 }
 .tl__item:first-child {
   border-block-start: 0;
-  padding-block-start: clamp(14px, 2vh, 24px);
+  padding-block-start: clamp(12px, 2vh, 20px);
 }
 .tl__item:last-child {
   border-block-end: 1px solid var(--rule-soft);
@@ -71,63 +70,69 @@
   align-items: baseline;
   justify-content: space-between;
   gap: var(--gutter);
-  margin-block-end: 12px;
+  margin-block-end: 8px;
 }
 
 .tl__year-badge {
   font-family: var(--f-data);
-  font-size: var(--step--1);
+  font-size: var(--step-xs);
   letter-spacing: 0.08em;
   color: var(--red);
-  font-weight: 600;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
+/* Unified H3 size */
 .tl__title {
   font-family: var(--f-display);
-  font-size: clamp(1.4rem, 2.6vw, 2.2rem);
-  font-weight: 800;
-  font-variation-settings: 'wght' 800;
+  font-size: var(--step-lg);
+  font-weight: 700;
+  font-variation-settings: 'wght' 700;
   letter-spacing: -0.01em;
-  line-height: 0.95;
+  line-height: 1.1;
   text-transform: uppercase;
 }
 
 .tl__org {
   font-family: var(--f-mono);
-  font-size: var(--step--1);
-  color: var(--ink-soft);
-  margin-block-end: 8px;
+  font-size: var(--step-base);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink);
+  margin-block-end: 4px;
 }
 
 .tl__desc {
   font-family: var(--f-mono);
-  font-size: 0.8125rem;
-  line-height: 1.6;
+  font-size: var(--step-base);
+  font-weight: 400;
+  line-height: 1.5;
   color: var(--ink-soft);
   max-inline-size: 62ch;
-  margin-block-end: 12px;
+  margin-block-end: 10px;
 }
 
 .tl__type {
   text-align: right;
 }
 
-/* The rail sits in the second grid column, reads bottom-up */
+/* Vertical rail — legible high-contrast metadata */
 .tl-rail {
   grid-column: 2;
   grid-row: 1;
   justify-self: end;
   align-self: stretch;
   margin-block: 4px;
-  color: var(--ink-mute);
+  color: var(--ink-soft);
+  font-size: var(--step-xs);
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-align: center;
   padding-inline-start: 16px;
 }
 
-/* Vertical section rail used by other sections */
 .section__vrail {
-  color: var(--ink-mute);
+  color: var(--ink-soft);
   justify-self: end;
 }
 

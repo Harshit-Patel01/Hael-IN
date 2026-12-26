@@ -1,9 +1,5 @@
 /* ============================================================
    PRELOADER — "The Cover Sheet"
-   The masthead in miniature: the same four rules, the same condensed
-   word, the same red signal, the same mono data rails. One timeline
-   drives the counter, the meter and the upward wipe, so nothing can
-   drift out of sync.
    ============================================================ */
 
 .preloader {
@@ -20,7 +16,6 @@
   will-change: clip-path;
 }
 
-/* Same paper grain as the page, so the cut feels like the same stock */
 .preloader::after {
   content: '';
   position: absolute;
@@ -32,7 +27,6 @@
   mix-blend-mode: multiply;
 }
 
-/* The four rules — the same grid the page below is built on */
 .preloader__grid {
   position: absolute;
   inset: 0 var(--margin);
@@ -48,7 +42,6 @@
   border-inline-end: 1px solid var(--rule-soft);
 }
 
-/* ---- Data rails ------------------------------------------- */
 .preloader__head,
 .preloader__foot {
   position: relative;
@@ -59,13 +52,13 @@
   gap: var(--gutter);
   flex-wrap: wrap;
   font-family: var(--f-data);
-  font-size: var(--step--2);
-  letter-spacing: 0.16em;
+  font-size: var(--step-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-mute);
 }
 
-/* ---- The plate -------------------------------------------- */
 .preloader__core {
   position: relative;
   z-index: 1;
@@ -80,8 +73,6 @@
   display: flex;
   justify-content: center;
   inline-size: 100%;
-  /* The masthead word is fitted to the page's measure, not the viewport.
-     Matching that box here is what keeps the two words the same size. */
   max-inline-size: calc(var(--measure) - var(--margin) * 2);
   margin-inline: auto;
 }
@@ -94,9 +85,8 @@
   font-weight: 700;
   font-stretch: 62%;
   font-variation-settings: 'wdth' 62, 'wght' 700;
-  /* Fallback only — the measured fit below sets the real size. */
-  font-size: clamp(1.8rem, 8.5vw, 11rem);
-  line-height: 0.8;
+  font-size: var(--step-2xl);
+  line-height: 0.85;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -108,8 +98,6 @@
   will-change: transform;
 }
 
-/* Each glyph is its own mask, so the word rises letter by letter
-   without the whole line moving as one slab. */
 .preloader__char {
   display: inline-block;
   overflow: hidden;
@@ -121,7 +109,6 @@
   will-change: transform;
 }
 
-/* ---- Readout: tagline left, counter right ------------------ */
 .preloader__readout {
   display: flex;
   align-items: baseline;
@@ -129,7 +116,8 @@
   gap: var(--gutter);
   flex-wrap: wrap;
   font-family: var(--f-data);
-  font-size: var(--step--1);
+  font-size: var(--step-xs);
+  font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -150,7 +138,7 @@
 
 .preloader__pct {
   font-family: var(--f-mono);
-  font-size: var(--step-1);
+  font-size: var(--step-md);
   font-weight: 700;
   letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
@@ -158,13 +146,12 @@
 }
 .preloader__pct-slash {
   margin-inline-start: 4px;
-  font-size: var(--step--1);
+  font-size: var(--step-xs);
   font-weight: 400;
   letter-spacing: 0.08em;
   color: var(--ink-mute);
 }
 
-/* ---- Meter: a hairline that fills with the signal ---------- */
 .preloader__meter {
   position: relative;
   block-size: 2px;
@@ -179,28 +166,4 @@
   transform: scaleX(0);
   transform-origin: 0 50%;
   will-change: transform;
-}
-
-/* ---- Small screens ---------------------------------------- */
-@media (max-width: 640px) {
-  .preloader {
-    padding-block: 18px;
-  }
-  .preloader__head,
-  .preloader__foot {
-    letter-spacing: 0.12em;
-  }
-  .preloader__readout {
-    font-size: var(--step--2);
-  }
-  .preloader__pct {
-    font-size: var(--step-0);
-  }
-}
-
-/* Short viewports: give the word less of the height budget */
-@media (max-height: 560px) {
-  .preloader__core {
-    gap: 8px;
-  }
 }

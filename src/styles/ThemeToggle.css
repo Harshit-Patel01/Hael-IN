@@ -1,14 +1,17 @@
-/* Theme toggle — an ink/paper swatch, not a moon-and-sun pair.
-   The switch IS the swatch; the label says what pressing it does. */
+/* Theme toggle — an ink/paper swatch */
 .theme-toggle {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 6px 8px;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding: 8px 12px;
   border: 1px solid var(--rule);
   font-family: var(--f-data);
-  font-size: 9px;
-  letter-spacing: 0.14em;
+  font-size: var(--step-xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-mute);
   transition: color 0.2s var(--ease-std), border-color 0.2s var(--ease-std);
@@ -16,8 +19,8 @@
 .theme-toggle:hover { color: var(--ink); border-color: var(--red); }
 
 .theme-toggle__swatch {
-  inline-size: 11px;
-  block-size: 11px;
+  inline-size: 12px;
+  block-size: 12px;
   border: 1px solid var(--ink);
   background: var(--paper);
   flex: none;
@@ -29,5 +32,5 @@
 
 @media (max-width: 900px) {
   .theme-toggle__text { display: none; }
-  .theme-toggle { padding: 6px; }
+  .theme-toggle { padding: 8px; }
 }

@@ -1,6 +1,5 @@
 /* ============================================================
-   HEADER — a running head. It behaves like a newspaper folio:
-   it persists, it never animates in or out, it only changes state.
+   HEADER — a running head.
    ============================================================ */
 
 .header {
@@ -16,26 +15,30 @@
 
 .header__inner {
   display: flex;
-  align-items: stretch;
+  align-items: center;
   justify-content: space-between;
+  gap: clamp(20px, 2.5vw, 48px);
   width: 100%;
   max-width: var(--measure);
   margin-inline: auto;
   padding-inline: var(--margin);
+  min-block-size: 60px;
 }
 
 .header__brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding-block: 14px;
+  gap: 12px;
+  min-block-size: 44px;
+  padding-block: 8px;
+  flex-shrink: 0;
 }
 
 .header__mark {
   font-family: var(--f-display);
-  font-size: 1.375rem;
-  font-weight: 800;
-  font-variation-settings: 'wght' 800;
+  font-size: var(--step-md);
+  font-weight: 500;
+  font-variation-settings: 'wght' 500;
   letter-spacing: -0.01em;
   line-height: 1;
   text-transform: uppercase;
@@ -45,47 +48,53 @@
 
 .header__role {
   font-family: var(--f-data);
-  font-size: var(--step--2);
-  letter-spacing: 0.14em;
+  font-size: var(--step-xs);
+  font-weight: 400;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-mute);
-  padding-left: 14px;
-  margin-left: 4px;
+  padding-inline-start: 14px;
+  margin-inline-start: 4px;
   border-inline-start: 1px solid var(--rule-soft);
+  white-space: nowrap;
 }
 
-/* Nav is a mono index list, not pills */
+/* Nav */
 .header__nav {
   display: flex;
   align-items: center;
+  margin-inline-start: auto;
 }
 
 .header__links {
   display: flex;
   align-items: center;
-  gap: clamp(14px, 2vw, 30px);
+  gap: clamp(16px, 2.2vw, 32px);
 }
 
 .header__link {
-  display: flex;
-  align-items: baseline;
+  display: inline-flex;
+  align-items: center;
   gap: 6px;
+  min-block-size: 44px;
   font-family: var(--f-data);
-  font-size: var(--step--2);
-  letter-spacing: 0.14em;
+  font-size: var(--step-xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-mute);
-  padding-block: 14px;
+  padding-inline: 2px;
+  white-space: nowrap;
   transition: color 0.2s var(--ease-std);
 }
 .header__link:hover,
 .header__link:focus-visible { color: var(--ink); }
 
 .header__link-num {
-  font-size: 9px;
+  font-size: var(--step-xs);
   color: var(--red);
   opacity: 0;
-  transform: translateY(3px);
+  transform: translateY(2px);
   transition: opacity 0.2s var(--ease-std), transform 0.2s var(--ease-std);
 }
 .header__link:hover .header__link-num { opacity: 1; transform: translateY(0); }
@@ -95,13 +104,14 @@
 .header__actions {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding-inline-start: clamp(14px, 2vw, 30px);
-  margin-inline-start: clamp(14px, 2vw, 30px);
+  gap: 14px;
+  padding-inline-start: clamp(24px, 3vw, 44px);
+  margin-inline-start: clamp(8px, 1vw, 20px);
   border-inline-start: 1px solid var(--rule-soft);
+  flex-shrink: 0;
 }
 
-/* Hamburger — tactile Swiss mechanical morph */
+/* Hamburger */
 .burger {
   position: relative;
   display: flex;
@@ -109,8 +119,8 @@
   justify-content: center;
   align-items: center;
   gap: 5px;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   cursor: pointer;
   background: transparent;
@@ -134,16 +144,15 @@
     width 0.25s ease;
 }
 
-/* Resting state: middle bar slightly shorter for architectural rhythm */
 .burger:not([aria-expanded='true']) .burger__bar:nth-child(2) {
   width: 16px;
   align-self: flex-end;
+  margin-inline-end: 11px;
 }
 .burger:not([aria-expanded='true']):hover .burger__bar:nth-child(2) {
   width: 22px;
 }
 
-/* Open state: morph smoothly into a crisp red X */
 .burger[aria-expanded='true'] .burger__bar {
   background: var(--red);
   width: 22px;
@@ -160,10 +169,8 @@
 }
 
 /* ============================================================
-   OVERLAY NAV — the panel wipes open on a clip-path, the red field
-   wipes across behind it, the items arrive on a typeset stagger.
+   OVERLAY NAV
    ============================================================ */
-
 .overlay {
   position: fixed;
   inset: 0;
@@ -205,14 +212,15 @@
 .overlay__link {
   display: grid;
   grid-template-columns: 4ch 1fr;
-  align-items: baseline;
+  align-items: center;
+  min-block-size: 48px;
   gap: 1.5ch;
   color: var(--paper);
 }
 
 .overlay__idx {
   font-family: var(--f-data);
-  font-size: var(--step--1);
+  font-size: var(--step-xs);
   font-weight: 500;
   color: color-mix(in srgb, var(--paper) 65%, transparent);
   font-variant-numeric: tabular-nums;
@@ -230,8 +238,8 @@
   font-weight: 700;
   font-stretch: 62%;
   font-variation-settings: 'wdth' 62, 'wght' 700;
-  font-size: clamp(2rem, 7vw, 5.5rem);
-  line-height: 0.9;
+  font-size: var(--step-xl);
+  line-height: 1;
   letter-spacing: -0.015em;
   text-transform: uppercase;
   color: var(--paper);
@@ -253,30 +261,38 @@
   transform: scaleX(1);
 }
 
-/* Contact block inside the overlay */
 .overlay__foot {
   position: relative;
   z-index: 1;
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: var(--gutter);
   flex-wrap: wrap;
   padding-block-start: 24px;
   border-block-start: 1px solid color-mix(in srgb, var(--paper) 18%, transparent);
 }
 .overlay__email {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
   font-family: var(--f-mono);
-  font-size: clamp(0.875rem, 1.6vw, 1.25rem);
+  font-size: var(--step-md);
   color: var(--paper);
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
-.overlay__foot .overlay__meta {
-  color: color-mix(in srgb, var(--paper) 80%, transparent);
+
+@media (max-width: 1180px) {
+  .header__role { display: none; }
 }
 
 @media (max-width: 900px) {
-  .header__nav, .header__role { display: none; }
+  .header__nav { display: none; }
+  .header__actions {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+    margin-inline-start: auto;
+  }
 }

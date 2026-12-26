@@ -1,22 +1,12 @@
 /* ============================================================
    TOKENS — Swiss / International Typographic Style
-   Material, ink, one signal red. Hierarchy from scale alone.
-
-   Every text colour below is gated against the surface it sits on:
-     ink      16.90:1 (light) / 15.03:1 (dark)
-     ink-soft  6.97:1 (light) /  7.29:1 (dark)
-     ink-mute  5.11:1 (light) /  5.54:1 (dark)  ← was 3.28 / 4.03
-     red       4.85:1 (light) /  4.90:1 (dark)
-   rule-strong is the only hairline allowed to carry meaning (tag and
-   control boundaries) at 3.21:1 / 2.97:1. rule-soft stays decorative.
+   2 font families, 3 weights (400/500/700), 6-step type scale.
    ============================================================ */
 
 :root {
-  /* ---- TYPEFACES ----------------------------------------
-     Three families, not four. Space Mono was a second monospace
-     competing with IBM Plex Mono for the same job; it lost. */
+  /* ---- TYPEFACES (2 families max) ------------------------- */
   --f-masthead: 'Archivo', system-ui, sans-serif;
-  --f-display:  'Big Shoulders Display', 'Archivo', system-ui, sans-serif;
+  --f-display:  'Archivo', system-ui, sans-serif;
   --f-mono:     'IBM Plex Mono', ui-monospace, monospace;
   --f-data:     'IBM Plex Mono', ui-monospace, monospace;
 
@@ -27,18 +17,17 @@
   /* ---- TRACKING (em) ------------------------------------ */
   --track-masthead: -0.02em;
   --track-display:  -0.015em;
-  --track-label:    0.16em;
+  --track-label:    0.14em;
   --track-index:    0.08em;
-  --track-vertical: 0.24em;
+  --track-vertical: 0.18em;
 
-  /* ---- MATERIAL / INK / SIGNAL --------------------------
-     oklch(0.956 0.011 85) etc. — hex kept for universal support. */
+  /* ---- MATERIAL / INK / SIGNAL -------------------------- */
   --paper:      #F5F2EC;
   --paper-sunk: #EAE5D9;
   --paper-pure: #FFFFFF;
   --ink:        #111111;
-  --ink-soft:   #55524C;
-  --ink-mute:   #6B665C;
+  --ink-soft:   #4A4742;
+  --ink-mute:   #5E5950;
   --red:        #D6001C;
   --red-deep:   #A80016;
   --red-on:     #FFFFFF;
@@ -54,22 +43,16 @@
   --baseline: 8px;
   --cols: 12;
   --gutter: 24px;
-  /* Expansive editorial grid: generous width, crisp margins calibrated
-     to house the vertical rails with ~30px breathing space. */
-  --margin: clamp(24px, 3vw, 52px);
+  --margin: clamp(20px, 3vw, 52px);
   --measure: 1720px;
 
-  /* ---- TYPE SCALE (8pt baseline, 1.333 modular) --------- */
-  --step--3: 10px;
-  --step--2: 11px;
-  --step--1: 13px;
-  --step-0:  16px;
-  --step-1:  21px;
-  --step-2:  28px;
-  --step-3:  37px;
-  --step-4:  49px;
-  --step-5:  65px;
-  --step-6:  86px;
+  /* ---- TYPE SCALE (6 clean steps: 12 / 16 / 20 / 28 / 56 / 112) ---- */
+  --step-xs:   0.75rem;   /* 12px — labels, tags, nav, small print */
+  --step-base: 1rem;      /* 16px — body text, descriptions, quotes */
+  --step-md:   1.25rem;   /* 20px — brand mark, channels, ticker, rail */
+  --step-lg:   1.75rem;   /* 28px — all H3 headings & contact email */
+  --step-xl:   3.5rem;    /* 56px — all H2 section headings */
+  --step-2xl:  7rem;      /* 112px — H1 & wordmark fallback */
 
   /* ---- MOTION EASING (CustomEase, mirrored in CSS) ------- */
   --ease-poster:  cubic-bezier(0.16, 1, 0.3, 1);
@@ -81,19 +64,20 @@
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
-/* ============================================================
-   DARK — a second edition, not an inversion.
-   Warm charcoal paper, cream ink, and a DIFFERENT red primitive:
-   #D6001C scores 3.35:1 on charcoal and fails, so the signal is
-   lifted to #F04148 (4.90:1).
-   ============================================================ */
+@media (max-width: 680px) {
+  :root {
+    --step-lg: 1.5rem;  /* 24px — H3 on mobile */
+    --step-xl: 2rem;    /* 32px — H2 on mobile (< H1 ~44px) */
+  }
+}
+
 [data-theme='dark'] {
   --paper:      #16130F;
   --paper-sunk: #0F0D0A;
   --paper-pure: #000000;
   --ink:        #EDE7DA;
-  --ink-soft:   #A8A296;
-  --ink-mute:   #928C7F;
+  --ink-soft:   #B8B2A6;
+  --ink-mute:   #9C9689;
   --red:        #F04148;
   --red-deep:   #FF6B70;
   --red-on:     #16130F;
@@ -103,15 +87,14 @@
   --rule-soft:   #2C2822;
 }
 
-/* Honour the OS on first load, before any explicit toggle */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']):not([data-theme='dark']) {
     --paper:      #16130F;
     --paper-sunk: #0F0D0A;
     --paper-pure: #000000;
     --ink:        #EDE7DA;
-    --ink-soft:   #A8A296;
-    --ink-mute:   #928C7F;
+    --ink-soft:   #B8B2A6;
+    --ink-mute:   #9C9689;
     --red:        #F04148;
     --red-deep:   #FF6B70;
     --red-on:     #16130F;

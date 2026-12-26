@@ -38,7 +38,7 @@
 
 .cursor-label {
   font-family: var(--f-mono);
-  font-size: 9px;
+  font-size: var(--step-xs);
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
